@@ -243,7 +243,7 @@
       <a href="index.html" class="flex items-center gap-3 group">
         <img src="assets/brand/timecubic_logo.png" alt="TimeCubic Inc." class="h-10 w-auto object-contain">
         <div class="hidden sm:block border-l border-slate-300 pl-3">
-          <span class="block text-xs uppercase font-mono tracking-wider font-semibold text-slate-500">Precision Timing Systems</span>
+          <span class="block text-xs uppercase font-mono tracking-wider font-semibold text-slate-500">Precision Timing</span>
         </div>
       </a>
 
@@ -278,8 +278,8 @@
             <a href="blog_aerospace_gsensitivity.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-amber-100 text-amber-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Tactical UAV &amp; Defense Low-G (Q52 / Q69)</div>
-                <div class="text-[11px] text-slate-500">Vibration phase noise &amp; 1000g shock immunity</div>
+                <div class="text-xs font-bold text-slate-900">Tactical UAV &amp; Defense Low-G (Q52L / Q69)</div>
+                <div class="text-[11px] text-slate-500">Vibration phase noise &amp; 1500g shock immunity</div>
               </div>
             </a>
             <a href="blog_rf_phase_noise.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
@@ -343,7 +343,7 @@
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2 leading-tight">Low Power OCXO, Low G-Sensitivity &amp; Precision Timing Solutions</h1>
         <p class="text-slate-300 text-base sm:text-lg lg:text-xl mt-3 leading-relaxed">
-          Engineered for SWaP-C constrained applications requiring low power OCXO performance (&lt;60 mW), low g-sensitivity oscillator designs for Radar and C-UAS on the move, high precision spectral purity with ultra-low jitter, and nanosecond-grade 1PPS holdover for Ocean Bottom Nodes (OBN).
+          Engineered for SWaP-C constrained applications requiring low power OCXO performance (&lt;60 mW), low g-sensitivity oscillator designs for Radar and C-UAS on the move, high precision spectral purity with ultra-low jitter, and &plusmn;1 ms-grade 1PPS holdover for Ocean Bottom Nodes (OBN).
         </p>
 
         <!-- Quick Jump Model Anchors -->
@@ -352,6 +352,7 @@
           <a href="#model-q40" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white transition-colors">Q40 Series</a>
           <a href="#model-q50" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white transition-colors">Q50 Series</a>
           <a href="#model-q52" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white transition-colors">Q52 Series</a>
+          <a href="#model-q52l" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white transition-colors">Q52L Series</a>
           <a href="#model-q69" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white transition-colors">Q69 Series</a>
           <a href="#model-q100" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white transition-colors">Q100 Series</a>
           <a href="#model-q200" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white transition-colors">Q200 Series</a>
@@ -417,52 +418,70 @@
               <td class="p-4 font-bold text-sm sm:text-base text-blue-600">
                 <a href="q050.html" class="hover:underline flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-                  <span>Model Q50 / Q50L</span>
+                  <span>Model Q50</span>
                 </a>
               </td>
-              <td class="p-4 text-sm text-slate-800 font-medium">Ultra-Low Power Oscillator</td>
+              <td class="p-4 text-sm text-slate-800 font-medium">Low-Power Low-Phase-Noise OCXO</td>
               <td class="p-4 font-mono text-sm text-slate-700">21.6 &times; 15.3 &times; 10.0</td>
-              <td class="p-4 font-mono font-bold text-sm text-emerald-600">&lt;60 mW <span class="text-[11px] font-normal text-slate-500">(55 mW typ. @ 16M)</span></td>
-              <td class="p-4 font-mono text-sm text-slate-700">&plusmn;10 ppb &bull; Aging opt.</td>
+              <td class="p-4 font-mono font-bold text-sm text-emerald-600">&lt;170 mW <span class="text-[11px] font-normal text-slate-500">(-40&deg;C to +85&deg;C)</span></td>
+              <td class="p-4 font-mono text-sm text-slate-700">&plusmn;10 ppb &bull; -176 dBc/Hz floor</td>
               <td class="p-4 font-mono text-sm text-slate-700">10, 16.384, 100 MHz</td>
               <td class="p-4 text-sm text-slate-700">Analog VCON (0&ndash;2.8V)</td>
               <td class="p-4 text-right">
                 <a href="assets/pdf/Q50L-100M-Rev_C.pdf" target="_blank" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs inline-flex items-center gap-1">
-                  <span>Q50L-100M</span> &darr;
+                  <span>Q50-100M</span> &darr;
                 </a>
               </td>
             </tr>
 
-            <!-- Q52 Series (Q52 / Q52L) -->
+            <!-- Q52 Series -->
             <tr id="row-q52" class="hover:bg-blue-50/50 transition-colors">
               <td class="p-4 font-bold text-sm sm:text-base text-blue-600">
                 <a href="#model-q52" class="hover:underline flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
-                  <span>Model Q52 / Q52L</span>
+                  <span>Model Q52</span>
                 </a>
               </td>
-              <td class="p-4 text-sm text-slate-800 font-medium">High-Stability Low-G Oscillator</td>
+              <td class="p-4 text-sm text-slate-800 font-medium">OBN Ultra-Low Power Oscillator</td>
               <td class="p-4 font-mono text-sm text-slate-700">20.5 &times; 14.0 &times; 10.0</td>
-              <td class="p-4 font-mono font-bold text-sm text-emerald-600">75&ndash;109 mW</td>
-              <td class="p-4 font-mono text-sm text-slate-700"><strong class="text-slate-800">&plusmn;2 ppb</strong> &bull; &plusmn;0.3 ppb/g</td>
+              <td class="p-4 font-mono font-bold text-sm text-emerald-600">75 mW typ.</td>
+              <td class="p-4 font-mono text-sm text-slate-700">&plusmn;10 ppb &bull; &plusmn;1 ppb/g</td>
               <td class="p-4 font-mono text-sm text-slate-700">16.384 MHz</td>
-              <td class="p-4 text-sm text-slate-700">VCON / 1500G Shock opt.</td>
-              <td class="p-4 text-right space-x-1">
-                <a href="assets/pdf/q52_datasheet_rev_c.pdf" target="_blank" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs inline-flex items-center gap-0.5">
-                  <span>Q52</span> &darr;
-                </a>
-                <a href="assets/pdf/Q52L-16M384_Rev_A.pdf" target="_blank" class="px-2 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs inline-flex items-center gap-0.5 font-bold">
-                  <span>Q52L</span> &darr;
+              <td class="p-4 text-sm text-slate-700">VCON (0&ndash;2.8V) / OBN</td>
+              <td class="p-4 text-right">
+                <a href="assets/pdf/q52_datasheet_rev_c.pdf" target="_blank" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs inline-flex items-center gap-1">
+                  <span>Q52 Rev C</span> &darr;
                 </a>
               </td>
             </tr>
 
-            <!-- Q69 Series (Q69 / Q69-100M) -->
+            <!-- Q52L Series -->
+            <tr id="row-q52l" class="hover:bg-blue-50/50 transition-colors">
+              <td class="p-4 font-bold text-sm sm:text-base text-blue-600">
+                <a href="#model-q52l" class="hover:underline flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                  <span>Model Q52L</span>
+                </a>
+              </td>
+              <td class="p-4 text-sm text-slate-800 font-medium">High-Stability Low-G Oscillator</td>
+              <td class="p-4 font-mono text-sm text-slate-700">20.5 &times; 14.0 &times; 10.0</td>
+              <td class="p-4 font-mono font-bold text-sm text-emerald-600">109 mW typ. <span class="text-[11px] font-normal text-slate-500">(135 mW @ -10&deg;C)</span></td>
+              <td class="p-4 font-mono text-sm text-slate-700"><strong class="text-slate-800">&plusmn;2 ppb / &plusmn;5 ppb (-40~+85&deg;C)</strong> &bull; 5e-12/g</td>
+              <td class="p-4 font-mono text-sm text-slate-700">1&ndash;100 MHz</td>
+              <td class="p-4 text-sm text-slate-700">VCON / 1500G Shock opt.</td>
+              <td class="p-4 text-right">
+                <a href="assets/pdf/Q52L-16M384_Rev_B.pdf" target="_blank" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs inline-flex items-center gap-1 font-bold">
+                  <span>Q52L Rev B</span> &darr;
+                </a>
+              </td>
+            </tr>
+
+            <!-- Q69 Series -->
             <tr id="row-q69" class="hover:bg-blue-50/50 transition-colors bg-amber-50/20">
               <td class="p-4 font-bold text-sm sm:text-base text-blue-600">
                 <a href="#model-q69" class="hover:underline flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                  <span>Model Q69 / Q69-100M</span>
+                  <span>Model Q69</span>
                 </a>
               </td>
               <td class="p-4 text-sm text-slate-800 font-medium">Rapid Warm-Up 1PPS Disciplined Osc.</td>
@@ -471,12 +490,9 @@
               <td class="p-4 font-mono text-sm text-slate-700">1 ns RMS &bull; 1000G shock</td>
               <td class="p-4 font-mono text-sm text-slate-700">5 to 100 MHz</td>
               <td class="p-4 text-sm text-slate-700">RS232 ToD + Hitless 1PPS</td>
-              <td class="p-4 text-right space-x-1">
-                <a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs inline-flex items-center gap-0.5">
-                  <span>Q69</span> &darr;
-                </a>
-                <a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="px-2 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs inline-flex items-center gap-0.5 font-bold">
-                  <span>100M</span> &darr;
+              <td class="p-4 text-right">
+                <a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs inline-flex items-center gap-1 font-bold">
+                  <span>Q69-100M</span> &darr;
                 </a>
               </td>
             </tr>
@@ -533,7 +549,7 @@
                 </a>
               </td>
               <td class="p-4 text-sm text-slate-800 font-medium">Satellite Disciplined Timing Receiver</td>
-              <td class="p-4 font-mono text-sm text-slate-700">65.0 &times; 65.0 &times; 23.0</td>
+              <td class="p-4 font-mono text-sm text-slate-700">50.8 &times; 50.8 &times; 23.0</td>
               <td class="p-4 font-mono font-bold text-slate-700">3.0 W <span class="text-[11px] font-normal text-slate-500">(@ 5V)</span></td>
               <td class="p-4 font-mono text-sm text-slate-700">1 ns RMS &bull; <strong class="text-slate-800">&plusmn;1.0 &mu;s/24h (@&plusmn;5&deg;C)</strong></td>
               <td class="p-4 font-mono text-sm text-slate-700">10 MHz <span class="text-xs text-slate-500 font-normal">(5, 8.192 MHz)</span></td>
@@ -601,79 +617,112 @@
         </div>
         <div class="md:col-span-8 space-y-4">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-800 font-mono text-xs font-bold">MODEL Q50 / Q50L SERIES</span>
-            <span class="text-xs font-mono text-emerald-600 font-bold">&lt;60 mW TYP. LOW POWER OCXO</span>
-            <span class="text-xs font-mono text-cyan-700 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">OBN SEISMIC STANDARD</span>
+            <span class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-800 font-mono text-xs font-bold">MODEL Q50 SERIES</span>
+            <span class="text-xs font-mono text-emerald-600 font-bold">&lt;170 mW TYP. LOW POWER OCXO</span>
+            <span class="text-xs font-mono text-cyan-700 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">-40&deg;C TO +85&deg;C</span>
           </div>
-          <h3 class="text-2xl font-bold text-slate-900">Q50 / Q50L Ultra-Low Power OCXO &amp; Low Power Oscillator (&lt;60 mW Typ.)</h3>
+          <h3 class="text-2xl font-bold text-slate-900">Q50 Low Power &amp; Low Phase Noise OCXO (&lt;170 mW Typ.)</h3>
           <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
-            Engineered specifically for subsea Ocean Bottom Nodes (OBN), marine seismic surveys, and battery-critical instrumentation. This benchmark low power OCXO and low power oscillator consumes less than 60 mW typical (55 mW typ. at 25°C, <65 mW max.) while maintaining high precision stability, low phase noise (-165 dBc/Hz to -176 dBc/Hz floor), and sub-picosecond low jitter across wide temperatures.
+            Industry benchmark &lt;170 mW typical low power OCXO engineered for low phase noise and battery powered payloads up to 100 MHz (-176 dBc/Hz floor), delivering sub-picosecond low jitter across -40&deg;C to +85&deg;C.
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <div><span class="text-slate-400 block">POWER</span> &lt;60 mW typ. (55 mW)</div>
+            <div><span class="text-slate-400 block">POWER</span> &lt;170 mW typ.</div>
             <div><span class="text-slate-400 block">OUTPUT</span> 10, 16.384, 100 MHz</div>
-            <div><span class="text-slate-400 block">STABILITY</span> &plusmn;10 ppb (-40~+85&deg;C)</div>
-            <div><span class="text-slate-400 block">AGING</span> Optional Grade</div>
+            <div><span class="text-slate-400 block">TEMP RANGE</span> -40&deg;C to +85&deg;C</div>
+            <div><span class="text-slate-400 block">PHASE NOISE</span> -176 dBc/Hz floor</div>
           </div>
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="q050.html" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors">
               Full Specifications &amp; Pinouts &rarr;
             </a>
             <a href="assets/pdf/Q50L-100M-Rev_C.pdf" target="_blank" class="px-4 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-mono text-xs transition-colors">
-              Download Q50L-100M Rev C PDF
+              Download Q50-100M PDF
             </a>
           </div>
         </div>
       </div>
 
-      <!-- CARD 3: Q52 / Q52L -->
+      <!-- CARD 3: Q52 -->
       <div id="model-q52" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center scroll-mt-24">
         <div class="md:col-span-4 bg-slate-50 rounded-xl p-6 border border-slate-100 flex items-center justify-center">
-          <img src="assets/products/TimeCubic_Q52.png" alt="Model Q52 Low G-Sensitivity Oscillator" class="max-h-52 w-auto object-contain rounded-lg shadow-sm">
+          <img src="assets/products/TimeCubic_Q52.png" alt="Model Q52 Ultra-Low Power Oscillator" class="max-h-52 w-auto object-contain rounded-lg shadow-sm">
         </div>
         <div class="md:col-span-8 space-y-4">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded bg-teal-100 text-teal-800 font-mono text-xs font-bold">MODEL Q52 SERIES (Q52 &amp; Q52L)</span>
-            <span class="text-xs font-mono text-cyan-700 font-bold">&plusmn;2 ppb HIGH PRECISION</span>
-            <span class="text-xs font-mono text-emerald-700 font-bold">&plusmn;0.3 ppb/g LOW-G OCXO</span>
-            <span class="text-xs font-mono text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">C-UAS &bull; RADAR &bull; ON THE MOVE</span>
+            <span class="px-2.5 py-0.5 rounded bg-teal-100 text-teal-800 font-mono text-xs font-bold">MODEL Q52 SERIES</span>
+            <span class="text-xs font-mono text-cyan-700 font-bold">16.384 MHz &bull; 75 mW TYP.</span>
+            <span class="text-xs font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">OBN GEOPHYSICAL &amp; BEACONS</span>
           </div>
-          <h3 class="text-2xl font-bold text-slate-900">Q52 / Q52L Low G-Sensitivity OCXO &amp; Oscillator for C-UAS, Radar &amp; On-The-Move Platforms</h3>
+          <h3 class="text-2xl font-bold text-slate-900">Q52 16.384 MHz Ultra-Low Power Oscillator for OBN &amp; Portable Systems</h3>
           <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
-            The Q52 series provides mission-critical stability for airborne Radar, Counter-UAS (C-UAS) systems, tactical communications on the move, and high-shock payloads. The new <strong>Q52L (Rev A, 2026)</strong> features tight temperature stability (<strong>&plusmn;2 ppb</strong>), native low g-sensitivity oscillator architecture (<strong>&plusmn;0.3 ppb/g</strong> acceleration sensitivity), and optional <strong>1500G, 1ms</strong> mechanical shock survival.
+            Engineered per <strong>Q52 Rev C</strong> for Ocean Bottom Nodes (OBN), beacons and rescue systems, and battery-powered portable communications. Delivers <strong>75 mW typical</strong> steady-state power at 25&deg;C, <strong>&plusmn;10 ppb</strong> stability (-10&deg;C to +50&deg;C), and <strong>&plusmn;0.5 ppb/day</strong> aging in a compact 20.5 &times; 14 &times; 10 mm package.
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <div><span class="text-slate-400 block">TEMP STABILITY</span> &plusmn;2 ppb (Q52L)</div>
-            <div><span class="text-slate-400 block">G-SENSITIVITY</span> &plusmn;0.3 ppb/g typ</div>
-            <div><span class="text-slate-400 block">SHOCK SURVIVAL</span> Up to 1500G, 1ms</div>
-            <div><span class="text-slate-400 block">POWER</span> 75&ndash;109 mW @ 3.3V</div>
+            <div><span class="text-slate-400 block">FREQUENCY</span> 16.384 MHz</div>
+            <div><span class="text-slate-400 block">POWER</span> 75 mW typ. @ 25&deg;C</div>
+            <div><span class="text-slate-400 block">STABILITY</span> &plusmn;10 ppb (-10~+50&deg;C)</div>
+            <div><span class="text-slate-400 block">G-SENSITIVITY</span> &plusmn;1 ppb/g (&plusmn;0.3 opt.)</div>
           </div>
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="assets/pdf/Q52L-16M384_Rev_A.pdf" target="_blank" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs inline-flex items-center gap-2 transition-colors">
+            <a href="assets/pdf/q52_datasheet_rev_c.pdf" target="_blank" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs inline-flex items-center gap-2 transition-colors">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg>
-              <span>Download Q52L Rev A PDF</span>
+              <span>Download Q52 Rev C PDF</span>
             </a>
-            <a href="assets/pdf/q52_datasheet_rev_c.pdf" target="_blank" class="px-4 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-mono text-xs transition-colors">
-              Download Q52 Rev C PDF
+            <a href="contact.html?product=Q52" class="px-4 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-colors">
+              Request Q52 Evaluation Unit &rarr;
             </a>
           </div>
         </div>
       </div>
 
-      <!-- CARD 4: Q69 / Q69-100M -->
+      <!-- CARD 3B: Q52L -->
+      <div id="model-q52l" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center scroll-mt-24">
+        <div class="md:col-span-4 bg-slate-50 rounded-xl p-6 border border-slate-100 flex items-center justify-center">
+          <img src="assets/products/TimeCubic_Q52.png" alt="Model Q52L Low-G Sensitivity Oscillator" class="max-h-52 w-auto object-contain rounded-lg shadow-sm">
+        </div>
+        <div class="md:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-cyan-100 text-cyan-800 font-mono text-xs font-bold">MODEL Q52L SERIES</span>
+            <span class="text-xs font-mono text-cyan-700 font-bold">1&ndash;100 MHz &bull; -40&deg;C TO +85&deg;C</span>
+            <span class="text-xs font-mono text-emerald-700 font-bold">5e-12/g LOW-G</span>
+            <span class="text-xs font-mono text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">OBN &bull; RADAR &bull; MOBILE HARSH ENV</span>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900">Q52L Low-G Sensitivity, Low Power Oscillator (1&ndash;100 MHz)</h3>
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+            Built per <strong>Q52L Rev B (2026)</strong> for OBN geophysical surveys, radar, and mobile harsh environments. Covers <strong>1&ndash;100 MHz</strong> across <strong>-40&deg;C to +85&deg;C</strong> with <strong>&plusmn;2 ppb</strong> (0&deg;C to +50&deg;C) / <strong>&plusmn;5 ppb</strong> (-40&deg;C to +85&deg;C) stability, <strong>109 mW typ.</strong> at 25&deg;C, low acceleration sensitivity, and optional <strong>1500G, 1ms</strong> shock survival.
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><span class="text-slate-400 block">FREQUENCY</span> 1&ndash;100 MHz</div>
+            <div><span class="text-slate-400 block">G-SENSITIVITY</span> 5e-12/g (&plusmn;0.3 ppb/g)</div>
+            <div><span class="text-slate-400 block">SHOCK SURVIVAL</span> Up to 1500G, 1ms</div>
+            <div><span class="text-slate-400 block">POWER</span> 109 mW typ. @ 25&deg;C</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="assets/pdf/Q52L-16M384_Rev_B.pdf" target="_blank" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs inline-flex items-center gap-2 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg>
+              <span>Download Q52L Rev B PDF</span>
+            </a>
+            <a href="contact.html?product=Q52L" class="px-4 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-colors">
+              Request Q52L Evaluation Unit &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4: Q69 -->
       <div id="model-q69" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center scroll-mt-24">
         <div class="md:col-span-4 bg-slate-50 rounded-xl p-6 border border-slate-100 flex items-center justify-center">
           <img src="assets/products/q69_datasheet_photo.jpg" alt="Model Q69 High Precision OCXO" class="max-h-52 w-auto object-contain rounded-lg shadow-sm">
         </div>
         <div class="md:col-span-8 space-y-4">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono text-xs font-bold">MODEL Q69 SERIES (Q69 &amp; Q69-100M)</span>
+            <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono text-xs font-bold">MODEL Q69 SERIES</span>
             <span class="text-xs font-mono text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">30-SEC RAPID WARM-UP</span>
             <span class="text-xs font-mono text-blue-700 font-bold">1000G SHOCK &bull; ON THE MOVE</span>
           </div>
           <h3 class="text-2xl font-bold text-slate-900">Q69 Rapid Warm-Up High Precision OCXO &amp; Disciplined Timing Module</h3>
           <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
-            A ruggedized 1PPS disciplined high precision OCXO built for mobile communications on the move, C-UAS radar tracking, and defense payloads. Operates reliably across <strong>-40&deg;C to +85&deg;C</strong> with rapid <strong>30-second warm-up</strong>, hitless 1PPS re-steering, <strong>1000G, 1ms</strong> shock survivability, and ultra-low phase noise up to 100 MHz (-175 dBc/Hz floor on Q69-100M).
+            A ruggedized 1PPS disciplined high precision OCXO built for mobile communications on the move, C-UAS radar tracking, and defense payloads. Operates reliably across <strong>-40&deg;C to +85&deg;C</strong> with rapid <strong>30-second warm-up</strong>, hitless 1PPS re-steering, <strong>1000G, 1ms</strong> shock survivability, and ultra-low phase noise up to 100 MHz (-175 dBc/Hz floor).
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div><span class="text-slate-400 block">WARM-UP TIME</span> 30 Seconds (200 mW)</div>
@@ -684,10 +733,7 @@
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs inline-flex items-center gap-2 transition-colors">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg>
-              <span>Download Q69 PDF (Rev C)</span>
-            </a>
-            <a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="px-4 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-mono text-xs transition-colors">
-              Download Q69-100M PDF
+              <span>Download Q69-100M PDF</span>
             </a>
           </div>
         </div>
@@ -814,7 +860,7 @@
               <tr class="border-b border-slate-700 bg-slate-800/80 text-slate-300">
                 <th class="p-3.5 rounded-tl-xl">Specification Parameter</th>
                 <th class="p-3.5 text-blue-400 font-bold bg-blue-950/40 border-l border-r border-blue-800/40">
-                  TimeCubic Q52 / Q101 (SC-Cut Quartz)
+                  TimeCubic Q52L / Q69 / Q50 (SC-Cut Quartz)
                 </th>
                 <th class="p-3.5 text-slate-300">SiTime Endura / Elite (MEMS)</th>
                 <th class="p-3.5 rounded-tr-xl">System Engineering Impact</th>
@@ -824,10 +870,10 @@
               <tr>
                 <td class="p-3.5 font-bold text-white">Acceleration Sensitivity (&Gamma;)</td>
                 <td class="p-3.5 text-emerald-400 font-bold bg-blue-950/20 border-l border-r border-blue-800/20">
-                  &lt;0.3 ppb/g (Standard) / 0.1 ppb/g (Q101 Flight-Grade)
+                  Q52L (0.1 ppb/g), Q69 (0.1 ppb/g), Q50 (0.3 ppb/g)
                 </td>
-                <td class="p-3.5 text-slate-300">0.1 to 0.5 ppb/g</td>
-                <td class="p-3.5 text-slate-400">Equal or superior vibration immunity in dynamic environments</td>
+                <td class="p-3.5 text-slate-300">0.01 ppb/g</td>
+                <td class="p-3.5 text-slate-400">Trade-off between phase noise/jitter and mechanical sensitivity</td>
               </tr>
               <tr>
                 <td class="p-3.5 font-bold text-white">Broadband Phase Noise Floor</td>
@@ -864,9 +910,9 @@
               <tr>
                 <td class="p-3.5 font-bold text-white">Autonomous 24h Holdover</td>
                 <td class="p-3.5 text-emerald-400 font-bold bg-blue-950/20 border-l border-r border-blue-800/20">
-                  &lt;1.0 to 1.5 &mu;s / 24h (Q200 / Q100)
+                  &lt;1.0 to 1.5 &mu;s / 24h (Q200)
                 </td>
-                <td class="p-3.5 text-amber-400">50 to 500 &mu;s / 24h (ppm-level drift)</td>
+                <td class="p-3.5 text-amber-400">5 to 500 &mu;s / 24h (ppm-level drift)</td>
                 <td class="p-3.5 text-slate-400">Multi-day GNSS-denied holdover vs hours for MEMS</td>
               </tr>
               <tr>
@@ -949,7 +995,7 @@
             <span class="text-blue-600 font-mono text-xl transition-transform group-open:rotate-180">&darr;</span>
           </summary>
           <div class="mt-3 pt-3 border-t border-slate-100 text-sm sm:text-base text-slate-700 leading-relaxed">
-            While SiTime MEMS oscillators achieve low G-sensitivity (0.1 to 0.5 ppb/g) due to their small physical resonator mass, MEMS oscillators suffer from <strong>20 to 30 dB worse phase noise</strong> (-145 to -155 dBc/Hz broadband floor vs. <strong>-175 dBc/Hz</strong> for TimeCubic), high close-in 1/f flicker noise, and spurious phase jitter from internal fractional-N PLL synthesizers. <strong>TimeCubic Models Q52 / Q52L and Q69</strong> match or exceed SiTime's acceleration immunity (<strong>0.1 ppb/g flight-grade</strong>) while delivering the pristine phase noise purity, 1e-12 Allan deviation, and sub-microsecond holdover of SC-cut quartz—all within a micro-power (<60 mW) envelope.
+            While SiTime MEMS oscillators achieve excellent low G-sensitivity (0.01 to 0.5 ppb/g) due to their small physical resonator mass, MEMS oscillators suffer from <strong>10 to 20 dB worse phase noise</strong> (-145 to -155 dBc/Hz broadband floor vs. <strong>-175 dBc/Hz</strong> for TimeCubic), higher close-in 1/f noise, and spurious phase jitter from internal fractional-N PLL synthesizers. <strong>TimeCubic Models Q52 / Q52L and Q69</strong> achieve acceleration immunity (<strong>0.1 ppb/g flight-grade</strong>) while delivering the needed phase noise purity, 5e-12 Allan deviation, and microseconds level holdover of SC-cut quartz&mdash;all within a low power envelope.
           </div>
         </details>
 
@@ -989,7 +1035,8 @@
           <ul class="space-y-2.5 text-sm">
             <li><a href="products.html#model-q40" class="hover:text-blue-400 transition-colors">Model Q40 Low-Noise (12.5mm)</a></li>
             <li><a href="q050.html" class="hover:text-blue-400 transition-colors">Model Q50 Ultra-Low Power (&lt;60 mW)</a></li>
-            <li><a href="products.html#model-q52" class="hover:text-blue-400 transition-colors">Model Q52 / Q52L Low-G</a></li>
+            <li><a href="products.html#model-q52" class="hover:text-blue-400 transition-colors">Model Q52 OBN (16.384 MHz)</a></li>
+            <li><a href="products.html#model-q52l" class="hover:text-blue-400 transition-colors">Model Q52L Low-G (1&ndash;100 MHz)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400 transition-colors">Model Q69 Rapid Warm-Up (30s)</a></li>
             <li><a href="q100.html" class="hover:text-blue-400 transition-colors">Model Q100 1PPS Disciplined</a></li>
             <li><a href="products.html#model-q100z" class="hover:text-blue-400 transition-colors">Model Q100z Ultra-Low Power OCXO</a></li>
@@ -1003,7 +1050,8 @@
           <ul class="space-y-2.5 text-sm">
             <li><a href="assets/pdf/Q40L-100M-Rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q40L Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/Q50L-100M-Rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q50-100M Datasheet (PDF)</span></a></li>
-            <li><a href="assets/pdf/Q52L-16M384_Rev_A.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52 / Q52L Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/Q52L-16M384_Rev_B.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52L Rev B Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/q52_datasheet_rev_c.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52 Rev C Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q69-100M Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q100_datasheet_rev_k.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100 Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q100z_datasheet_rev_h.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100z Datasheet (PDF)</span></a></li>
@@ -1026,7 +1074,7 @@
       </div>
 
       <div class="border-t border-slate-900 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-        <div>&copy; 2017&ndash;2026 TimeCubic Inc. All rights reserved. Precision Timing Systems.</div>
+        <div>&copy; 2017&ndash;2026 TimeCubic Inc. All rights reserved. Precision Timing.</div>
         <div class="flex items-center gap-4">
           
           <a href="about.html" class="hover:text-slate-300">About</a>
