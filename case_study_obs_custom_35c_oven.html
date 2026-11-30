@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering Customization Case Study: 35°C Low-Temperature SC-Cut Oven for Ultra-Long OBS Deployments | TimeCubic</title>
-  <meta name="description" content="Technical case study: How TimeCubic customized a 35°C turnover SC-cut crystal and advanced micro-thermal packaging to achieve sub-50 mW power and <1 ms holdover across 6 to 12+ month Ocean Bottom Seismometer (OBS) missions.">
+  <meta name="description" content="Technical case study: How TimeCubic customized a 35°C turnover SC-cut crystal and advanced micro-thermal packaging to achieve sub-40 mW power and <1 ms holdover for Ocean Bottom Seismometer (OBS) missions.">
   <link rel="stylesheet" href="https://use.typekit.net/ece4ods.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,26 +80,26 @@
           Ocean Bottom Seismometer (OBS)
         </span>
         <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 font-mono text-xs font-semibold uppercase tracking-wider">
-          6 to 12+ Month Mission Target
+          Deep-Sea OBS Mission Target
         </span>
       </div>
 
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6">
         Custom Low-Temperature SC-Cut Oven Architecture: <br class="hidden md:inline"/>
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-300 to-blue-400">
-          Shattering the 50 mW Power Barrier for 12-Month Deep-Sea OBS Deployments
+          Shattering the 40 mW Power Barrier for Deep-Sea OBS Deployments
         </span>
       </h1>
 
       <p class="text-lg sm:text-xl text-slate-300 max-w-4xl leading-relaxed mb-10 font-normal">
-        When an oceanographic instrument manufacturer faced an extreme endurance requirement for a multi-season deep-water sensor node, conventional commercial timing solutions proved unviable: atomic clocks consumed too much battery energy, while standard oven-controlled oscillators drained watts of heating power. By tailoring the crystallographic turnover of an ultra-low-aging SC-cut quartz resonator to a low 35°C setpoint and combining it with proprietary micro-thermal isolation, TimeCubic achieved sub-50 mW steady-state power and &lt;1 ms holdover across 6 to 12+ continuous months subsea.
+        When an oceanographic instrument manufacturer faced an extreme endurance requirement for a multi-season deep-water sensor node, conventional commercial timing solutions proved unviable: atomic clocks consumed too much battery energy, while standard oven-controlled oscillators drained watts of heating power. By tailoring the crystallographic turnover of an ultra-low-aging SC-cut quartz resonator to a low 35°C setpoint and combining it with proprietary micro-thermal isolation, TimeCubic achieved sub-40 mW steady-state power and &lt;1 ms holdover for Ocean Bottom Seismometer missions.
       </p>
 
       <!-- KPI Grid -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-slate-700/60">
         <div class="bg-slate-800/80 backdrop-blur-sm rounded-xl p-4 border border-slate-700">
           <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Power Budget</div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">&lt; 50 mW</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">&lt; 40 mW</div>
           <div class="text-xs text-slate-400 mt-1">~28&ndash;32 mW typical steady state</div>
         </div>
 
@@ -132,7 +132,7 @@
     <section id="the-challenge" class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200">
       <div class="flex items-center gap-3 mb-6">
         <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold font-mono text-sm">01</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">The Challenge: Annual Deepwater OBS Endurance Under 50 mW</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">The Challenge: Annual Deepwater OBS Endurance Under 40 mW</h2>
       </div>
 
       <div class="prose prose-slate max-w-none text-slate-700 space-y-4">
@@ -157,7 +157,7 @@
             </li>
             <li class="bg-white p-2.5 rounded border border-slate-200">
               <span class="text-slate-400 block text-xs">Total Oscillator Power Ceiling:</span>
-              <strong class="text-emerald-700">Strictly Below 50 mW (&lt; 50 mW)</strong>
+              <strong class="text-emerald-700">Strictly Below 40 mW (&lt; 40 mW)</strong>
             </li>
             <li class="bg-white p-2.5 rounded border border-slate-200">
               <span class="text-slate-400 block text-xs">Ambient Environmental Window:</span>
@@ -171,7 +171,7 @@
         </div>
 
         <p>
-          In deepwater OBS stations, battery volume is severely restricted by pressure housing geometry (typically spherical glass or titanium pods rated to 6,000 m). Standard commercial Chip-Scale Atomic Clocks (CSACs), which draw 120 mW to 140 mW, would exhaust the node's power budget within months or require doubling the vessel's battery payload. Conventional Oven-Controlled Crystal Oscillators (OCXOs), drawing 1,000 mW to 2,000 mW, were out of the question. <strong>The manufacturer needed an atomic-grade holdover solution that could operate under 50 mW continuously.</strong>
+          In deepwater OBS stations, battery volume is severely restricted by pressure housing geometry (typically spherical glass or titanium pods rated to 6,000 m). Standard commercial Chip-Scale Atomic Clocks (CSACs), which draw 120 mW to 140 mW, would exhaust the node's power budget within months or require doubling the vessel's battery payload. Conventional Oven-Controlled Crystal Oscillators (OCXOs), drawing 1,000 mW to 2,000 mW, were out of the question. <strong>The manufacturer needed an atomic-grade holdover solution that could operate under 40 mW continuously.</strong>
         </p>
       </div>
     </section>
@@ -266,7 +266,7 @@
             </div>
           </div>
           <div class="mt-4 text-[11px] text-emerald-800 bg-emerald-100/80 p-2 rounded">
-            <strong>Outcome:</strong> Total device power drops to <strong>~28&ndash;32 mW</strong>, effortlessly beating the 50 mW ceiling!
+            <strong>Outcome:</strong> Total device power drops to <strong>~28&ndash;32 mW</strong>, effortlessly beating the 40 mW ceiling!
           </div>
         </div>
 
@@ -363,7 +363,7 @@
 
         <h3 class="text-lg font-bold text-slate-900 pt-3">The Crystallographic Breakthrough: Shifting T<sub>0</sub> to 35.0°C</h3>
         <p>
-          To unlock the sub-50 mW power breakthrough, TimeCubic's resonator physicists recalculated the precise crystallographic cut angles. By introducing micron-level angular offsets (&Delta;&theta;, &Delta;&phi;) during precision diamond-blade sawing and angle-lapping, <strong>TimeCubic successfully shifted the zero-temperature coefficient turnover peak directly to 35.0°C &plusmn; 1.0°C</strong>.
+          To unlock the sub-40 mW power breakthrough, TimeCubic's resonator physicists recalculated the precise crystallographic cut angles. By introducing micron-level angular offsets (&Delta;&theta;, &Delta;&phi;) during precision diamond-blade sawing and angle-lapping, <strong>TimeCubic successfully shifted the zero-temperature coefficient turnover peak directly to 35.0°C &plusmn; 1.0°C</strong>.
         </p>
 
         <p>
@@ -412,7 +412,7 @@
 
         <p>
           On the electrical side, TimeCubic's ultra-low-power CMOS sustaining oscillator circuit draws less than <strong>12 mW</strong> of active electrical power at 16.384 MHz, and the precision proportional-integral (PI) thermal controller consumes under <strong>3 mW</strong>. 
-          When paired with the 35°C thermal oven drawing ~15 mW at seabed conditions, <strong>the complete module consumes just 28 to 32 mW steady state</strong>—giving the customer a generous 35% safety margin beneath their 50 mW budget ceiling.
+          When paired with the 35°C thermal oven drawing ~15 mW at seabed conditions, <strong>the complete module consumes just 28 to 32 mW steady state</strong>—giving the customer a generous safety margin beneath their 40 mW budget ceiling.
         </p>
       </div>
     </section>

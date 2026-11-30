@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeCubic | 3rd Review Comment Tracking Matrix</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="assets/brand/timecubic_logo.png" alt="TimeCubic" class="h-8 w-auto">
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
+          3rd Review Comment &bull; Action Matrix
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-100 text-blue-800 border border-blue-200">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          BRANCH: development (Awaiting Greenlight)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow space-y-8">
+
+    <!-- Hero -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-semibold">
+          3RD REVIEW WALKTHROUGH &bull; 24 ITEMS CAPTURED
+        </span>
+        <span class="text-xs font-mono text-slate-500">Generated: November 30, 2026</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        3rd Review Comment: Complete Checklist &amp; Implementation Understanding
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">
+        Every row from the 3rd review table is numbered below with the <strong>Area to Address</strong>, the exact <strong>Change To (Per Understanding)</strong>, and its current status on the <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 text-xs">development</code> branch. No further edits will be made until you give the greenlight.
+      </p>
+    </div>
+
+    <!-- Summary Badges -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+        <div class="text-xs font-mono font-bold uppercase text-emerald-700">Already Applied (Commit 28a37c2)</div>
+        <div class="text-2xl font-extrabold text-emerald-900 mt-1">18 Items</div>
+        <div class="text-xs text-emerald-700 mt-0.5">Core Home &amp; Products updates + shared header/footer</div>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+        <div class="text-xs font-mono font-bold uppercase text-amber-700">Partial / Needs Subpage &amp; Schema Sync</div>
+        <div class="text-2xl font-extrabold text-amber-900 mt-1">3 Items</div>
+        <div class="text-xs text-amber-700 mt-0.5">#10 (OBS Case Study), #11 (Blog Q101), #13 (JSON-LD FAQ)</div>
+      </div>
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+        <div class="text-xs font-mono font-bold uppercase text-rose-700">Pending New Datasheet PDFs</div>
+        <div class="text-2xl font-extrabold text-rose-900 mt-1">3 Items</div>
+        <div class="text-xs text-rose-700 mt-0.5">#15 (Q40L Rev D), #17 (Q50-100M Rev D), #18 (Q69-100M Rev E)</div>
+      </div>
+    </div>
+
+    <!-- Review Matrix Table -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white text-xs font-mono uppercase tracking-wider">
+              <th class="p-4 w-14 text-center">#</th>
+              <th class="p-4 w-1/3">Area to Address</th>
+              <th class="p-4">Change To (Per Understanding)</th>
+              <th class="p-4 w-36 text-center">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 align-top">
+
+            <!-- Section: Home Page -->
+            <tr class="bg-slate-100">
+              <td colspan="4" class="px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+                Part A &mdash; Home Page (index.html) &amp; Shared Header / Footer
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">1</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Brand Tagline (Header &amp; Footer)</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html, products.html &amp; all 12 subpages</div>
+                <div class="text-xs text-slate-600 mt-1">Before: <code class="bg-slate-100 px-1 rounded">PRECISION TIMING SYSTEMS</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change to <strong class="text-slate-900">PRECISION TIMING</strong> across the sticky header and footer copyright line.
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">2</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Hero Intro Paragraph</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Top Dark Banner)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "Dedicated to engineering high precision low power OCXO (&lt;60 mW) and oscillator systems..."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change to: <em>"Dedicated to engineering high-precision, ultra-low-power OCXOs (&lt;60 mW), low-g-sensitivity and low-phase-noise OCXOs, and advanced timing modules for radar, C-UAS, on-the-move tactical platforms, and Ocean Bottom Nodes (OBN)."</em>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">3</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Company Pedigree Paragraph</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Founded 2017 Section)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "TimeCubic Inc. was founded in 2017 by senior frequency control physicists..."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change to: <em>"Founded in 2017 by leading frequency control physicists and timing system architects, TimeCubic Inc. brings over three decades of expertise in precision frequency synthesis, atomic clocks, and SC-cut quartz ovenization. Our proprietary thermal architecture, micro-vacuum isolation, and advanced digital disciplining technologies overcome critical trade-offs between power consumption, vibration sensitivity, and holdover accuracy."</em>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">4</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Our Mission on SWaP-C &amp; Harsh Environments</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Mission Callout Box)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "...aerospace radar systems demanding <strong>low phase noise OCXO</strong> and low jitter..."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change <code class="bg-slate-100 px-1 rounded">low phase noise OCXO</code> to <strong class="text-slate-900">low noise</strong>.
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">5</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Featured Hero Card: Model Q100 / Q101</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Hero Right Card + Telemetry Section)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "...with <strong>sub-nanosecond</strong> phase measurement..."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change <code class="bg-slate-100 px-1 rounded">sub-nanosecond</code> to <strong class="text-slate-900">nanosecond</strong>.
+                <div class="text-xs text-amber-700 mt-1">Note: Also check line 811 (<em>"Sub-Nanosecond Real-Time Telemetry"</em>) if it should be updated to <em>"Nanosecond Real-Time Telemetry"</em>.</div>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">6</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Home Product Card: Model Q50</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Precision Product Catalog)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: <code class="bg-slate-100 px-1 rounded">MODEL Q50 / Q50L</code>, <code class="bg-slate-100 px-1 rounded">&lt;60 mW Typ. &bull; 100 MHz Opt.</code>, <code class="bg-slate-100 px-1 rounded">Q50L-100M PDF</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Delete <strong>Q50L</strong> and <strong>Opt.</strong>; update power to <strong class="text-slate-900">&lt;170 mW Typ.</strong>; add <strong class="text-slate-900">-40&deg;C to +85&deg;C</strong>; change description to: <em>"Industry benchmark &lt;170 mW typical low power OCXO engineered for low phase noise and battery powered payloads up to 100 MHz (-176 dBc/Hz floor)."</em>
+                <div class="text-xs text-amber-700 mt-1">Note: Also check <code class="bg-slate-100 px-1 rounded">q050.html</code> for &lt;60 mW vs &lt;170 mW alignment if needed.</div>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done (Home)</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">7</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Home Product Card: Model Q52 / Q52L</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Precision Product Catalog)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: Combined <code class="bg-slate-100 px-1 rounded">MODEL Q52 / Q52L</code> card</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Separate <strong>Q52</strong> and <strong>Q52L</strong> into two independent cards using datasheets as center of truth:
+                <ul class="list-disc ml-5 mt-1 text-xs space-y-1">
+                  <li><strong>Q52</strong> (Rev C): 16.384 MHz, 75 mW typ., high shock resistance, OBN use.</li>
+                  <li><strong>Q52L</strong> (Rev B): 1&ndash;100 MHz, -40&deg;C to +85&deg;C, low-g, low power oscillator for OBN, radar, mobile harsh environments.</li>
+                </ul>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">8</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Home Product Card: Model Q200</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Precision Product Catalog)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: Q200 card without dimensions or MAC pin compatibility</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Add <strong class="text-slate-900">50.8 &times; 50.8 &times; 23 mm. MAC 35, 55, 57 pin compatible</strong>. (Awaiting updated datasheet for the smaller size.)
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">9</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Engineering Insights &amp; Application Case Studies Subtitle</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Applications &amp; Blog Header)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "<strong>Peer-reviewed</strong> technical briefs, mathematical models..."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Delete <code class="bg-slate-100 px-1 rounded">Peer-reviewed</code> &rarr; start with <em>"Technical briefs, mathematical models..."</em>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr class="bg-amber-50/40">
+              <td class="p-4 font-mono font-bold text-center text-slate-700">10</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">OBS Custom 35&deg;C Case Study Card &amp; Page</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html &amp; case_study_obs_custom_35c_oven.html</div>
+                <div class="text-xs text-slate-600 mt-1">Before: <code class="bg-slate-100 px-1 rounded">&lt;50 mW</code>, <code class="bg-slate-100 px-1 rounded">50 mW Barrier</code>, <code class="bg-slate-100 px-1 rounded">across 6 to 12+ month</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change <strong>50 mW</strong> to <strong class="text-slate-900">40 mW</strong> and delete <code class="bg-slate-100 px-1 rounded">across 6 to 12+ month</code>.
+                <div class="text-xs text-amber-800 font-semibold mt-1">Action Needed: Applied on index.html, but <code class="bg-white px-1 rounded">case_study_obs_custom_35c_oven.html</code> still has 50 mW and 6 to 12+ month.</div>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-800">Partial</span>
+              </td>
+            </tr>
+
+            <tr class="bg-amber-50/40">
+              <td class="p-4 font-mono font-bold text-center text-slate-700">11</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Brief #02: Low G-Sensitivity OCXO Card &amp; Article</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html, blog_aerospace_gsensitivity.html &amp; compare.html</div>
+                <div class="text-xs text-slate-600 mt-1">Before: <code class="bg-slate-100 px-1 rounded">Q101 GPSDO</code>, <code class="bg-slate-100 px-1 rounded">500g launch shocks</code>, <code class="bg-slate-100 px-1 rounded">Models: Q52 / Q101 Low-G</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Delete <strong>Q101</strong> and change shock level to <strong class="text-slate-900">1500g</strong>.
+                <div class="text-xs text-amber-800 font-semibold mt-1">Action Needed: Applied on index.html, but <code class="bg-white px-1 rounded">blog_aerospace_gsensitivity.html</code> and <code class="bg-white px-1 rounded">compare.html</code> still contain Q101 references.</div>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-800">Partial</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">12</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Microwave Oscillators (1 GHz to 10.24 GHz)</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (Custom Engineering Capabilities)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "...synthesized and multiplied microwave OCXO solutions..."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                (Carried over from 2nd review): <em>"Ultra-low phase noise microwave oscillators and synthesizers tailored for advanced radar, electronic warfare (EW), and direct-RF ADC sampling."</em>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr class="bg-amber-50/40">
+              <td class="p-4 font-mono font-bold text-center text-slate-700">13</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Home FAQ: TimeCubic low-G OCXO vs. SiTime MEMS</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">index.html (FAQ #6 + JSON-LD Schema line 189)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "While SiTime MEMS oscillators provide good shock survivability..."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change to: <em>"TimeCubic’s Q52, Q52L, and Q69 leverage advanced SC-cut quartz technology to deliver flight-grade acceleration sensitivity (0.1 ppb/g), superior phase noise performance (&minus;175 dBc/Hz noise floor and &minus;135 dBc/Hz at 100 Hz offset), up to 100&times; lower short-term jitter, spur-free synthesis, and autonomous microsecond-level holdover&mdash;all at less than 60 mW operating power."</em>
+                <div class="text-xs text-amber-800 font-semibold mt-1">Action Needed: Visible FAQ updated, but JSON-LD schema at <code class="bg-white px-1 rounded">index.html:189</code> still has old Q52/Q101 text.</div>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-800">Partial</span>
+              </td>
+            </tr>
+
+            <!-- Section: Product Page -->
+            <tr class="bg-slate-100">
+              <td colspan="4" class="px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+                Part B &mdash; Product Page (products.html) &amp; Datasheets
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">14</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Product Page Hero Subtitle</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Top Banner)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "...and <strong>nanosecond-grade</strong> 1PPS holdover for Ocean Bottom Nodes (OBN)."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change <code class="bg-slate-100 px-1 rounded">nanosecond-grade</code> to <strong class="text-slate-900">&plusmn;1 ms-grade</strong>.
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr class="bg-rose-50/40">
+              <td class="p-4 font-mono font-bold text-center text-slate-700">15</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Model Q40 Datasheet Link</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Table Row &amp; Card 1) + Footers</div>
+                <div class="text-xs text-slate-600 mt-1">Current: <code class="bg-slate-100 px-1 rounded">Q40L-100M-Rev_C.pdf</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Use <strong class="text-slate-900">Q40L Rev D</strong> datasheet.
+                <div class="text-xs text-rose-700 font-semibold mt-1">Pending: <code class="bg-white px-1 rounded">Q40L-100M-Rev_D.pdf</code> is not yet in <code class="bg-white px-1 rounded">assets/pdf/</code>.</div>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-rose-100 text-rose-800">Pending PDF</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">16</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Model Q52 / Q52L Table Row &amp; Cards</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Comparison Matrix &amp; Detail Cards)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: Combined <code class="bg-slate-100 px-1 rounded">Model Q52 / Q52L</code> row/card</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Separate <strong>Q52</strong> and <strong>Q52L</strong>. Set <strong>Q52L</strong> g-sensitivity to <strong class="text-slate-900">5e-12/g</strong>, <strong class="text-slate-900">1&ndash;100 MHz</strong>, <strong class="text-slate-900">-40 to +85&deg;C</strong>, and link <code class="bg-slate-100 px-1 rounded">Q52L-16M384_Rev_B.pdf</code> and <code class="bg-slate-100 px-1 rounded">q52_datasheet_rev_c.pdf</code>.
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr class="bg-rose-50/40">
+              <td class="p-4 font-mono font-bold text-center text-slate-700">17</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Model Q50 Table Row &amp; Datasheet</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Table Row &amp; Card 2) + Footers</div>
+                <div class="text-xs text-slate-600 mt-1">Current: <code class="bg-slate-100 px-1 rounded">Q50L-100M-Rev_C.pdf</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Delete <strong>Q50L</strong> naming; use <strong class="text-slate-900">Q50-100M Rev D</strong> datasheet.
+                <div class="text-xs text-rose-700 font-semibold mt-1">Pending: Text updated to Model Q50 / Q50-100M, but <code class="bg-white px-1 rounded">Q50-100M-Rev_D.pdf</code> is not yet in <code class="bg-white px-1 rounded">assets/pdf/</code>.</div>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-rose-100 text-rose-800">Pending PDF</span>
+              </td>
+            </tr>
+
+            <tr class="bg-rose-50/40">
+              <td class="p-4 font-mono font-bold text-center text-slate-700">18</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Model Q69 / Q69-100M Table Row &amp; Card</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Table Row &amp; Card 4) + Footers</div>
+                <div class="text-xs text-slate-600 mt-1">Current: <code class="bg-slate-100 px-1 rounded">Q69-100M-rev_C.pdf</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Delete <strong>Q69-100M</strong> dual naming; use <strong class="text-slate-900">Q69-100M Rev E</strong> datasheet.
+                <div class="text-xs text-rose-700 font-semibold mt-1">Pending: Dual naming removed, but <code class="bg-white px-1 rounded">Q69-100M-Rev_E.pdf</code> is not yet in <code class="bg-white px-1 rounded">assets/pdf/</code>.</div>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-rose-100 text-rose-800">Pending PDF</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">19</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Model Q200 Dimensions &amp; Datasheet</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html &amp; q200.html</div>
+                <div class="text-xs text-slate-600 mt-1">Before: <code class="bg-slate-100 px-1 rounded">65.0 &times; 65.0 &times; 23.0</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change to <strong class="text-slate-900">50.8 &times; 50.8 &times; 23 mm</strong>, use <strong class="text-slate-900">Q200 Rev J</strong> datasheet (<code class="bg-slate-100 px-1 rounded">q200_datasheet_rev_j.pdf</code>).
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">20</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Model Q50 Detail Card</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Card 2)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: <code class="bg-slate-100 px-1 rounded">Q50 / Q50L</code> branding &amp; &lt;60 mW text</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Delete <code class="bg-slate-100 px-1 rounded">Q50L</code> (note said "Delete Q 52L" on the Q50 card) and align Q50 card to &lt;170 mW, -40&deg;C to +85&deg;C.
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">21</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">OCXO vs. SiTime Table: Autonomous 24h Holdover</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Comparison Table Row 6)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: <code class="bg-slate-100 px-1 rounded">(Q200 / Q100)</code> and <code class="bg-slate-100 px-1 rounded">50 to 500 &mu;s / 24h</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Delete <strong>Q100</strong> (leave Q200), and change SiTime MEMS holdover to <strong class="text-slate-900">5 to 500 &mu;s / 24h</strong>.
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">22</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">OCXO vs. SiTime Table: Acceleration Sensitivity (&Gamma;)</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Comparison Table Header &amp; Row 1)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: <code class="bg-slate-100 px-1 rounded">Q52 / Q101</code>, <code class="bg-slate-100 px-1 rounded">0.1 to 0.5 ppb/g</code></div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Update TimeCubic models to <strong class="text-slate-900">Q52L (0.1 ppb/g), Q69 (0.1 ppb/g), Q50 (0.3 ppb/g)</strong>, and SiTime MEMS to <strong class="text-slate-900">0.01 ppb/g</strong>.
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">23</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">OCXO vs. SiTime Table: System Engineering Impact</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (Comparison Table Row 1, Col 4)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "Equal or superior vibration immunity in dynamic environments"</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change to: <strong class="text-slate-900">Trade-off between phase noise/jitter and mechanical sensitivity</strong>.
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-4 font-mono font-bold text-center text-slate-700">24</td>
+              <td class="p-4">
+                <div class="font-bold text-slate-900">Product Selection FAQ: vs. SiTime MEMS</div>
+                <div class="text-xs font-mono text-slate-500 mt-1">products.html (FAQ Section)</div>
+                <div class="text-xs text-slate-600 mt-1">Before: "20 to 30 dB worse phase noise... 1e-12 Allan deviation..."</div>
+              </td>
+              <td class="p-4 text-slate-700">
+                Change to: <em>"While SiTime MEMS oscillators achieve excellent low G-sensitivity (0.01 to 0.5 ppb/g) due to their small physical resonator mass, MEMS oscillators suffer from 10 to 20 dB worse phase noise (-145 to -155 dBc/Hz broadband floor vs. -175 dBc/Hz for TimeCubic), higher close-in 1/f noise, and spurious phase jitter from internal fractional-N PLL synthesizers. TimeCubic Models Q52 / Q52L and Q69 achieve acceleration immunity (0.1 ppb/g flight-grade) while delivering the needed phase noise purity, 5e-12 Allan deviation, and microseconds level holdover of SC-cut quartz&mdash;all within a low power envelope."</em>
+              </td>
+              <td class="p-4 text-center">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">Done</span>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono gap-2">
+      <div>TimeCubic Inc. &bull; 3rd Review Action Matrix</div>
+      <div>Branch: development &bull; Awaiting Greenlight</div>
+    </div>
+  </footer>
+
+</body>
+</html>
