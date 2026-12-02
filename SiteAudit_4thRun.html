@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeCubic | 4th Run Site Consistency Audit Report (Development Branch)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="assets/brand/timecubic_logo.png" alt="TimeCubic" class="h-8 w-auto">
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
+          Site Consistency Audit &bull; 4th Run
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-100 text-blue-800 border border-blue-200">
+          <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+          TARGET: development (ab2e5a4)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow space-y-10">
+
+    <!-- Document Title Hero -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-semibold">
+          <span>URL: https://mingchinyen60.github.io/demoTC/index.html</span>
+        </div>
+        <div class="text-xs font-mono text-slate-500">
+          Audit Date: December 2, 2026 &bull; Scope: All HTML Pages, Datasheets, JSON-LD &amp; AI Contexts
+        </div>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        4th Run Development Site Consistency Audit
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-4xl leading-relaxed">
+        Following the 3rd review updates (addition of <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 font-mono text-sm">Model Q100z</code>, separation of <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 font-mono text-sm">Q52</code>/<code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 font-mono text-sm">Q52L</code>, updated <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 font-mono text-sm">Q50</code> &amp; <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 font-mono text-sm">Q200</code> specs, and 8 Active Series matrix), this audit cross-checks the live GitHub Pages <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 font-mono text-sm">development</code> deployment against all subpages, Schema.org JSON-LD blocks, official datasheets, and <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 font-mono text-sm">llms*.txt</code> files.
+      </p>
+    </div>
+
+    <!-- Executive Metrics Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-mono uppercase text-rose-600 font-bold">High Severity Issues</div>
+          <div class="text-3xl font-extrabold text-rose-600 mt-2">3 Issues</div>
+          <div class="text-xs text-slate-500 mt-1">Spec contradictions &amp; 1 broken link</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-600">Priority</span>
+          <span class="font-bold text-rose-700">Fix Before Merge</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-mono uppercase text-amber-600 font-bold">Medium Severity Issues</div>
+          <div class="text-3xl font-extrabold text-amber-600 mt-2">3 Issues</div>
+          <div class="text-xs text-slate-500 mt-1">Q100z omissions &amp; layout/AI sync</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-600">Priority</span>
+          <span class="font-bold text-amber-700">Recommended</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-mono uppercase text-blue-600 font-bold">Low Severity Issues</div>
+          <div class="text-3xl font-extrabold text-blue-600 mt-2">3 Issues</div>
+          <div class="text-xs text-slate-500 mt-1">Labels, unit spacing &amp; comments</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-600">Priority</span>
+          <span class="font-bold text-blue-700">Polish</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="text-xs font-mono uppercase text-emerald-600 font-bold">HTML Link &amp; JSON-LD</div>
+          <div class="text-3xl font-extrabold text-emerald-600 mt-2">0 Broken</div>
+          <div class="text-xs text-slate-500 mt-1">Across 20 HTML pages (1 in llms.txt)</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-600">Syntax Status</span>
+          <span class="font-bold text-emerald-700">Valid JSON-LD</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: High Severity Findings -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-rose-600">Priority 1 &bull; Critical Contradictions</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+            High Severity Inconsistencies (Must Resolve)
+          </h2>
+        </div>
+        <span class="px-3 py-1 bg-rose-100 text-rose-800 font-mono text-xs font-bold rounded-full w-fit">3 Findings</span>
+      </div>
+
+      <div class="space-y-6">
+
+        <!-- H1 -->
+        <div class="border border-rose-200 bg-rose-50/30 rounded-xl p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              H1. Model Q50 Power Consumption Contradiction (<code class="text-rose-700">&lt;60 mW</code> vs. <code class="text-rose-700">&lt;170 mW</code>)
+            </h3>
+            <span class="px-2.5 py-0.5 bg-rose-100 text-rose-800 font-mono text-[11px] font-bold rounded border border-rose-200">HIGH</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            On the exact same homepage (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">index.html</code>) and across <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">q050.html</code> and <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">products.html</code>, Model Q50 is simultaneously advertised with two conflicting power numbers (a <strong>3&times; discrepancy</strong>):
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-1.5">
+              <div class="font-mono font-bold text-blue-700">Side A: &lt;60 mW (55 mW typ. @ 25&deg;C)</div>
+              <ul class="list-disc pl-4 text-slate-600 space-y-1">
+                <li><code class="font-mono">index.html</code> Meta, OG, Twitter, JSON-LD Offer (<code class="font-mono">L132</code>)</li>
+                <li><code class="font-mono">index.html</code> FAQ #1 (<code class="font-mono">L149, L954</code>) &amp; Footer (<code class="font-mono">L1048</code>)</li>
+                <li><code class="font-mono">q050.html</code> Title, Hero, Feature Box, Spec Table (<code class="font-mono">L356</code>), FAQ</li>
+                <li><code class="font-mono">llms.txt</code> (<code class="font-mono">L16</code>) &amp; <code class="font-mono">llms-full.txt</code> (<code class="font-mono">L37, L44</code>)</li>
+              </ul>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-1.5">
+              <div class="font-mono font-bold text-rose-700">Side B: &lt;170 mW (-40&deg;C to +85&deg;C)</div>
+              <ul class="list-disc pl-4 text-slate-600 space-y-1">
+                <li><code class="font-mono">index.html</code> Product Card 1 (<code class="font-mono">L463, L467</code>): <em>"&lt;170 mW Typ. &bull; -40&deg;C to +85&deg;C"</em></li>
+                <li><code class="font-mono">products.html</code> Matrix (<code class="font-mono">L426</code>): <em>"&lt;170 mW (-40&deg;C to +85&deg;C)"</em></li>
+                <li><code class="font-mono">products.html</code> Card 2 (<code class="font-mono">L621-629</code>): <em>"&lt;170 mW TYP."</em></li>
+                <li>All 3 link to <code class="font-mono">Q50L-100M-Rev_C.pdf</code> (labeled <em>Q50-100M PDF</em>)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-white p-3.5 rounded-lg border border-emerald-200 text-xs text-slate-700">
+            <strong class="text-emerald-800">Recommended Fix:</strong> Explicitly distinguish the two operating points/variants everywhere: state <strong>&lt;60 mW typ.</strong> (at 10/16.384 MHz, -10&deg;C to +50&deg;C) and <strong>&lt;170 mW typ.</strong> (for Q50-100M / Q50L-100M at 100 MHz, -40&deg;C to +85&deg;C), and align <code class="font-mono">q050.html</code> and <code class="font-mono">index.html</code> FAQ #1 with this distinction.
+          </div>
+        </div>
+
+        <!-- H2 -->
+        <div class="border border-rose-200 bg-rose-50/30 rounded-xl p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              H2. Model Q100 Power Drift (<code class="text-rose-700">&lt;60 mW</code> vs. <code class="text-rose-700">&lt;65 mW</code> vs. <code class="text-rose-700">&lt;70 mW</code>) &amp; Stale 64-Byte Memory Text
+            </h3>
+            <span class="px-2.5 py-0.5 bg-rose-100 text-rose-800 font-mono text-[11px] font-bold rounded border border-rose-200">HIGH</span>
+          </div>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+            <li><strong>Three Different Power Specs for Q100:</strong> <code class="font-mono text-xs">index.html</code> Hero/Featured/Card 4 (<code class="font-mono">L386, L418, L532</code>) state <strong>&lt;60 mW</strong>; <code class="font-mono text-xs">products.html</code> Matrix &amp; Card 6 (<code class="font-mono">L532, L782, L793</code>) state <strong>&lt;65 mW</strong>; <code class="font-mono text-xs">q100.html</code> Spec Table (<code class="font-mono">L338</code>) states <strong>&lt;70 mW typ. (&lt;85 mW max @ 25&deg;C)</strong> per <code class="font-mono">Q100.Rev K.docx</code>, while <code class="font-mono text-xs">q100.html</code> JSON-LD (<code class="font-mono">L82, L87</code>) still states <strong>65 mW typ. (&lt;75 mW max)</strong>.</li>
+            <li><strong>64-Byte Memory Not Removed Everywhere:</strong> Per the 1st review, references to 64-byte volatile/non-volatile user memory were removed from <code class="font-mono">q100.html</code>, but <code class="font-mono">products.html</code> (<code class="font-mono">L787</code>) and <code class="font-mono">llms-full.txt</code> (<code class="font-mono">L80, L94</code>) still state <em>"and 64-byte non-volatile user memory"</em>.</li>
+            <li><strong>Stale Rev O in AI Docs:</strong> <code class="font-mono">llms-full.txt</code> (<code class="font-mono">L83</code>) still titles Q100 as <em>"(Rev O Flagship)"</em> instead of <strong>Rev K</strong>.</li>
+          </ul>
+          <div class="bg-white p-3.5 rounded-lg border border-emerald-200 text-xs text-slate-700">
+            <strong class="text-emerald-800">Recommended Fix:</strong> Lock Q100 steady-state power to the Rev K datasheet (<strong>&lt;70 mW typ., &lt;85 mW max @ 25&deg;C; 49.3 mW field average</strong>) across <code class="font-mono">index.html</code>, <code class="font-mono">products.html</code>, <code class="font-mono">q100.html</code> JSON-LD, and <code class="font-mono">llms-full.txt</code>. Remove the remaining 64-byte memory phrases in <code class="font-mono">products.html</code> and <code class="font-mono">llms-full.txt</code>.
+          </div>
+        </div>
+
+        <!-- H3 -->
+        <div class="border border-rose-200 bg-rose-50/30 rounded-xl p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">
+              H3. Model Q52L G-Sensitivity Unit Conflict (<code class="text-rose-700">5e-12/g</code> vs. <code class="text-rose-700">&plusmn;0.3 ppb/g</code>) &amp; Broken <code class="text-rose-700">llms.txt</code> Link
+            </h3>
+            <span class="px-2.5 py-0.5 bg-rose-100 text-rose-800 font-mono text-[11px] font-bold rounded border border-rose-200">HIGH</span>
+          </div>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+            <li><strong>Mathematical Unit Mismatch (60&times; difference):</strong> <code class="font-mono">products.html</code> (<code class="font-mono">L469, L687, L696</code>) writes <code class="font-mono font-bold">5e-12/g (&plusmn;0.3 ppb/g)</code>. However, <code class="font-mono">5e-12/g</code> equals <strong>0.005 ppb/g</strong>, whereas <code class="font-mono">0.3 ppb/g</code> is <code class="font-mono">3e-10/g</code>! Meanwhile, <code class="font-mono">index.html</code> Card 3 (<code class="font-mono">L513</code>) says <code class="font-mono">&plusmn;0.3 ppb/g typ.</code>, Blog Card 2 (<code class="font-mono">L696, L700</code>) says <code class="font-mono">&Gamma; &lt; 0.5 ppb/g</code>, and FAQ #4 (<code class="font-mono">L987</code>) says <code class="font-mono">&lt;0.3 ppb/g down to 0.1 ppb/g</code>.</li>
+            <li><strong>Broken PDF Link in <code class="font-mono">llms.txt</code> (<code class="font-mono">L17</code>):</strong> Still points to <code class="font-mono text-rose-700">assets/pdf/Q52L-16M384_Rev_A.pdf</code>, which does not exist on disk (replaced by <code class="font-mono">Q52L-16M384_Rev_B.pdf</code>).</li>
+          </ul>
+          <div class="bg-white p-3.5 rounded-lg border border-emerald-200 text-xs text-slate-700">
+            <strong class="text-emerald-800">Recommended Fix:</strong> Verify against <code class="font-mono">Q52L-16M384_Rev_B.pdf</code> whether <code class="font-mono">5e-12/g</code> is actually Allan Deviation (ADEV, as used in <code class="font-mono">products.html</code> L998: <em>"5e-12 Allan deviation"</em>) or G-sensitivity, and separate them cleanly so G-sensitivity is consistent across all cards, matrix, and FAQs. Update <code class="font-mono">llms.txt</code> to <code class="font-mono">Q52L-16M384_Rev_B.pdf</code>.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 2: Medium Severity Findings -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Priority 2 &bull; Synchronization &amp; Layout</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+            Medium Severity Inconsistencies
+          </h2>
+        </div>
+        <span class="px-3 py-1 bg-amber-100 text-amber-800 font-mono text-xs font-bold rounded-full w-fit">3 Findings</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-sans border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 font-mono uppercase">
+              <th class="py-3 px-4">ID &amp; Area</th>
+              <th class="py-3 px-4">Observed Inconsistency</th>
+              <th class="py-3 px-4">Affected Files / Lines</th>
+              <th class="py-3 px-4">Recommended Resolution</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-4 px-4 font-bold text-slate-900">
+                <div>M1 | Model Q100z Omissions</div>
+                <span class="text-[10px] font-mono text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 mt-1 inline-block">MEDIUM</span>
+              </td>
+              <td class="py-4 px-4 leading-relaxed">
+                <code class="font-mono">Q100z</code> is featured in <code class="font-mono">products.html</code> (8 Active Series) and <code class="font-mono">index.html</code> Meta/Footer, but is <strong>missing</strong> from the <code class="font-mono">index.html</code> Product Lineup Grid (leaving 5 cards in a 3-column grid with an empty 6th slot), missing from subpage footers, and completely absent from <code class="font-mono">llms.txt</code> / <code class="font-mono">llms-full.txt</code>.
+              </td>
+              <td class="py-4 px-4 font-mono text-[11px] text-slate-600">
+                index.html (L453&ndash;570)<br>
+                q050/q100/q200/about/contact footers<br>
+                llms.txt, llms-full.txt
+              </td>
+              <td class="py-4 px-4 leading-relaxed">
+                Add a <strong>Model Q100z</strong> card to <code class="font-mono">index.html</code> (balancing the 3&times;2 grid to 6 cards), sync all subpage footers, and add Q100z specs to <code class="font-mono">llms.txt</code> &amp; <code class="font-mono">llms-full.txt</code>.
+              </td>
+            </tr>
+
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-4 px-4 font-bold text-slate-900">
+                <div>M2 | Q200 Dimensions in AI Docs</div>
+                <span class="text-[10px] font-mono text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 mt-1 inline-block">MEDIUM</span>
+              </td>
+              <td class="py-4 px-4 leading-relaxed">
+                HTML pages (<code class="font-mono">index.html</code>, <code class="font-mono">products.html</code>, <code class="font-mono">q200.html</code>) were updated to <strong>50.8 &times; 50.8 &times; 23.0 mm (MAC 35, 55, 57 pin compatible)</strong>, but <code class="font-mono">llms.txt</code> and <code class="font-mono">llms-full.txt</code> still report <strong>65.0 &times; 65.0 &times; 23.0 mm</strong>.
+              </td>
+              <td class="py-4 px-4 font-mono text-[11px] text-slate-600">
+                llms.txt (L20)<br>
+                llms-full.txt (L108)
+              </td>
+              <td class="py-4 px-4 leading-relaxed">
+                Update <code class="font-mono">llms.txt</code> and <code class="font-mono">llms-full.txt</code> to <code class="font-mono">50.8 &times; 50.8 &times; 23.0 mm (MAC 35, 55, 57 pin compatible, 65&times;65mm opt.)</code>.
+              </td>
+            </tr>
+
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-4 px-4 font-bold text-slate-900">
+                <div>M3 | Q40L Card Spec Grid</div>
+                <span class="text-[10px] font-mono text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 mt-1 inline-block">MEDIUM</span>
+              </td>
+              <td class="py-4 px-4 leading-relaxed">
+                The Q40L card in <code class="font-mono">products.html</code> places 5 spec items inside a <code class="font-mono">sm:grid-cols-4</code> container, causing the 5th item (<code class="font-mono">POWER</code>) to wrap onto a second row alone.
+              </td>
+              <td class="py-4 px-4 font-mono text-[11px] text-slate-600">
+                products.html (L594&ndash;600)
+              </td>
+              <td class="py-4 px-4 leading-relaxed">
+                Either change the container to <code class="font-mono">sm:grid-cols-5</code> or combine Package/Freq into 4 balanced columns matching all other product cards.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 3: Low Severity Findings -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-600">Priority 3 &bull; Formatting &amp; Polish</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+            Low Severity Inconsistencies
+          </h2>
+        </div>
+        <span class="px-3 py-1 bg-blue-100 text-blue-800 font-mono text-xs font-bold rounded-full w-fit">3 Findings</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="font-bold text-slate-900 text-sm">L1. Duplicate Q52 PDF Filename</div>
+          <p class="text-slate-600 leading-relaxed">
+            <code class="font-mono">q050.html</code> footer links to <code class="font-mono">assets/pdf/q052_datasheet_rev_c.pdf</code>, whereas <code class="font-mono">index.html</code> and <code class="font-mono">products.html</code> link to <code class="font-mono">assets/pdf/q52_datasheet_rev_c.pdf</code>. Standardize to one canonical filename.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="font-bold text-slate-900 text-sm">L2. Remaining Unit Shorthands</div>
+          <p class="text-slate-600 leading-relaxed">
+            A few table cells in <code class="font-mono">products.html</code> still use shorthand <code class="font-mono">M</code> without <code class="font-mono">Hz</code>: <code class="font-mono">@ 100M</code> (<code class="font-mono">L405</code>), <code class="font-mono">(8.192M opt.)</code> (<code class="font-mono">L513</code>), and <code class="font-mono">@ 1M</code> (<code class="font-mono">L597</code>). Expand to <code class="font-mono">100 MHz</code>, <code class="font-mono">8.192 MHz</code>, and <code class="font-mono">1 MHz</code>.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-2">
+          <div class="font-bold text-slate-900 text-sm">L3. Q50 vs. Q50L PDF Label</div>
+          <p class="text-slate-600 leading-relaxed">
+            <code class="font-mono">index.html</code> (<code class="font-mono">L473</code>) and <code class="font-mono">products.html</code> (<code class="font-mono">L432, L639</code>) link to <code class="font-mono">Q50L-100M-Rev_C.pdf</code> but label the button <em>"Q50-100M PDF"</em> / <em>"Q50 Rev C"</em>. Also <code class="font-mono">index.html</code> has duplicate <code class="font-mono">&lt;!-- Card 3 --&gt;</code> comments.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs font-mono text-slate-500">
+    TimeCubic Inc. 4th Run Site Consistency Audit &bull; Audited URL: https://mingchinyen60.github.io/demoTC/index.html &bull; December 2, 2026
+  </footer>
+
+</body>
+</html>

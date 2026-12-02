@@ -98,7 +98,7 @@
           { "@type": "PropertyValue", "name": "Clock Outputs", "value": "10 MHz HCMOS (5 MHz, 8.192 MHz simultaneous outputs available)" },
           { "@type": "PropertyValue", "name": "Power Consumption", "value": "3.0 W steady-state @ 25°C, 9.0 W warmup" },
           { "@type": "PropertyValue", "name": "Digital Interface", "value": "RS232 (57600 baud) Time of Day (ToD) & Phase Telemetry" },
-          { "@type": "PropertyValue", "name": "Package Dimensions", "value": "65.0 x 65.0 x 23.0 mm (2.56 x 2.56 x 0.91 in)" }
+          { "@type": "PropertyValue", "name": "Package Dimensions", "value": "50.8 x 50.8 x 23.0 mm (2.00 x 2.00 x 0.91 in), MAC 35, 55, 57 pin compatible" }
         ],
         "offers": { "@type": "Offer", "availability": "https://schema.org/InStock", "priceCurrency": "USD", "url": "https://timecubic.com/contact.html?product=Q200" }
       },
@@ -164,7 +164,7 @@
       <a href="index.html" class="flex items-center gap-3 group">
         <img src="assets/brand/timecubic_logo.png" alt="TimeCubic Inc." class="h-10 w-auto object-contain">
         <div class="hidden sm:block border-l border-slate-300 pl-3">
-          <span class="block text-xs uppercase font-mono tracking-wider font-semibold text-slate-500">Precision Timing Systems</span>
+          <span class="block text-xs uppercase font-mono tracking-wider font-semibold text-slate-500">Precision Timing</span>
         </div>
       </a>
 
@@ -199,8 +199,8 @@
             <a href="blog_aerospace_gsensitivity.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-amber-100 text-amber-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52 / Q101)</div>
-                <div class="text-[11px] text-slate-500">Vibration phase noise &amp; 500g launch shock</div>
+                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52 / Q52L)</div>
+                <div class="text-[11px] text-slate-500">Vibration phase noise &amp; 1500g launch shock</div>
               </div>
             </a>
             <a href="blog_rf_phase_noise.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
@@ -295,7 +295,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
                 <h4 class="text-sm font-mono font-bold text-slate-900">Package Dimension</h4>
               </div>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">65.0 &times; 65.0 &times; 23.0 mm</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">50.8 &times; 50.8 &times; 23.0 mm &bull; MAC 35, 55, 57</span>
             </div>
             <div class="bg-slate-50/60 rounded-xl p-3 border border-slate-100 flex items-center justify-center">
               <img src="assets/charts/q200_performance_curve_1.png" alt="Model Q200 Package Dimension" class="w-full h-auto object-contain rounded">
@@ -447,7 +447,7 @@
               </tr>
               <tr>
                 <td class="py-2.5 font-mono text-slate-500">Dimensions &amp; Form Factor</td>
-                <td class="py-2.5 font-mono text-slate-800">65.0 &times; 65.0 &times; 23.0 mm (2.56 &times; 2.56 &times; 0.91 in) &bull; 51x51mm opt.</td>
+                <td class="py-2.5 font-mono text-slate-800">50.8 &times; 50.8 &times; 23.0 mm (2.00 &times; 2.00 &times; 0.91 in) &bull; MAC 35, 55, 57 pin compatible (65&times;65mm opt.)</td>
               </tr>
             </tbody>
           </table>
@@ -540,9 +540,11 @@
           <ul class="space-y-2.5 text-sm">
             <li><a href="products.html#model-q40" class="hover:text-blue-400 transition-colors">Model Q40 Low-Noise (12.5mm)</a></li>
             <li><a href="q050.html" class="hover:text-blue-400 transition-colors">Model Q50 Ultra-Low Power (&lt;60 mW)</a></li>
-            <li><a href="products.html#model-q52" class="hover:text-blue-400 transition-colors">Model Q52 / Q52L Low-G</a></li>
+            <li><a href="products.html#model-q52" class="hover:text-blue-400 transition-colors">Model Q52 OBN (16.384 MHz)</a></li>
+            <li><a href="products.html#model-q52l" class="hover:text-blue-400 transition-colors">Model Q52L Low-G (1&ndash;100 MHz)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400 transition-colors">Model Q69 Rapid Warm-Up (30s)</a></li>
             <li><a href="q100.html" class="hover:text-blue-400 transition-colors">Model Q100 1PPS Disciplined</a></li>
+            <li><a href="products.html#model-q100z" class="hover:text-blue-400 transition-colors">Model Q100z Ultra-Low Power OCXO</a></li>
             <li><a href="q200.html" class="hover:text-blue-400 transition-colors">Model Q200 Satellite Disciplined</a></li>
             <li><a href="products.html" class="text-blue-400 hover:underline">All Products &rarr;</a></li>
           </ul>
@@ -552,11 +554,13 @@
         <div>
           <h4 class="text-sm sm:text-base font-mono font-bold uppercase text-slate-200 tracking-wider mb-4">Official Datasheets</h4>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="assets/pdf/Q40L-100M-Rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q40L Datasheet (PDF)</span></a></li>
-            <li><a href="assets/pdf/Q50L-100M-Rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q50-100M Datasheet (PDF)</span></a></li>
-            <li><a href="assets/pdf/Q52L-16M384_Rev_A.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52 / Q52L Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/Q40L-100M-Rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q40 Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/q50_datasheet_rev_b.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q50 Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/Q52L-16M384_Rev_B.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52L Rev B Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/q52_datasheet_rev_c.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52 Rev C Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q69-100M Datasheet (PDF)</span></a></li>
-            <li><a href="assets/pdf/q100_datasheet_rev_k.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100 Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/q100_datasheet_rev_o.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100 Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/q100z_datasheet_rev_h.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100z Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q200_datasheet_rev_j.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q200 Datasheet (PDF)</span></a></li>
           </ul>
         </div>
@@ -576,7 +580,7 @@
       </div>
 
       <div class="border-t border-slate-900 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-        <div>&copy; 2017&ndash;2026 TimeCubic Inc. All rights reserved. Precision Timing Systems.</div>
+        <div>&copy; 2017&ndash;2026 TimeCubic Inc. All rights reserved. Precision Timing.</div>
         <div class="flex items-center gap-4">
           
           <a href="about.html" class="hover:text-slate-300">About</a>
