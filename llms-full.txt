@@ -8,7 +8,7 @@ TimeCubic Inc. is a Massachusetts-based precision frequency control and timing e
 1. **Ultra-Low Power Micro-Ovenization (<60 mW):** Traditional Oven-Controlled Crystal Oscillators (OCXOs) consume 1.5W to 3.5W of electrical power to maintain thermal equilibrium. TimeCubic has engineered proprietary thermal vacuum isolation chambers that reduce steady-state power to under 60 mW (55 mW typ. at 16.384 MHz).
 2. **Subsea OBN Holdover Precision:** In underwater Ocean Bottom Node (OBN) seismic exploration, nodes operate unassisted thousands of meters below sea level for 60 to 120 days where GPS/GNSS signals cannot penetrate. TimeCubic's Model Q100 delivers ±1.0 ms holdover over 60+ days, rivaling Chip-Scale Atomic Clocks (CSAC) at half the power and significantly lower cost.
 3. **Ultra-Low Phase Noise (-175 dBc/Hz Floor):** High-speed direct-RF sampling analog-to-digital converters (ADCs) require master clocks with sub-picosecond aperture jitter. TimeCubic Model Q40L and Model Q69-100M feature noise floors of -175 dBc/Hz at 1 MHz offset.
-4. **Vibration Immunity & Low-G Sensitivity (<0.3 ppb/g to 0.1 ppb/g):** In tactical UAVs, defense missiles, and launch vehicles, mechanical vibration translates directly into phase jitter (phase modulation spurs). TimeCubic utilizes specialized crystal cuts and stress-compensated mountings to achieve <0.3 ppb/g (Model Q52L) and 0.1 ppb/g (Model Q69) acceleration sensitivity with up to 1000g shock survival.
+4. **Vibration Immunity & Low-G Sensitivity (0.1 ppb/g):** In tactical UAVs, defense missiles, and launch vehicles, mechanical vibration translates directly into phase jitter (phase modulation spurs). TimeCubic utilizes specialized crystal cuts and stress-compensated mountings to achieve 0.1 ppb/g (Models Q52L and Q69) acceleration sensitivity with up to 1000g–1500g shock survival.
 5. **Domestic Custom Engineering Lab in Massachusetts, USA:** Direct on-site collaboration with senior timing architects in North Andover, MA for custom frequencies, customized pinouts, custom supply voltages (3.3V / 5.0V), and drop-in replacements for discontinued or legacy oscillators.
 
 ---
@@ -34,19 +34,17 @@ TimeCubic Inc. is a Massachusetts-based precision frequency control and timing e
   - 1 MHz: -175 dBc/Hz (Floor)
 - **Key Applications:** High-speed direct-RF sampling, ADC/DAC master clocks, portable radios, portable test instruments.
 
-### Model Q50 — Ultra-Low Power Oscillator (<60 mW)
-- **Category:** Ultra-Low Power OCXO
+### Model Q50 — Low Power & Low Phase Noise Oscillator (<170 mW)
+- **Category:** Low Power OCXO
 - **Package Dimensions:** 21.6 x 15.3 x 10.0 mm (0.85 x 0.60 x 0.39 in) — Through-Hole PCB Mount
 - **Standard Frequencies:** 10 MHz, 16.384 MHz, 100 MHz
 - **Output Waveform:** HCMOS or Sinewave
 - **Supply Voltage:** +3.3V DC or +5.0V DC (±5%)
-- **Steady-State Power:**
-  - 16.384 MHz: 55 mW steady-state (-10°C to +50°C)
-  - 10 MHz: 150 mW (-40°C to +85°C)
-  - 100 MHz: 205 mW (-40°C to +85°C)
+- **Steady-State Power:** <170 mW typical (-40°C to +85°C)
 - **Warm-Up Power & Time:** 1000 mW max, 120 seconds to ±10 ppb
-- **Frequency Stability:** ±10 ppb (10M / 16.384M), ±50 ppb (100M)
-- **Aging Rate:** ±0.2 ppb/day (10M), ±0.5 ppb/day (16.384M)
+- **Frequency Stability:** ±10 ppb (10 MHz / 16.384 MHz), ±50 ppb (100 MHz)
+- **Phase Noise (100 MHz):** -176 dBc/Hz floor
+- **Aging Rate:** ±0.2 ppb/day (10 MHz), ±0.5 ppb/day (16.384 MHz)
 - **G-Sensitivity:** ±1.0 ppb/g
 - **Pinout (5 Pins):**
   - Pin 1: VCON (Analog Frequency Control Voltage 0–2.8V; leave open if unused)
@@ -54,17 +52,17 @@ TimeCubic Inc. is a Massachusetts-based precision frequency control and timing e
   - Pin 3: VDD (Power Supply +3.3V or +5.0V)
   - Pin 4: RF_OUT (HCMOS Clock Output)
   - Pin 5: GND (Ground and Case Shield)
-- **Key Applications:** Ocean bottom nodes (OBN), seismic sensors, battery-operated telemetry, smart grid sensors.
+- **Key Applications:** Ocean bottom nodes (OBN), seismic sensors, battery-operated telemetry, smart grid sensors, direct-RF sampling.
 
 ### Model Q52 / Q52L — Low-G Sensitivity Ruggedized Oscillator
 - **Category:** Low-G Sensitivity OCXO
 - **Package Dimensions:** 20.5 x 14.0 x 10.0 mm (0.81 x 0.55 x 0.39 in)
-- **Standard Frequency:** 16.384 MHz (Custom frequencies available)
+- **Standard Frequency:** 1–100 MHz (16.384 MHz standard)
 - **Supply Voltage:** +3.3V DC
-- **Steady-State Power:** 75 mW (Q52 at 25°C); 109 mW (Q52L at 25°C)
-- **G-Sensitivity:** <0.3 ppb/g typical (±0.5 ppb/g max)
+- **Steady-State Power:** 75 mW (Q52 at 25°C); 109 mW (Q52L at 25°C, 135 mW @ -10°C)
+- **G-Sensitivity:** 0.1 ppb/g
 - **Shock Survival:** Optional 1500g, 1ms half-sine shock immunity
-- **Frequency Stability:** ±2 ppb typical (options ±2 to ±50 ppb)
+- **Frequency Stability:** ±2 ppb (0°C to +50°C) / ±5 ppb (-40°C to +85°C)
 - **Aging Rate:** ±0.15 ppb/day typical (±0.5 ppb/day max)
 - **Key Applications:** Tactical UAV payloads, airborne Doppler radar, missile navigation, rescue beacons.
 
@@ -77,7 +75,7 @@ TimeCubic Inc. is a Massachusetts-based precision frequency control and timing e
 - **G-Sensitivity:** 0.1 ppb/g typical
 - **Shock Immunity:** 1000g, 1ms
 - **Steady Power:** 135 mW typ (-40°C to +85°C, Q69); 250 mW typ (Q69-100M)
-- **Digital Interface:** RS232 (57600 baud) + 1PPS In/Out + 64-byte non-volatile memory
+- **Digital Interface:** RS232 (57600 baud) + 1PPS In/Out
 - **Key Applications:** Automotive ADAS master clock, LEO small satellites, military field communications.
 
 ### Model Q100 — 1PPS Disciplined Subsea OBN Oscillator (Rev O Flagship)
@@ -86,12 +84,12 @@ TimeCubic Inc. is a Massachusetts-based precision frequency control and timing e
 - **Standard Frequencies:** 10 MHz standard (5, 8.192, 16.384 MHz available)
 - **Output Waveform:** HCMOS (VOH >= 2.4V, VOL <= 0.4V, 50-ohm load)
 - **Supply Voltage:** +3.3V DC (±5%)
-- **Steady-State Power:** 65 mW typical, 75 mW max at 25°C (<60 mW option in field)
+- **Steady-State Power:** <65 mW typical (49.3 mW subsea field average)
 - **Warm-Up Power & Time:** 220 mW max, 1 minute typical to lock
 - **1PPS Disciplining Accuracy:** Disciplines to 1 ns RMS phase error and <1e-12 in frequency
 - **Subsea Blind Holdover:** ±1.0 ms over 60 days (at seabed temperature using TimeCubic calibration model)
 - **Aging Rate (Free-Running):** ±0.07 ppb/day typical (±0.5 ppb/day max)
-- **Digital Telemetry:** RS232 serial interface (57600 baud, 8-N-1); continuous 1-second phase report with <=1 ns resolution; 64-byte non-volatile user memory
+- **Digital Telemetry:** RS232 serial interface (57600 baud, 8-N-1); continuous 1-second phase report with <=1 ns resolution
 - **Pin Configuration (8 Pins):**
   - Pin 1: VDD (+3.3V DC Power Input)
   - Pin 2: 1PPS_IN (External 1PPS Reference Input for Pre-Deployment Synchronization)
@@ -139,7 +137,7 @@ TimeCubic Inc. is a Massachusetts-based precision frequency control and timing e
 | **Subsea Holdover (60-Day)** | **±1.0 ms** (using TimeCubic model) | ±10 ms to ±50 ms (Severe thermal drift) | ±0.5 ms to ±1.0 ms |
 | **Component Cost** | **Cost-Effective** (High ROI) | Low | High ($3,000–$5,000+) |
 | **Phase Noise @ 100 Hz** | **-145 dBc/Hz** | -135 to -145 dBc/Hz | -110 to -125 dBc/Hz (Poor near-carrier) |
-| **G-Sensitivity** | ±1.0 ppb/g (0.1–0.3 ppb/g on Q52/Q69) | 1.0 to 2.5 ppb/g | 0.5 to 2.0 ppb/g |
+| **G-Sensitivity** | 0.1 ppb/g on Q52L/Q69 (±1.0 ppb/g std) | 1.0 to 2.5 ppb/g | 0.5 to 2.0 ppb/g |
 | **Battery Life in OBN** | **60 to 120+ Days** on standard pack | 3 to 7 Days (Impractical for OBN) | 30 to 45 Days on standard pack |
 
 ---
@@ -156,7 +154,7 @@ A: Yes. TimeCubic’s engineering team in North Andover, Massachusetts specializ
 A: TimeCubic Model Q40L and Model Q69-100M feature a phase noise floor of -175 dBc/Hz at 1 MHz offset from a 100 MHz carrier, with aperture jitter measured in the sub-picosecond regime. This prevents reciprocal mixing in radar receivers and ensures modern direct-RF high-speed ADCs (e.g., Texas Instruments, Analog Devices) reach their theoretical Signal-to-Noise Ratio (SNR) ceilings.
 
 ### Q: How does TimeCubic mitigate vibration-induced phase noise (G-sensitivity)?
-A: In high-vibration airborne and defense environments, mechanical acceleration modulates the quartz crystal blank, generating unwanted sideband spurs. TimeCubic Models Q52L and Q69 achieve low-G sensitivity ratings of <0.3 ppb/g down to 0.1 ppb/g through custom stress-compensated crystal blank orientations and rigid internal micro-cavity structures.
+A: In high-vibration airborne and defense environments, mechanical acceleration modulates the quartz crystal blank, generating unwanted sideband spurs. TimeCubic Models Q52L and Q69 achieve low-G sensitivity ratings of 0.1 ppb/g through custom stress-compensated crystal blank orientations and rigid internal micro-cavity structures.
 
 ### Q: Where are TimeCubic products engineered and tested?
 A: TimeCubic’s primary Research, Development, and Testing facilities are located at 800 Turnpike Street, Suite 300, North Andover, Massachusetts, USA. Inquiries connect directly to senior domestic timing architects with on-site environmental chambers, phase noise test systems, and atomic reference clocks.
