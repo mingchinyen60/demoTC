@@ -309,27 +309,27 @@
         The total fractional frequency shift under acceleration is modeled as a 3-dimensional sensitivity vector <strong>&Gamma;</strong> interacting with the applied acceleration vector <strong>a</strong>:
       </p>
 
-      <div class="math-callout bg-slate-900 border border-slate-800 shadow-lg p-6 rounded-xl text-white my-6 text-sm sm:text-base space-y-4">
+      <div class="math-callout bg-slate-900 border border-slate-800 shadow-lg p-5 rounded-xl text-white my-6 text-xs sm:text-sm space-y-3.5">
         <div>
           <span class="text-blue-400 font-bold">// 1. Static Acceleration Frequency Shift:</span>
-          <div class="text-white font-mono text-sm sm:text-base mt-1.5">&Delta;f / f<sub>0</sub> = <strong>&Gamma;</strong> &bull; <strong>a</strong> = |<strong>&Gamma;</strong>| &bull; |<strong>a</strong>| &bull; cos &theta;</div>
-          <div class="text-slate-300 mt-2 text-sm sm:text-[15px] leading-relaxed font-sans">
+          <div class="text-white font-mono text-sm mt-1.5">&Delta;f / f<sub>0</sub> = <strong>&Gamma;</strong> &bull; <strong>a</strong> = |<strong>&Gamma;</strong>| &bull; |<strong>a</strong>| &bull; cos &theta;</div>
+          <div class="text-slate-300 mt-1.5 text-xs sm:text-[13px] leading-relaxed font-sans">
             Where <strong>&Gamma;</strong> is the acceleration sensitivity vector (typically expressed in ppb/g or 10⁻⁹/g). A standard 2.0 ppb/g oscillator undergoing a 5-g sustained turn shifts carrier frequency by 10 ppb&mdash;instantly pulling receiver PLL tracking loops out of lock.
           </div>
         </div>
 
         <div class="pt-3 border-t border-slate-700">
           <span class="text-cyan-400 font-bold">// 2. Sinusoidal Vibration-Induced Phase Noise (Discrete Tones):</span>
-          <div class="text-white font-mono text-sm sm:text-base mt-1.5">&Lscr;(f<sub>v</sub>) = 20 &times; log<sub>10</sub> [ (|<strong>&Gamma;</strong>| &bull; f<sub>0</sub> &bull; A<sub>v</sub>) / (2 &bull; f<sub>v</sub>) ] &emsp;[dBc/Hz]</div>
-          <div class="text-slate-300 mt-2 text-sm sm:text-[15px] leading-relaxed font-sans">
+          <div class="text-white font-mono text-sm mt-1.5">&Lscr;(f<sub>v</sub>) = 20 &times; log<sub>10</sub> [ (|<strong>&Gamma;</strong>| &bull; f<sub>0</sub> &bull; A<sub>v</sub>) / (2 &bull; f<sub>v</sub>) ] &emsp;[dBc/Hz]</div>
+          <div class="text-slate-300 mt-1.5 text-xs sm:text-[13px] leading-relaxed font-sans">
             Where f<sub>0</sub> is carrier frequency (e.g., 10 MHz or 100 MHz), f<sub>v</sub> is vibration offset frequency, and A<sub>v</sub> is peak acceleration amplitude in g. Note that induced phase noise degrades by 20 dB per decade of acceleration!
           </div>
         </div>
 
         <div class="pt-3 border-t border-slate-700">
           <span class="text-amber-400 font-bold">// 3. Random Vibration Power Spectral Density (MIL-STD-810H Broadband):</span>
-          <div class="text-white font-mono text-sm sm:text-base mt-1.5">&Lscr;(f<sub>v</sub>) = 10 &times; log<sub>10</sub> [ ( |<strong>&Gamma;</strong>|<sup>2</sup> &bull; f<sub>0</sub><sup>2</sup> &bull; S<sub>g</sub>(f<sub>v</sub>) ) / ( 4 &bull; f<sub>v</sub><sup>2</sup> ) ] &emsp;[dBc/Hz]</div>
-          <div class="text-slate-300 mt-2 text-sm sm:text-[15px] leading-relaxed font-sans">
+          <div class="text-white font-mono text-sm mt-1.5">&Lscr;(f<sub>v</sub>) = 10 &times; log<sub>10</sub> [ ( |<strong>&Gamma;</strong>|<sup>2</sup> &bull; f<sub>0</sub><sup>2</sup> &bull; S<sub>g</sub>(f<sub>v</sub>) ) / ( 4 &bull; f<sub>v</sub><sup>2</sup> ) ] &emsp;[dBc/Hz]</div>
+          <div class="text-slate-300 mt-1.5 text-xs sm:text-[13px] leading-relaxed font-sans">
             Where S<sub>g</sub>(f<sub>v</sub>) is the acceleration spectral density in g<sup>2</sup>/Hz per MIL-STD-810H Method 514.8 Category 24. A standard 2.0 ppb/g oscillator under 0.04 g<sup>2</sup>/Hz random vibration suffers catastrophic phase skirt spreading across the entire 10 Hz to 2 kHz band!
           </div>
         </div>
