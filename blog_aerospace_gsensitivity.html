@@ -114,7 +114,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
           SWaP-C PRECISION TIMING
         </span>
-        <span class="text-slate-300">Ultra-Low Power Oscillators (&lt;60 mW) &amp; Atomic Standards</span>
+        <span class="text-slate-300">Low Power OCXO (&lt;65 mW typ. Q100 / 55 mW typ. Q50) &amp; Atomic Standards</span>
       </div>
       <div class="flex items-center gap-4 text-slate-400 font-mono text-[11px]">
         <span>North Andover, MA USA</span>
@@ -157,7 +157,7 @@
             <a href="blog_obn_timing.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-cyan-100 text-cyan-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;60 mW)</div>
+                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;65 mW typ.)</div>
                 <div class="text-[11px] text-slate-500">60-Day blind holdover &amp; CSAC comparison</div>
               </div>
             </a>
@@ -179,7 +179,7 @@
               <span class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
               <div>
                 <div class="text-xs font-bold text-slate-900">Smart Grid PMU GNSS Resilience (Q200)</div>
-                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% adaptive holdover</div>
+                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% timing margin</div>
               </div>
             </a>
             <div class="pt-2 border-t border-slate-100 px-2 mt-1">
@@ -287,7 +287,7 @@
           <strong>The TimeCubic Solution (Q52L &amp; Q69):</strong> Using stress-compensated SC-cut quartz across <strong>-40&deg;C to +85&deg;C</strong>, TimeCubic delivers low-G timing without the 3W&ndash;5W penalty of legacy military OCXOs:
           <ul class="list-disc pl-6 mt-2 space-y-1.5 text-sm sm:text-base text-slate-700">
             <li><strong>Model Q52L (Free-Running / VCON):</strong> <strong>0.1 ppb/g typ.</strong>, 1&ndash;100 MHz, 109 mW typ., optional 1500G shock (20.5 &times; 14.0 &times; 10.0 mm).</li>
-            <li><strong>Model Q69 (1PPS Disciplined):</strong> <strong>0.2 ppb/g typ.</strong>, 5&ndash;100 MHz, &lt;135&ndash;250 mW typ., 1000G shock, 1 ns RMS discipline, and -175 dBc/Hz floor at 100 MHz.</li>
+            <li><strong>Model Q69 (1PPS Disciplined):</strong> <strong>0.2 ppb/g typ.</strong>, 5&ndash;100 MHz, 135 mW typ. (200 mW max) Q69 / 250 mW typ. (400 mW max) Q69-100M @ 25&deg;C, 1,000 g shock, 1 ns RMS discipline, and -175 dBc/Hz floor at 100 MHz.</li>
           </ul>
         </li>
       </ul>
@@ -415,18 +415,18 @@
             <tr class="bg-blue-50/70 border-2 border-blue-400">
               <td class="font-bold text-blue-900">TimeCubic Q52L (Free-Running / VCON)</td>
               <td class="text-blue-700 font-bold">0.1 ppb/g typ.</td>
-              <td class="text-blue-900 font-bold">109 mW typ. @ 25&deg;C (135 mW @ -10&deg;C)</td>
-              <td class="text-blue-900 font-bold">-40&deg;C to +85&deg;C (&plusmn;5 ppb; &plusmn;2 ppb 0~+50&deg;C)</td>
+              <td class="text-blue-900 font-bold">109 mW typ. @ 25&deg;C (135 mW max @ -10&deg;C)</td>
+              <td class="text-blue-900 font-bold">-40&deg;C to +85&deg;C (&plusmn;5 ppb; &plusmn;2 ppb 0&deg;C to +50&deg;C)</td>
               <td class="text-blue-900 font-bold">20.5 &times; 14.0 &times; 10.0 mm</td>
               <td class="text-emerald-700">1500G 1ms shock opt.; no dampers</td>
             </tr>
             <tr class="bg-blue-50/50 border-2 border-blue-300">
               <td class="font-bold text-blue-900">TimeCubic Q69 (1PPS Disciplined OCXO)</td>
               <td class="text-blue-700 font-bold">0.2 ppb/g typ. (better opt.)</td>
-              <td class="text-blue-900 font-bold">&lt;135 mW typ. (&lt;250 mW @ 100 MHz)</td>
+              <td class="text-blue-900 font-bold">135 mW typ. / 200 mW max (Q69) &bull; 250 mW typ. / 400 mW max (Q69-100M) @ 25&deg;C</td>
               <td class="text-blue-900 font-bold">-40&deg;C to +85&deg;C (&plusmn;0.1 ppb typ.)</td>
               <td class="text-blue-900 font-bold">39.1 &times; 34.0 &times; 13.7 mm</td>
-              <td class="text-emerald-700">1000G 1ms shock; 30s warm-up; 1PPS holdover</td>
+              <td class="text-emerald-700">1000G 1ms shock; 30 s (Q69) / 120 s (Q69-100M) warm-up; 1PPS holdover</td>
             </tr>
           </tbody>
         </table>
@@ -503,7 +503,7 @@
             <tr>
               <td class="p-3 font-bold text-slate-900">Broadband Phase Noise Floor</td>
               <td class="p-3 text-emerald-600 font-bold bg-blue-50/30">&le; -175 dBc/Hz (Q69 @ 100 MHz, 1 MHz offset)</td>
-              <td class="p-3 text-red-600 font-semibold">-145 to -155 dBc/Hz (10 to 20 dB higher noise)</td>
+              <td class="p-3 text-red-600 font-semibold">-145 to -155 dBc/Hz (20 to 30 dB higher noise)</td>
               <td class="p-3">TimeCubic prevents direct-RF ADC SNR ceiling degradation</td>
             </tr>
             <tr>
@@ -526,7 +526,7 @@
             </tr>
             <tr>
               <td class="p-3 font-bold text-slate-900">Operating Power</td>
-              <td class="p-3 text-emerald-600 font-bold bg-blue-50/30">109 mW (Q52L @ 25&deg;C) / 135&ndash;250 mW (Q69 -40~+85&deg;C)</td>
+              <td class="p-3 text-emerald-600 font-bold bg-blue-50/30">109 mW typ. / 135 mW max (Q52L) &bull; 135 mW typ. (Q69) / 250 mW typ. (Q69-100M) @ 25&deg;C</td>
               <td class="p-3">35 mW to 150 mW</td>
               <td class="p-3">Low-power SWaP-C envelope without RF phase noise penalty</td>
             </tr>
@@ -548,7 +548,7 @@
         As tactical unmanned platforms move toward smaller form factors, longer loiter endurances, and higher-frequency RF datalinks, the legacy paradigm of consuming 5 Watts of prime power to heat a bulky oscillator is obsolete. 
       </p>
       <p>
-        By delivering <strong>0.1 ppb/g (Q52L) and 0.2 ppb/g (Q69) acceleration immunity, low operating power (109 mW to 250 mW), 1000G&ndash;1500G shock options, and -40&deg;C to +85&deg;C thermal compliance</strong>, the TimeCubic Q52L and Q69 oscillators provide avionics architects with the optimal balance of dynamic phase stability, mission longevity, and payload SWaP-C savings.
+        By delivering <strong>0.1 ppb/g typ. (Q52L) and 0.2 ppb/g typ. (Q69) acceleration immunity, low operating power (109&ndash;250 mW typ.), 1000G&ndash;1500G shock options, and -40&deg;C to +85&deg;C thermal compliance</strong>, the TimeCubic Q52L and Q69 oscillators provide avionics architects with the optimal balance of dynamic phase stability, mission longevity, and payload SWaP-C savings.
       </p>
 
     </div>
@@ -596,7 +596,7 @@
               </span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200/60">
-              While SiTime MEMS oscillators achieve low G-sensitivity (0.01 to 0.5 ppb/g), they suffer from 10 to 20 dB worse phase noise (-145 to -155 dBc/Hz broadband floor vs. -175 dBc/Hz on Q69-100M), higher close-in 1/f noise, and spurious phase jitter from internal fractional-N PLL synthesizers. TimeCubic Q52L (0.1 ppb/g typ.) and Q69 (0.2 ppb/g typ.) deliver pure SC-cut phase noise and autonomous microsecond holdover (&plusmn;5 &mu;s / 24h or &plusmn;1.5 &mu;s / 12h on Q69) within a low-power envelope.
+              While SiTime MEMS oscillators achieve low G-sensitivity (0.01 to 0.5 ppb/g), they suffer from 20 to 30 dB worse phase noise (-145 to -155 dBc/Hz broadband floor vs. -175 dBc/Hz on Q69-100M), higher close-in 1/f noise, and spurious phase jitter from internal fractional-N PLL synthesizers. TimeCubic Q52L (0.1 ppb/g typ.) and Q69 (0.2 ppb/g typ.) deliver pure SC-cut phase noise and autonomous microsecond holdover (&plusmn;5 &mu;s / 24h or &plusmn;1.5 &mu;s / 12h on Q69) within a low-power envelope.
             </div>
           </details>
             
@@ -654,7 +654,7 @@
           <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-3">Products</h4>
           <ul class="space-y-2 text-xs">
             <li><a href="products.html#model-q40" class="hover:text-blue-400">Model Q40 (12.5mm Low-Noise)</a></li>
-            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;170 mW Oscillator)</a></li>
+            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;170 mW typ. Oscillator)</a></li>
             <li><a href="products.html#model-q52l" class="hover:text-blue-400">Model Q52L (Low-G Rugged)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400">Model Q69 (Rapid Warm-Up)</a></li>
             <li><a href="q100.html" class="hover:text-blue-400">Model Q100 (1PPS Disciplined)</a></li>

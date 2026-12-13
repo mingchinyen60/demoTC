@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | TimeCubic Inc. - Low Power OCXO &amp; Precision Timing</title>
-  <meta name="description" content="Learn about TimeCubic Inc. leadership in low power OCXO and oscillator systems (<60 mW), low g-sensitivity designs for Radar &amp; C-UAS, and 30+ years engineering heritage in North Andover, MA.">
+  <meta name="description" content="Learn about TimeCubic Inc. leadership in low power OCXO and oscillator systems (&lt;65 mW typ. Q100 / 55 mW typ. Q50 @ 16.384 MHz), low g-sensitivity designs for Radar &amp; C-UAS, and 30+ years engineering heritage in North Andover, MA.">
   <meta name="keywords" content="low power OCXO, low power oscillator, low g-sensitivity OCXO, low g-sensitivity oscillator, high precision OCXO, low phase noise OCXO, low jitter, OBN, ocean bottom node, on the move, C-UAS, Radar, TimeCubic Inc">
   <link rel="icon" type="image/png" href="assets/brand/timecubic_logo.png">
   
@@ -84,9 +84,9 @@
         "addressCountry": "US"
       },
       "knowsAbout": [
-        "Low power OCXO (<60 mW)",
+        "Low power OCXO (<65 mW typ. Q100 / 55 mW typ. Q50)",
         "Low power oscillator",
-        "Low G-sensitivity OCXO (0.1 ppb/g)",
+        "Low G-sensitivity OCXO (0.1–0.2 ppb/g)",
         "Low G-sensitivity oscillator",
         "High precision OCXO",
         "Low phase noise OCXO (-175 dBc/Hz)",
@@ -109,7 +109,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
           SWaP-C PRECISION TIMING
         </span>
-        <span class="text-slate-300">Ultra-Low Power Oscillators (&lt;60 mW) &amp; Atomic Standards</span>
+        <span class="text-slate-300">Low Power OCXO (&lt;65 mW typ. Q100 / 55 mW typ. Q50) &amp; Atomic Standards</span>
       </div>
       <div class="flex items-center gap-4 text-slate-400 font-mono text-[11px]">
         <span>North Andover, MA USA</span>
@@ -155,7 +155,7 @@
             <a href="blog_obn_timing.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-cyan-100 text-cyan-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;60 mW)</div>
+                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;65 mW typ.)</div>
                 <div class="text-[11px] text-slate-500">60-Day blind holdover &amp; CSAC comparison</div>
               </div>
             </a>
@@ -177,7 +177,7 @@
               <span class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
               <div>
                 <div class="text-xs font-bold text-slate-900">Smart Grid PMU GNSS Resilience (Q200)</div>
-                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% adaptive holdover</div>
+                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% timing margin</div>
               </div>
             </a>
             <div class="pt-2 border-t border-slate-100 px-2 mt-1">
@@ -307,7 +307,7 @@
               </span>
             </summary>
             <div class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed pt-2 border-t border-slate-200/60">
-              Traditional OCXOs consume 1.5 W to 3 W because heating the bulk package loses thermal energy to the ambient environment. TimeCubic invented a proprietary high-vacuum micro-ovenized thermal isolation architecture that maintains SC-cut crystal resonance at sub-60 mW steady-state power (<45 mW in Model Q100). This delivers sub-ppb frequency holdover with atomic clock performance at 1/10th the power consumption.
+              Traditional OCXOs consume 1.5 W to 3 W because heating the bulk package loses thermal energy to the ambient environment. TimeCubic invented a proprietary high-vacuum micro-ovenized thermal isolation architecture that maintains SC-cut crystal resonance at ultra-low steady-state power (&lt;65 mW typ. / 75 mW max at 25&deg;C in Model Q100; 55 mW typ. @ 16.384 MHz in Model Q50). This delivers sub-ppb frequency holdover with extreme power efficiency.
             </div>
           </details>
 
@@ -360,7 +360,7 @@
           <h4 class="text-xs sm:text-sm font-mono font-bold uppercase text-slate-200 tracking-wider mb-4">Product Lineup</h4>
           <ul class="space-y-2.5 text-sm">
             <li><a href="products.html#model-q40" class="hover:text-blue-400 transition-colors">Model Q40 Low-Noise (12.5mm)</a></li>
-            <li><a href="q050.html" class="hover:text-blue-400 transition-colors">Model Q50 Low Power (&lt;170 mW)</a></li>
+            <li><a href="q050.html" class="hover:text-blue-400 transition-colors">Model Q50 Low Power (&lt;170 mW typ.)</a></li>
             <li><a href="products.html#model-q52" class="hover:text-blue-400 transition-colors">Model Q52 OBN (16.384 MHz)</a></li>
             <li><a href="products.html#model-q52l" class="hover:text-blue-400 transition-colors">Model Q52L Low-G (1&ndash;100 MHz)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400 transition-colors">Model Q69 Rapid Warm-Up (30s)</a></li>
@@ -379,6 +379,7 @@
             <li><a href="assets/pdf/q50_datasheet_rev_b.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q50 Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/Q52L-16M384_Rev_B.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52L Rev B Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q52_datasheet_rev_c.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52 Rev C Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/Q69_Rev_c.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q69 Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q69-100M Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q100_datasheet_rev_o.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100 Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q100z_datasheet_rev_h.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100z Datasheet (PDF)</span></a></li>

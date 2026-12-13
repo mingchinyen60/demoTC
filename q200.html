@@ -62,7 +62,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="product">
   <meta property="og:title" content="Model Q200 | High Precision OCXO Satellite Disciplined Timing Receiver | TimeCubic">
-  <meta property="og:description" content="Model Q200 delivers high precision OCXO satellite-disciplined timing with adaptive holdover (±1.0 µs / 24h) and low jitter clocking for Radar, C-UAS, and mobile systems on the move.">
+  <meta property="og:description" content="Model Q200 delivers high precision OCXO satellite-disciplined timing with adaptive 24h holdover (&plusmn;1.5 &mu;s std Code 15 / &plusmn;1.0 &mu;s opt. Code 10 across &plusmn;5&deg;C) and low jitter clocking for Radar, C-UAS, and mobile systems on the move.">
   <meta property="og:url" content="https://www.timecubic.com/q200">
   <meta property="og:site_name" content="TimeCubic Inc.">
   <meta property="og:image" content="https://timecubic.com/assets/products/product_q200.png">
@@ -79,24 +79,24 @@
         "name": "TimeCubic Model Q200 Satellite Disciplined Timing Receiver",
         "model": "Model Q200 (Rev J)",
         "image": "https://timecubic.com/assets/products/product_q200.png",
-        "description": "Satellite-disciplined timing receiver module providing adaptive DSP holdover of ±1.0 µs / 24h, IEEE C37.118 TVE < 1% compliance, and simultaneous 5/8.192/10 MHz clock outputs.",
+        "description": "Satellite-disciplined timing receiver module providing adaptive DSP 24h holdover of ±1.5 µs max (Std Code 15) or ±1.0 µs max (Opt. Code 10) across ±5°C, IEEE C37.118 TVE < 1% (±26.5 µs @ 60 Hz) timing margin, and simultaneous 5/8.192/10 MHz clock outputs.",
         "brand": { "@type": "Brand", "name": "TimeCubic" },
         "manufacturer": { "@type": "Organization", "name": "TimeCubic Inc.", "url": "https://timecubic.com/" },
         "category": "Satellite Disciplined Timing Subsystem",
         "additionalProperty": [
         {
           "@type": "PropertyValue",
-          "name": "Holdover Time Error (24 Hours)",
-          "value": "< 1.5 µs (under ±5°C dynamic thermal slew) / < 1.0 µs (constant temp)"
+          "name": "Holdover Time Error (24 Hours, Std Code 15)",
+          "value": "±1.5 µs max (across ±5°C operating temperature range)"
         },
         {
           "@type": "PropertyValue",
-          "name": "Holdover Time Error (12 Hours)",
-          "value": "< 1.2 µs (under ±5°C dynamic thermal slew) / < 0.8 µs (constant temp)"
+          "name": "Holdover Time Error (24 Hours, Opt. Code 10)",
+          "value": "±1.0 µs max (across ±5°C operating temperature range)"
         },
-          { "@type": "PropertyValue", "name": "Holdover Performance", "value": "±1.0 µs / 24h over ±5°C ambient excursion (Code 10)" },
+          { "@type": "PropertyValue", "name": "Holdover Performance", "value": "±1.5 µs max (Std Code 15) / ±1.0 µs max (Opt. Code 10) per 24h over ±5°C" },
           { "@type": "PropertyValue", "name": "Clock Outputs", "value": "10 MHz HCMOS (5 MHz, 8.192 MHz simultaneous outputs available)" },
-          { "@type": "PropertyValue", "name": "Power Consumption", "value": "3.0 W steady-state @ 25°C, 9.0 W warmup" },
+          { "@type": "PropertyValue", "name": "Power Consumption", "value": "3 W typ. @ 25°C (+5 V DC), 9 W typ. warm-up (5 min)" },
           { "@type": "PropertyValue", "name": "Digital Interface", "value": "RS232 (57600 baud) Time of Day (ToD) & Phase Telemetry" },
           { "@type": "PropertyValue", "name": "Package Dimensions", "value": "50.8 x 50.8 x 23.0 mm (2.00 x 2.00 x 0.91 in), MAC 35, 55, 57 pin compatible" }
         ],
@@ -108,10 +108,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does Model Q200 meet requirements for 1.5 µs holdover over 12 hours and 24 hours?",
+            "name": "Does Model Q200 achieve ±1.0 to ±1.5 µs 24-hour holdover during GNSS outages?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Model Q200 achieves accumulated time error below 0.8 µs over 12 hours and below 1.0 µs over 24 hours under constant temperature (<0.4 µs in 4 hours). Under dynamic ambient temperature fluctuations of ±5°C/hr, Q200 keeps time error under 1.2 µs at 12 hours and under 1.5 µs at 24 hours, strictly compliant with IEEE C37.118 and ITU-T G.8273.1 Class C standards."
+              "text": "Yes. Across a ±5°C operating temperature range (after 7 days continuous operation and 1 day disciplining), Model Q200 guarantees 24-hour holdover time error within ±1.5 µs max (Standard Code 15) or ±1.0 µs max (Optional Code 10)—well inside the IEEE C37.118 TVE < 1% (±26.5 µs at 60 Hz / ±31.8 µs at 50 Hz) timing margin."
             }
           },
           {
@@ -119,7 +119,7 @@
             "name": "How does Model Q200 maintain timing holdover during GNSS jamming or loss?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Model Q200 continuously models crystal aging and ambient thermal gradients using an internal adaptive Kalman filter algorithm while GNSS is healthy. If satellite signals are jammed, spoofed, or lost, it dynamically compensates the frequency output to maintain ±1.0 µs holdover over 24 hours."
+              "text": "Model Q200 continuously models crystal aging and ambient thermal gradients using an internal adaptive Kalman filter algorithm while GNSS is healthy. If satellite signals are jammed, spoofed, or lost, it dynamically compensates the frequency output to maintain ±1.5 µs max (Std Code 15) or ±1.0 µs max (Opt. Code 10) holdover over 24 hours across ±5°C."
             }
           },
           {
@@ -127,7 +127,7 @@
             "name": "Does Model Q200 meet smart grid PMU requirements under IEEE C37.118?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. IEEE C37.118 standard for synchrophasor measurements requires Total Vector Error (TVE) below 1%, corresponding to a maximum time error of ±26 µs on 60 Hz grids and ±31 µs on 50 Hz grids. Model Q200's ±1.0 µs 24-hour holdover stays well within this limit."
+              "text": "Yes. IEEE C37.118 standard for synchrophasor measurements requires Total Vector Error (TVE) below 1%, corresponding to a maximum time error of ±26.5 µs on 60 Hz grids and ±31.8 µs on 50 Hz grids. Model Q200's ±1.5 µs (Std) / ±1.0 µs (Opt.) 24-hour holdover provides ample timing margin within this limit."
             }
           }
         ]
@@ -146,7 +146,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
           SWaP-C PRECISION TIMING
         </span>
-        <span class="text-slate-300">Ultra-Low Power Oscillators (&lt;60 mW) &amp; Atomic Standards</span>
+        <span class="text-slate-300">Low Power OCXO (&lt;65 mW typ. Q100 / 55 mW typ. Q50) &amp; Atomic Standards</span>
       </div>
       <div class="flex items-center gap-4 text-slate-400 font-mono text-[11px]">
         <span>North Andover, MA USA</span>
@@ -192,7 +192,7 @@
             <a href="blog_obn_timing.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-cyan-100 text-cyan-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;60 mW)</div>
+                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;65 mW typ.)</div>
                 <div class="text-[11px] text-slate-500">60-Day blind holdover &amp; CSAC comparison</div>
               </div>
             </a>
@@ -214,7 +214,7 @@
               <span class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
               <div>
                 <div class="text-xs font-bold text-slate-900">Smart Grid PMU GNSS Resilience (Q200)</div>
-                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% adaptive holdover</div>
+                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% timing margin</div>
               </div>
             </a>
             <div class="pt-2 border-t border-slate-100 px-2 mt-1">
@@ -310,7 +310,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-cyan-600"></span>
                 <h4 class="text-sm font-mono font-bold text-slate-900">Short Term Hold Over</h4>
               </div>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-50 text-cyan-700 font-semibold border border-cyan-200">&plusmn;1.0 &mu;s / 24h</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-50 text-cyan-700 font-semibold border border-cyan-200">&plusmn;1.5 / &plusmn;1.0 &mu;s / 24h</span>
             </div>
             <div class="bg-slate-50/60 rounded-xl p-3 border border-slate-100 flex items-center justify-center">
               <img src="assets/charts/q200_performance_curve_2.png" alt="Model Q200 Short Term Hold Over" class="w-full h-auto object-contain rounded">
@@ -382,7 +382,7 @@
               <div class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold shrink-0">&check;</div>
               <div>
                 <strong class="text-xs font-bold text-slate-900">Radar &amp; C-UAS Holdover Synchronization</strong>
-                <p class="text-xs text-slate-500">Maintains &plusmn;1.0 &mu;s / 24-hour holdover over &plusmn;5&deg;C ambient temperature swings for Radar, C-UAS, and tactical vehicles on the move.</p>
+                <p class="text-xs text-slate-500">Maintains &plusmn;1.5 &mu;s std (Code 15) / &plusmn;1.0 &mu;s opt. (Code 10) 24-hour holdover over &plusmn;5&deg;C ambient temperature swings for Radar, C-UAS, and tactical vehicles on the move.</p>
               </div>
             </div>
 
@@ -415,11 +415,11 @@
               </tr>
               <tr>
                 <td class="py-2.5 font-mono text-slate-500">Steady-State Power</td>
-                <td class="py-2.5 font-bold text-slate-800">3.0 W typ @ 25&deg;C</td>
+                <td class="py-2.5 font-bold text-slate-800">3 W typ. @ 25&deg;C (+5V DC)</td>
               </tr>
               <tr>
                 <td class="py-2.5 font-mono text-slate-500">Warm-Up Power &amp; Time</td>
-                <td class="py-2.5 font-bold text-slate-800">9.0 W max (5 min to within &plusmn;5 ppb)</td>
+                <td class="py-2.5 font-bold text-slate-800">9 W typ. (5 min to within &plusmn;5 ppb)</td>
               </tr>
               <tr>
                 <td class="py-2.5 font-mono text-slate-500">Disciplined Accuracy</td>
@@ -490,7 +490,7 @@
               <span class="text-blue-600 font-mono text-base transition-transform group-open:rotate-180">&darr;</span>
             </summary>
             <div class="mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
-              When GNSS is active, Model Q200 continuously trains an adaptive Kalman filter on internal temperature excursions and crystal aging. During jamming or spoofing attacks, it activates proprietary holdover algorithms, maintaining <strong>&plusmn;1.0 &mu;s timing error over 24 hours</strong> (&plusmn;5&deg;C variation), keeping PMUs fully compliant with IEEE C37.118 TVE &lt; 1%.
+              When GNSS is active, Model Q200 continuously trains an adaptive Kalman filter on internal temperature excursions and crystal aging. During jamming or spoofing attacks, it activates proprietary holdover algorithms, maintaining <strong>&plusmn;1.5 &mu;s max (Std Code 15) / &plusmn;1.0 &mu;s max (Opt. Code 10) timing error over 24 hours</strong> (&plusmn;5&deg;C variation), keeping PMUs well inside IEEE C37.118 TVE &lt; 1% (&plusmn;26.5 &mu;s @ 60 Hz).
             </div>
           </details>
 
@@ -539,7 +539,7 @@
           <h4 class="text-sm sm:text-base font-mono font-bold uppercase text-slate-200 tracking-wider mb-4">Product Lineup</h4>
           <ul class="space-y-2.5 text-sm">
             <li><a href="products.html#model-q40" class="hover:text-blue-400 transition-colors">Model Q40 Low-Noise (12.5mm)</a></li>
-            <li><a href="q050.html" class="hover:text-blue-400 transition-colors">Model Q50 Ultra-Low Power (&lt;60 mW)</a></li>
+            <li><a href="q050.html" class="hover:text-blue-400 transition-colors">Model Q50 Low Power (&lt;170 mW typ.)</a></li>
             <li><a href="products.html#model-q52" class="hover:text-blue-400 transition-colors">Model Q52 OBN (16.384 MHz)</a></li>
             <li><a href="products.html#model-q52l" class="hover:text-blue-400 transition-colors">Model Q52L Low-G (1&ndash;100 MHz)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400 transition-colors">Model Q69 Rapid Warm-Up (30s)</a></li>
@@ -558,6 +558,7 @@
             <li><a href="assets/pdf/q50_datasheet_rev_b.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q50 Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/Q52L-16M384_Rev_B.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52L Rev B Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q52_datasheet_rev_c.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q52 Rev C Datasheet (PDF)</span></a></li>
+            <li><a href="assets/pdf/Q69_Rev_c.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q69 Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/Q69-100M-rev_C.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q69-100M Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q100_datasheet_rev_o.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100 Datasheet (PDF)</span></a></li>
             <li><a href="assets/pdf/q100z_datasheet_rev_h.pdf" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg><span>Q100z Datasheet (PDF)</span></a></li>
