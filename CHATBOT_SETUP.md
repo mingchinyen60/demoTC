@@ -12,14 +12,14 @@ Open your local `.dev.vars` file in the project root and add:
 
 ```ini
 GEMINI_API_KEY=your_actual_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-Lite
 ```
 
 ### Optional: Test Transcript Emails Safely
 While testing on `dev-chatbot`, you can route chat transcripts to your own inbox instead of `info@timecubic.com` by adding this line to `.dev.vars`:
 
 ```ini
-CHAT_NOTIFICATION_EMAIL=your_test_email@example.com
+CHAT_NOTIFICATION_EMAIL=info@timecubic.com
 ```
 
 When `CHAT_NOTIFICATION_EMAIL` is omitted (such as in Cloudflare Production), transcripts automatically go to `NOTIFICATION_EMAIL` or `info@timecubic.com`.
