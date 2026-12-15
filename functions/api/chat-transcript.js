@@ -1,61 +1,118 @@
 // Cloudflare Pages Function: /api/chat-transcript
-// Analyzes chatbot conversation keywords and emails consolidated transcripts via Resend.
+// Analyzes chatbot conversation keywords and emails consolidated transcripts via Resend
+// with origin checks, rate limits, payload caps, and signed session verification.
 
 import { analyzeConversation } from "../../lib/chatbot-knowledge.js";
+import {
+  MAX_TRANSCRIPT_BODY_BYTES,
+  buildPreflightResponse,
+  checkRateLimit,
+  evaluateOrigin,
+  getClientIp,
+  isSessionRequired,
+  isTurnstileConfigured,
+  jsonResponse,
+  readJsonBodyWithLimit,
+  sanitizePagePath,
+  sanitizeSessionId,
+  verifySessionToken
+} from "../../lib/chatbot-security.js";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_TRANSCRIPT_MESSAGES = 40;
+const MAX_TRANSCRIPT_MSG_CHARS = 2000;
+const ALLOWED_TRIGGERS = new Set(["lead_submitted", "send_to_engineering", "session_close"]);
+const RESEND_TIMEOUT_MS = 15000;
 
-const CORS_HEADERS = {
-  "Content-Type": "application/json",
-  "Access-Control-Allow-Origin": "*"
-};
-
-export async function onRequestOptions() {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type"
-    }
-  });
+export async function onRequestOptions(context) {
+  return buildPreflightResponse(context.request, context.env, "POST, OPTIONS");
 }
 
 export async function onRequestPost(context) {
+  const env = context.env || {};
+  const originCheck = evaluateOrigin(context.request, env);
+  if (!originCheck.allowed) {
+    return jsonResponse({ success: false, emailSent: false, error: "Origin not allowed." }, 403, originCheck.corsOrigin);
+  }
+
   try {
-    let data;
-    try {
-      const rawText = await context.request.text();
-      data = JSON.parse(rawText);
-    } catch {
-      return jsonResponse({ success: false, emailSent: false, error: "Invalid JSON payload." }, 400);
+    // 1. Bounded JSON body read
+    const bodyResult = await readJsonBodyWithLimit(context.request, MAX_TRANSCRIPT_BODY_BYTES);
+    if (!bodyResult.ok) {
+      return jsonResponse(
+        { success: false, emailSent: false, error: bodyResult.error },
+        bodyResult.status,
+        originCheck.corsOrigin
+      );
     }
 
-    const { sessionId, trigger = "session_close", page = "/", messages, lead, website_hp } = data || {};
+    const data = bodyResult.data || {};
+    const { sessionId, trigger: rawTrigger = "session_close", page = "/", messages, lead, website_hp } = data;
+    const trigger = ALLOWED_TRIGGERS.has(rawTrigger) ? rawTrigger : "session_close";
 
-    // 1. Spam honeypot filtering
+    // 2. Spam honeypot filtering
     if (website_hp && String(website_hp).trim().length > 0) {
-      return jsonResponse({
-        success: true,
-        emailSent: false,
-        skipped: "honeypot"
-      }, 200);
+      return jsonResponse(
+        {
+          success: true,
+          emailSent: false,
+          skipped: "honeypot"
+        },
+        200,
+        originCheck.corsOrigin
+      );
     }
 
-    // 2. Validate messages array
+    // 3. Signed session token verification
+    const clientIp = getClientIp(context.request);
+    const sanitizedSid = sanitizeSessionId(sessionId);
+    const token =
+      context.request.headers.get("X-TC-Chat-Session") ||
+      (typeof data.sessionToken === "string" ? data.sessionToken : "");
+
+    if (isSessionRequired(context.request, env) || token) {
+      const verification = await verifySessionToken(
+        token,
+        {
+          clientIp,
+          sessionId: sanitizedSid,
+          requireTurnstile: isTurnstileConfigured(env)
+        },
+        env
+      );
+      if (!verification.valid) {
+        return jsonResponse(
+          {
+            success: false,
+            emailSent: false,
+            code: "SESSION_INVALID",
+            error: "Chat session could not be verified. Please refresh and try again."
+          },
+          403,
+          originCheck.corsOrigin
+        );
+      }
+    }
+
+    // 4. Validate messages array (bounded to last MAX_TRANSCRIPT_MESSAGES)
     if (!Array.isArray(messages)) {
-      return jsonResponse({
-        success: false,
-        emailSent: false,
-        error: "Messages array is required."
-      }, 400);
+      return jsonResponse(
+        {
+          success: false,
+          emailSent: false,
+          error: "Messages array is required."
+        },
+        400,
+        originCheck.corsOrigin
+      );
     }
 
     const sanitizedMessages = messages
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+      .slice(-MAX_TRANSCRIPT_MESSAGES)
       .map((m) => ({
         role: m.role,
-        content: m.content.trim().slice(0, 4000),
+        content: m.content.trim().slice(0, MAX_TRANSCRIPT_MSG_CHARS),
         timestamp: typeof m.timestamp === "string" ? m.timestamp : null
       }))
       .filter((m) => m.content.length > 0);
@@ -72,51 +129,106 @@ export async function onRequestPost(context) {
     const hasValidLeadEmail = Boolean(safeLead.email && EMAIL_REGEX.test(safeLead.email));
 
     if (trigger === "lead_submitted" && !hasValidLeadEmail) {
-      return jsonResponse({
-        success: false,
-        emailSent: false,
-        error: "Please provide a valid work email address."
-      }, 400);
+      return jsonResponse(
+        {
+          success: false,
+          emailSent: false,
+          error: "Please provide a valid work email address."
+        },
+        400,
+        originCheck.corsOrigin
+      );
     }
 
     // Skip noisy single-message anonymous bounces on tab close
     if (trigger === "session_close" && !hasValidLeadEmail && analysis.userTurnCount < 2) {
-      return jsonResponse({
-        success: true,
-        emailSent: false,
-        skipped: "below_min_turns"
-      }, 200);
+      return jsonResponse(
+        {
+          success: true,
+          emailSent: false,
+          skipped: "below_min_turns"
+        },
+        200,
+        originCheck.corsOrigin
+      );
     }
 
     // Require at least one message if no lead info was submitted
     if (sanitizedMessages.length === 0 && !hasValidLeadEmail) {
-      return jsonResponse({
-        success: false,
-        emailSent: false,
-        error: "Cannot send an empty chat transcript."
-      }, 400);
+      return jsonResponse(
+        {
+          success: false,
+          emailSent: false,
+          error: "Cannot send an empty chat transcript."
+        },
+        400,
+        originCheck.corsOrigin
+      );
     }
 
-    // 3. Read environment variables securely
-    const env = context.env || {};
+    const safeSessionId = sanitizedSid || "TC-CHAT-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+    // 5. Rate limit email dispatch per IP and per sessionId (only after passing skip checks)
+    const ipRate = await checkRateLimit({
+      namespace: "transcript-ip",
+      key: clientIp,
+      limit: 4,
+      windowMs: 10 * 60 * 1000,
+      env
+    });
+    if (!ipRate.allowed) {
+      return jsonResponse(
+        {
+          success: false,
+          emailSent: false,
+          error: "Too many transcript requests. Please wait a few minutes or email info@timecubic.com directly."
+        },
+        429,
+        originCheck.corsOrigin,
+        { "Retry-After": String(ipRate.retryAfterSec) }
+      );
+    }
+
+    const sidRate = await checkRateLimit({
+      namespace: "transcript-sid",
+      key: safeSessionId,
+      limit: 2,
+      windowMs: 10 * 60 * 1000,
+      env
+    });
+    if (!sidRate.allowed) {
+      return jsonResponse(
+        {
+          success: false,
+          emailSent: false,
+          error: "Transcript limit reached for this chat session. Please email info@timecubic.com if you need additional follow-up."
+        },
+        429,
+        originCheck.corsOrigin,
+        { "Retry-After": String(sidRate.retryAfterSec) }
+      );
+    }
+
+    // 6. Read environment variables securely
     const resendApiKey = env.RESEND_API_KEY;
     const recipientEmail = env.CHAT_NOTIFICATION_EMAIL || env.NOTIFICATION_EMAIL || "info@timecubic.com";
     const recipientMode = env.CHAT_NOTIFICATION_EMAIL ? "test_override" : "default";
     const configuredFrom = env.RESEND_FROM || "TimeCubic RFQ Gateway <onboarding@resend.dev>";
 
     if (!resendApiKey) {
-      return jsonResponse({
-        success: false,
-        emailSent: false,
-        error: "RESEND_API_KEY is not configured on the server."
-      }, 503);
+      return jsonResponse(
+        {
+          success: false,
+          emailSent: false,
+          error: "RESEND_API_KEY is not configured on the server."
+        },
+        503,
+        originCheck.corsOrigin
+      );
     }
 
-    // 4. Compose Subject & Email Body
-    const safeSessionId = typeof sessionId === "string" && sessionId.trim()
-      ? sessionId.trim().slice(0, 40)
-      : "TC-CHAT-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-    const safePage = typeof page === "string" && page.trim() ? page.trim().slice(0, 160) : "/";
+    // 7. Compose Subject & Email Body
+    const safePage = sanitizePagePath(page);
     const timestamp = new Date().toISOString();
 
     const summaryParts = [...analysis.matchedProducts, ...analysis.matchedTopics].slice(0, 3);
@@ -273,14 +385,35 @@ export async function onRequestPost(context) {
       resendPayload.reply_to = replyToAddress;
     }
 
-    const resendRes = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(resendPayload)
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), RESEND_TIMEOUT_MS);
+    let resendRes;
+    try {
+      resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json"
+        },
+        signal: controller.signal,
+        body: JSON.stringify(resendPayload)
+      });
+    } catch (fetchErr) {
+      if (fetchErr?.name === "AbortError") {
+        return jsonResponse(
+          {
+            success: false,
+            emailSent: false,
+            error: "Email delivery service timed out. Please try again or email info@timecubic.com directly."
+          },
+          504,
+          originCheck.corsOrigin
+        );
+      }
+      throw fetchErr;
+    } finally {
+      clearTimeout(timeoutId);
+    }
 
     let resendData = null;
     try {
@@ -290,12 +423,16 @@ export async function onRequestPost(context) {
     }
 
     if (resendRes.ok && resendData && resendData.id) {
-      return jsonResponse({
-        success: true,
-        emailSent: true,
-        messageId: resendData.id,
-        recipientMode
-      }, 200);
+      return jsonResponse(
+        {
+          success: true,
+          emailSent: true,
+          messageId: resendData.id,
+          recipientMode
+        },
+        200,
+        originCheck.corsOrigin
+      );
     }
 
     const rawErrMsg = resendData?.message || "Failed to dispatch transcript via Resend";
@@ -307,25 +444,27 @@ export async function onRequestPost(context) {
     const errMsg = isInvalidResendKey
       ? "Email delivery service rejected RESEND_API_KEY. Please check RESEND_API_KEY in server configuration or email info@timecubic.com directly."
       : rawErrMsg;
-    return jsonResponse({
-      success: false,
-      emailSent: false,
-      error: errMsg
-    }, 502);
+    return jsonResponse(
+      {
+        success: false,
+        emailSent: false,
+        error: errMsg
+      },
+      502,
+      originCheck.corsOrigin
+    );
   } catch (err) {
-    return jsonResponse({
-      success: false,
-      emailSent: false,
-      error: err?.message || "Internal server error"
-    }, 500);
+    console.error("[Chat Transcript] Unexpected error:", err);
+    return jsonResponse(
+      {
+        success: false,
+        emailSent: false,
+        error: "Internal server error"
+      },
+      500,
+      originCheck.corsOrigin
+    );
   }
-}
-
-function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload), {
-    status,
-    headers: CORS_HEADERS
-  });
 }
 
 function escapeHtml(str) {

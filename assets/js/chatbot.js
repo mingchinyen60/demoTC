@@ -6,6 +6,7 @@
 
   const STORAGE_KEY = "tc_chatbot_session_v1";
   const EXPAND_WORD_THRESHOLD = 100;
+  const SEND_COOLDOWN_MS = 1200;
   const WELCOME_TEXT =
     "Hello! I'm TimeCubic's AI Timing Assistant. Ask me about our ultra-low power OCXOs (**Q100**, **Q100z**, **Q50**, **Q52**), low phase noise (**Q40**, **Q69-100M**), low g-sensitivity (**Q52L**, **Q69**), GNSS holdover (**Q200**), LEO small-satellite options, or general RF & timing concepts.";
 
@@ -32,7 +33,9 @@
       lastExtractedEmail: "",
       lastEmailedUserTurns: 0,
       isOpen: false,
-      sizeMode: "auto"
+      sizeMode: "auto",
+      sessionToken: "",
+      sessionTokenExp: 0
     };
   }
 
@@ -63,6 +66,12 @@
 
   let state = loadState();
   let isBusy = false;
+  let lastSendTimestamp = 0;
+  let sessionConfigPromise = null;
+  let pendingSessionPromise = null;
+  let turnstileScriptPromise = null;
+  let turnstileWidgetId = null;
+  let turnstileCallbacks = null;
 
   function saveState() {
     try {
@@ -643,6 +652,10 @@
         margin-top: 6px;
         text-align: center;
       }
+      .tc-turnstile-slot {
+        min-height: 0;
+        overflow: hidden;
+      }
       @media (min-width: 1024px) {
         #tc-chat-panel {
           width: 430px;
@@ -740,9 +753,10 @@
         <div id="tc-chat-messages" class="tc-chat-messages" aria-live="polite"></div>
 
         <div class="tc-chat-footer">
+          <div id="tc-turnstile-slot" class="tc-turnstile-slot"></div>
           <form id="tc-chat-form" class="tc-chat-compose" autocomplete="off">
             <input type="text" id="tc-chat-hp-main" class="tc-chat-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <textarea id="tc-chat-textarea" rows="1" maxlength="1500" placeholder="Ask about low power, phase noise, LEO, holdover..."></textarea>
+            <textarea id="tc-chat-textarea" rows="1" maxlength="1000" placeholder="Ask about low power, phase noise, LEO, holdover..."></textarea>
             <button type="submit" id="tc-chat-send" aria-label="Send message">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
@@ -910,19 +924,43 @@
       submitBtn.textContent = "Sending...";
 
       try {
-        const res = await fetch("/api/chat-transcript", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            sessionId: state.sessionId,
-            trigger: "lead_submitted",
-            page: window.location.pathname || "/",
-            messages: getTranscriptMessages(),
-            lead: state.lead,
-            website_hp: hp
-          })
+        const token = await ensureSessionToken();
+        const transcriptBody = JSON.stringify({
+          sessionId: state.sessionId,
+          sessionToken: token,
+          trigger: "lead_submitted",
+          page: window.location.pathname || "/",
+          messages: getTranscriptMessages(),
+          lead: state.lead,
+          website_hp: hp
         });
-        const data = await res.json();
+        const sendTranscript = (sessionTok) =>
+          fetch("/api/chat-transcript", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(sessionTok ? { "X-TC-Chat-Session": sessionTok } : {})
+            },
+            body: sessionTok === token
+              ? transcriptBody
+              : JSON.stringify({
+                  sessionId: state.sessionId,
+                  sessionToken: sessionTok,
+                  trigger: "lead_submitted",
+                  page: window.location.pathname || "/",
+                  messages: getTranscriptMessages(),
+                  lead: state.lead,
+                  website_hp: hp
+                })
+          });
+
+        let res = await sendTranscript(token);
+        let data = await res.json();
+        if (res.status === 403 && data && data.code === "SESSION_INVALID") {
+          const refreshedToken = await ensureSessionToken(true);
+          res = await sendTranscript(refreshedToken);
+          data = await res.json();
+        }
         if (!res.ok || !data.success) {
           throw new Error(data.error || "Could not send details right now.");
         }
@@ -952,9 +990,133 @@
     return state.messages.filter((m) => m.role === "user" || m.role === "assistant");
   }
 
+  function getSessionConfig() {
+    if (!sessionConfigPromise) {
+      sessionConfigPromise = fetch("/api/chat-session", { method: "GET" })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null);
+    }
+    return sessionConfigPromise;
+  }
+
+  function loadTurnstileScript() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (!turnstileScriptPromise) {
+      turnstileScriptPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.defer = true;
+        script.onload = () => {
+          if (window.turnstile) resolve(window.turnstile);
+          else reject(new Error("Turnstile API unavailable."));
+        };
+        script.onerror = () => {
+          turnstileScriptPromise = null;
+          reject(new Error("Failed to load security verification script."));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return turnstileScriptPromise;
+  }
+
+  async function obtainTurnstileToken(siteKey) {
+    const turnstile = await loadTurnstileScript();
+    const slot = document.getElementById("tc-turnstile-slot");
+    if (!slot) throw new Error("Verification container missing.");
+
+    return new Promise((resolve, reject) => {
+      const timeoutId = setTimeout(() => {
+        turnstileCallbacks = null;
+        reject(new Error("Security verification timed out. Please try again."));
+      }, 20000);
+
+      turnstileCallbacks = {
+        resolve: (tok) => {
+          clearTimeout(timeoutId);
+          turnstileCallbacks = null;
+          resolve(tok);
+        },
+        reject: (err) => {
+          clearTimeout(timeoutId);
+          turnstileCallbacks = null;
+          reject(err);
+        }
+      };
+
+      if (turnstileWidgetId === null) {
+        turnstileWidgetId = turnstile.render(slot, {
+          sitekey: siteKey,
+          appearance: "interaction-only",
+          execution: "execute",
+          callback: (tok) => {
+            if (turnstileCallbacks) turnstileCallbacks.resolve(tok);
+          },
+          "error-callback": () => {
+            if (turnstileCallbacks) turnstileCallbacks.reject(new Error("Security verification failed. Please retry."));
+          },
+          "expired-callback": () => {
+            if (turnstileCallbacks) turnstileCallbacks.reject(new Error("Security verification expired. Please retry."));
+          }
+        });
+      } else {
+        turnstile.reset(turnstileWidgetId);
+      }
+
+      turnstile.execute(turnstileWidgetId);
+    });
+  }
+
+  async function ensureSessionToken(forceRefresh = false) {
+    if (!forceRefresh && state.sessionToken && state.sessionTokenExp > Date.now() + 60000) {
+      return state.sessionToken;
+    }
+    if (pendingSessionPromise && !forceRefresh) {
+      return pendingSessionPromise;
+    }
+
+    const runner = (async () => {
+      const cfg = await getSessionConfig();
+      let turnstileToken = null;
+      if (cfg && cfg.turnstileEnabled && cfg.turnstileSiteKey) {
+        turnstileToken = await obtainTurnstileToken(cfg.turnstileSiteKey);
+      }
+
+      const res = await fetch("/api/chat-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId: state.sessionId,
+          turnstileToken
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !data.sessionToken) {
+        throw new Error((data && data.error) || "Unable to verify chat session.");
+      }
+      if (data.sessionId) state.sessionId = data.sessionId;
+      state.sessionToken = data.sessionToken;
+      state.sessionTokenExp = Date.now() + (Number(data.expiresInSec) || 1800) * 1000;
+      saveState();
+      return state.sessionToken;
+    })();
+
+    pendingSessionPromise = runner;
+    try {
+      return await runner;
+    } finally {
+      if (pendingSessionPromise === runner) {
+        pendingSessionPromise = null;
+      }
+    }
+  }
+
   async function sendUserMessage(rawText) {
     const text = String(rawText || "").trim();
     if (!text || isBusy) return;
+    if (Date.now() - lastSendTimestamp < SEND_COOLDOWN_MS) return;
+    lastSendTimestamp = Date.now();
 
     const hpEl = document.getElementById("tc-chat-hp-main");
     const hpVal = hpEl ? hpEl.value.trim() : "";
@@ -983,19 +1145,32 @@
         content: m.content
       }));
 
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: apiHistory,
-          page: window.location.pathname || "/",
-          leadCaptured: state.leadCaptured,
-          leadDismissed: state.leadDismissed,
-          website_hp: hpVal
-        })
-      });
+      let token = await ensureSessionToken();
+      const postChat = (sessionTok) =>
+        fetch("/api/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(sessionTok ? { "X-TC-Chat-Session": sessionTok } : {})
+          },
+          body: JSON.stringify({
+            sessionId: state.sessionId,
+            sessionToken: sessionTok || undefined,
+            messages: apiHistory,
+            page: window.location.pathname || "/",
+            leadCaptured: state.leadCaptured,
+            leadDismissed: state.leadDismissed,
+            website_hp: hpVal
+          })
+        });
 
-      const data = await res.json();
+      let res = await postChat(token);
+      let data = await res.json();
+      if (res.status === 403 && data && data.code === "SESSION_INVALID") {
+        token = await ensureSessionToken(true);
+        res = await postChat(token);
+        data = await res.json();
+      }
       if (!res.ok || !data.success) {
         throw new Error(data.error || "Unable to reach TimeCubic AI right now.");
       }
@@ -1042,9 +1217,13 @@
     const userTurns = getUserTurnCount();
     const shouldSend = (userTurns >= 2 || (state.leadCaptured && userTurns > 0)) && userTurns > state.lastEmailedUserTurns;
     if (!shouldSend) return;
+    const host = window.location.hostname;
+    const isLocal = host === "localhost" || host === "127.0.0.1";
+    if (!state.sessionToken && !isLocal) return;
 
     const payload = {
       sessionId: state.sessionId,
+      sessionToken: state.sessionToken || undefined,
       trigger: "session_close",
       page: window.location.pathname || "/",
       messages: getTranscriptMessages(),
@@ -1082,6 +1261,7 @@
       saveState();
       renderPanelVisibility();
       renderMessages();
+      ensureSessionToken().catch(() => {});
       if (textarea) textarea.focus();
     });
 
@@ -1121,6 +1301,7 @@
       saveState();
       renderPanelSize();
       renderMessages();
+      ensureSessionToken().catch(() => {});
       if (textarea) textarea.focus();
     });
 

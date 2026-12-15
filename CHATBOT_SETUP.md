@@ -59,3 +59,30 @@ Then open **http://localhost:8788** in your browser and click the **"Ask TimeCub
    - Optionally add `GEMINI_MODEL` (`gemini-2.5-flash`).
    - Verify `RESEND_API_KEY` and `NOTIFICATION_EMAIL` (`info@timecubic.com`) are configured.
 3. Cloudflare Pages will build a Preview URL for `dev-chatbot` so you can test online before merging into `development` or `production`.
+
+---
+
+## 4. Production Abuse Protection & Quota Checklist
+
+Before merging `development` into `production`, complete these four steps so automated scripts cannot drain your Gemini API or Resend email quotas:
+
+1. **Enable Cloudflare Turnstile (Recommended — Free):**
+   - In **Cloudflare Dashboard -> Turnstile -> Add widget**, add `timecubic.com` and `www.timecubic.com` (choose **Managed** or **Invisible** mode).
+   - In **Cloudflare Pages -> Settings -> Environment variables** (Production):
+     - `TURNSTILE_SITE_KEY` (Plaintext)
+     - `TURNSTILE_SECRET_KEY` (Secret)
+     - `CHAT_SESSION_SECRET` (Secret — any random 32+ character string used to HMAC-sign `/api/chat-session` tokens)
+   - `/api/chat` and `/api/chat-transcript` automatically enforce Turnstile-verified session tokens once `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are present.
+
+2. **Configure Cloudflare WAF Rate Limiting & Bot Fight Mode (Dashboard — Free tier):**
+   - In **Cloudflare Dashboard -> Security -> Bots**, enable **Bot Fight Mode**.
+   - In **Security -> WAF -> Rate limiting rules**, add a rule matching `URI Path starts with /api/` (e.g., **15 requests per 10 seconds** per IP -> **Block** or **Managed Challenge**).
+   - *(Optional)* Bind a Cloudflare KV namespace named `CHAT_RATE_LIMIT_KV` to your Pages project if you want edge-wide (cross-POP) per-IP counters in addition to WAF rules.
+
+3. **Set Hard Quotas on Google Gemini API (Required to Cap Spend):**
+   - Billing alerts in Google Cloud only send notification emails — they do **not** stop API calls.
+   - Open **Google Cloud Console -> APIs & Services -> Generative Language API -> Quotas & System Limits** and set hard **Requests Per Minute (RPM)** and **Requests Per Day (RPD)** caps appropriate for your traffic (e.g., `20 RPM` and `500–1,000 RPD`).
+
+4. **Optional: Route Gemini Through Cloudflare AI Gateway (Free):**
+   - Create an AI Gateway in **Cloudflare Dashboard -> AI -> AI Gateway** for Google AI Studio.
+   - Add `GEMINI_API_BASE_URL` (e.g. `https://gateway.ai.cloudflare.com/v1/<ACCOUNT_ID>/<GATEWAY_ID>/google-ai-studio`) and, if Authenticated Gateway is enabled, `CF_AIG_TOKEN` (Secret) to Cloudflare Pages environment variables for request analytics, response caching on FAQ chips, and extra rate limiting.

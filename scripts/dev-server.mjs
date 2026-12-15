@@ -51,6 +51,7 @@ function loadLocalEnv() {
 
 const API_ROUTES = {
   "/api/chat": path.join(ROOT_DIR, "functions", "api", "chat.js"),
+  "/api/chat-session": path.join(ROOT_DIR, "functions", "api", "chat-session.js"),
   "/api/chat-transcript": path.join(ROOT_DIR, "functions", "api", "chat-transcript.js"),
   "/api/rfq": path.join(ROOT_DIR, "functions", "api", "rfq.js")
 };
@@ -79,7 +80,15 @@ async function handleApi(req, res, pathname) {
 
   let response;
   if (method === "OPTIONS" && typeof mod.onRequestOptions === "function") {
-    response = await mod.onRequestOptions({ request: new Request(url, { method: "OPTIONS" }), env });
+    response = await mod.onRequestOptions({
+      request: new Request(url, { method: "OPTIONS", headers: req.headers }),
+      env
+    });
+  } else if (method === "GET" && typeof mod.onRequestGet === "function") {
+    response = await mod.onRequestGet({
+      request: new Request(url, { method: "GET", headers: req.headers }),
+      env
+    });
   } else if (method === "POST" && typeof mod.onRequestPost === "function") {
     const bodyBuffer = await readRequestBody(req);
     const request = new Request(url, {
@@ -155,6 +164,8 @@ const server = http.createServer(async (req, res) => {
 server.listen(port, () => {
   const hasGemini = Boolean(localEnv.GEMINI_API_KEY);
   const hasResend = Boolean(localEnv.RESEND_API_KEY);
+  const hasTurnstile = Boolean(localEnv.TURNSTILE_SITE_KEY && localEnv.TURNSTILE_SECRET_KEY);
+  const hasAiGateway = Boolean(localEnv.GEMINI_API_BASE_URL);
   const model = localEnv.GEMINI_MODEL || "gemini-2.5-flash";
   const chatRecipient = localEnv.CHAT_NOTIFICATION_EMAIL || localEnv.NOTIFICATION_EMAIL || "info@timecubic.com";
 
@@ -162,5 +173,7 @@ server.listen(port, () => {
   console.log(`- GEMINI_API_KEY configured: ${hasGemini ? "yes" : "NO (add GEMINI_API_KEY to .dev.vars)"}`);
   console.log(`- GEMINI_MODEL: ${model}`);
   console.log(`- RESEND_API_KEY configured: ${hasResend ? "yes" : "NO (add RESEND_API_KEY to .dev.vars)"}`);
+  console.log(`- Turnstile bot check: ${hasTurnstile ? "enabled" : "off locally (enable via TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY)"}`);
+  console.log(`- Cloudflare AI Gateway URL: ${hasAiGateway ? localEnv.GEMINI_API_BASE_URL : "direct Google API"}`);
   console.log(`- Chat transcript recipient: ${chatRecipient}\n`);
 });
