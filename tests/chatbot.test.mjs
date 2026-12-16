@@ -539,10 +539,12 @@ test("/api/chat-transcript filters honeypot, skips 1-turn close, and sends Resen
     assert.equal(closeRes.status, 200);
     const closeJson = await closeRes.json();
     assert.equal(closeJson.emailSent, true);
+    assert.equal(closeJson.ccSent, false);
     assert.equal(closeJson.recipientMode, "default");
     assert.deepEqual(sentRequests[0].body.to, ["info@timecubic.com"]);
+    assert.equal(sentRequests[0].body.cc, undefined);
 
-    // 4. Lead submitted respects CHAT_NOTIFICATION_EMAIL override and sets reply_to
+    // 4. Lead submitted respects CHAT_NOTIFICATION_EMAIL override, sets reply_to, and CCs sender
     const leadRes = await transcriptPost({
       request: new Request("http://localhost/api/chat-transcript", {
         method: "POST",
@@ -569,8 +571,10 @@ test("/api/chat-transcript filters honeypot, skips 1-turn close, and sends Resen
     assert.equal(leadRes.status, 200);
     const leadJson = await leadRes.json();
     assert.equal(leadJson.emailSent, true);
+    assert.equal(leadJson.ccSent, true);
     assert.equal(leadJson.recipientMode, "test_override");
     assert.deepEqual(sentRequests[1].body.to, ["tester@example.com"]);
+    assert.deepEqual(sentRequests[1].body.cc, ["bob@oceanlab.org"]);
     assert.equal(sentRequests[1].body.reply_to, "bob@oceanlab.org");
     assert.match(sentRequests[1].body.subject, /Chat Lead \| High/);
     assert.match(sentRequests[1].body.html, /OceanLab/);
@@ -731,6 +735,76 @@ test("/api/chat-transcript clarifies invalid RESEND_API_KEY errors from Resend",
     assert.equal(json.emailSent, false);
     assert.match(json.error, /RESEND_API_KEY/);
     assert.match(json.error, /info@timecubic\.com/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("/api/chat-transcript avoids duplicate CC when sender matches recipient and falls back without CC on Resend rejection", async () => {
+  const originalFetch = globalThis.fetch;
+  const attempts = [];
+
+  globalThis.fetch = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    attempts.push(body);
+    if (Array.isArray(body.cc) && body.cc[0] === "restricted@external.example") {
+      return new Response(
+        JSON.stringify({
+          statusCode: 403,
+          message: "You can only send testing emails to your own email address."
+        }),
+        { status: 403, headers: { "Content-Type": "application/json" } }
+      );
+    }
+    return new Response(JSON.stringify({ id: "resend_msg_cc_ok" }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  };
+
+  try {
+    // 1. Sender email matches recipient (case-insensitive) -> cc omitted
+    const sameRes = await transcriptPost({
+      request: new Request("http://localhost/api/chat-transcript", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.88" },
+        body: JSON.stringify({
+          sessionId: "TC-CHAT-CC01",
+          trigger: "lead_submitted",
+          page: "/q100.html",
+          messages: [{ role: "user", content: "Need Q100 quote" }],
+          lead: { name: "Admin", email: "INFO@timecubic.com", organization: "TimeCubic" }
+        })
+      }),
+      env: { RESEND_API_KEY: "re_test", NOTIFICATION_EMAIL: "info@timecubic.com" }
+    });
+    assert.equal(sameRes.status, 200);
+    const sameJson = await sameRes.json();
+    assert.equal(sameJson.emailSent, true);
+    assert.equal(sameJson.ccSent, false);
+    assert.equal(attempts[0].cc, undefined);
+
+    // 2. Resend rejects CC -> retries once without cc and succeeds
+    const fallbackRes = await transcriptPost({
+      request: new Request("http://localhost/api/chat-transcript", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.89" },
+        body: JSON.stringify({
+          sessionId: "TC-CHAT-CC02",
+          trigger: "lead_submitted",
+          page: "/q100.html",
+          messages: [{ role: "user", content: "Need Q100 quote" }],
+          lead: { name: "Buyer", email: "restricted@external.example", organization: "BuyerCorp" }
+        })
+      }),
+      env: { RESEND_API_KEY: "re_test", NOTIFICATION_EMAIL: "info@timecubic.com" }
+    });
+    assert.equal(fallbackRes.status, 200);
+    const fallbackJson = await fallbackRes.json();
+    assert.equal(fallbackJson.emailSent, true);
+    assert.equal(fallbackJson.ccSent, false);
+    assert.deepEqual(attempts[1].cc, ["restricted@external.example"]);
+    assert.equal(attempts[2].cc, undefined);
   } finally {
     globalThis.fetch = originalFetch;
   }
