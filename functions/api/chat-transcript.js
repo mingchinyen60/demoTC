@@ -25,7 +25,7 @@ import {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_TRANSCRIPT_MESSAGES = 40;
 const MAX_TRANSCRIPT_MSG_CHARS = 2000;
-const ALLOWED_TRIGGERS = new Set(["lead_submitted", "send_to_engineering", "session_close"]);
+const ALLOWED_TRIGGERS = new Set(["lead_submitted", "send_to_engineering", "chat_idle", "session_close"]);
 const RESEND_TIMEOUT_MS = 15000;
 
 export async function onRequestOptions(context) {
@@ -245,6 +245,7 @@ export async function onRequestPost(context) {
     const triggerLabelMap = {
       lead_submitted: "Visitor Submitted Contact Info",
       send_to_engineering: "Visitor Clicked Send to Engineering",
+      chat_idle: "Visitor Finished Chatting (Inactivity Auto-Send)",
       session_close: "Session Closed / Tab Hidden"
     };
     const triggerLabel = triggerLabelMap[trigger] || "Chat Transcript";
@@ -398,7 +399,6 @@ export async function onRequestPost(context) {
 
     const shouldCcSender = Boolean(
       hasValidLeadEmail &&
-      trigger !== "session_close" &&
       safeLead.email.toLowerCase() !== recipientEmail.toLowerCase()
     );
     if (shouldCcSender) {

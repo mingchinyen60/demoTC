@@ -7,6 +7,7 @@
   const STORAGE_KEY = "tc_chatbot_session_v1";
   const EXPAND_WORD_THRESHOLD = 100;
   const SEND_COOLDOWN_MS = 1200;
+  const IDLE_SEND_DELAY_MS = 120000;
   const WELCOME_TEXT =
     "Hello! I'm TimeCubic's AI Timing Assistant. Ask me about our ultra-low power OCXOs (**Q100**, **Q100z**, **Q50**, **Q52**), low phase noise (**Q40**, **Q69-100M**), low g-sensitivity (**Q52L**, **Q69**), GNSS holdover (**Q200**), LEO small-satellite options, or general RF & timing concepts.";
 
@@ -29,6 +30,7 @@
       leadCaptured: false,
       leadDismissed: false,
       showLeadCard: false,
+      leadPromptMode: "send_now",
       leadCardTitle: "Connect with TimeCubic Engineering",
       lastExtractedEmail: "",
       lastEmailedUserTurns: 0,
@@ -67,6 +69,7 @@
   let state = loadState();
   let isBusy = false;
   let lastSendTimestamp = 0;
+  let idleTimerId = null;
   let sessionConfigPromise = null;
   let pendingSessionPromise = null;
   let turnstileScriptPromise = null;
@@ -892,20 +895,29 @@
   function buildLeadCard() {
     const card = document.createElement("div");
     card.className = "tc-chat-lead-card";
+    const isSaveOnlyMode = state.leadPromptMode === "save_and_continue";
     const prefilledEmail = state.lead.email || state.lastExtractedEmail || "";
+    const defaultTitle = isSaveOnlyMode
+      ? "Share Your Name & Email to Keep Exploring"
+      : "Connect with TimeCubic Engineering";
+    const cardDesc = isSaveOnlyMode
+      ? "Enter your name and work email so our engineers can follow up. We'll automatically send the full chat history (with a copy to you) once you stop chatting — feel free to keep asking!"
+      : "Share your contact details so our North Andover timing engineers can follow up on your specs or send a quote.";
+    const submitLabel = isSaveOnlyMode ? "Save & Continue Chatting" : "Send to Engineering";
+
     card.innerHTML = `
-      <div class="tc-chat-lead-title">${escapeHtml(state.leadCardTitle || "Connect with TimeCubic Engineering")}</div>
-      <p class="tc-chat-lead-desc">Share your contact details so our North Andover timing engineers can follow up on your specs or send a quote.</p>
+      <div class="tc-chat-lead-title">${escapeHtml(state.leadCardTitle || defaultTitle)}</div>
+      <p class="tc-chat-lead-desc">${escapeHtml(cardDesc)}</p>
       <form id="tc-chat-lead-form">
         <input type="text" id="tc-lead-hp" class="tc-chat-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <input type="text" id="tc-lead-name" class="tc-chat-input" placeholder="Your Name" maxlength="120" value="${escapeHtml(state.lead.name)}" />
+        <input type="text" id="tc-lead-name" class="tc-chat-input" placeholder="Your Name *" maxlength="120" required value="${escapeHtml(state.lead.name)}" />
         <input type="email" id="tc-lead-email" class="tc-chat-input" placeholder="Work Email *" maxlength="160" required value="${escapeHtml(prefilledEmail)}" />
         <input type="text" id="tc-lead-org" class="tc-chat-input" placeholder="Organization / Company" maxlength="160" value="${escapeHtml(state.lead.organization)}" />
         <input type="text" id="tc-lead-notes" class="tc-chat-input" placeholder="Phone or Target Qty / Freq (optional)" maxlength="300" value="${escapeHtml(state.lead.notes)}" />
         <div id="tc-lead-err" class="tc-chat-lead-err" style="display:none;"></div>
         <div class="tc-chat-lead-actions">
           <button type="button" id="tc-lead-dismiss" class="tc-chat-btn-ghost">Maybe later</button>
-          <button type="submit" id="tc-lead-submit" class="tc-chat-btn-primary">Send to Engineering</button>
+          <button type="submit" id="tc-lead-submit" class="tc-chat-btn-primary">${escapeHtml(submitLabel)}</button>
         </div>
       </form>
     `;
@@ -932,6 +944,12 @@
       const notes = card.querySelector("#tc-lead-notes").value.trim();
       const hp = card.querySelector("#tc-lead-hp").value.trim();
 
+      if (!name) {
+        errEl.textContent = "Please enter your name.";
+        errEl.style.display = "block";
+        return;
+      }
+
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         errEl.textContent = "Please enter a valid work email address.";
         errEl.style.display = "block";
@@ -940,49 +958,34 @@
 
       state.lead = { name, email, organization, notes };
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
+      submitBtn.textContent = isSaveOnlyMode ? "Saving..." : "Sending...";
 
       try {
-        const token = await ensureSessionToken();
-        const transcriptBody = JSON.stringify({
+        if (isSaveOnlyMode) {
+          state.leadCaptured = true;
+          state.showLeadCard = false;
+          state.messages.push({
+            role: "system",
+            content: `Thanks, ${name}! Your details are saved — feel free to ask more questions about specs, product comparisons, datasheets, or custom requirements. We'll automatically send your full chat history to TimeCubic Engineering (with a copy to your email) once you finish chatting.`,
+            timestamp: new Date().toISOString()
+          });
+          saveState();
+          renderMessages();
+          ensureSessionToken().catch(() => {});
+          scheduleIdleTranscriptSend();
+          const textarea = document.getElementById("tc-chat-textarea");
+          if (textarea && state.isOpen) textarea.focus();
+          return;
+        }
+
+        const data = await sendTranscriptRequest({
           sessionId: state.sessionId,
-          sessionToken: token,
           trigger: "lead_submitted",
           page: window.location.pathname || "/",
           messages: getTranscriptMessages(),
           lead: state.lead,
           website_hp: hp
         });
-        const sendTranscript = (sessionTok) =>
-          fetch("/api/chat-transcript", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              ...(sessionTok ? { "X-TC-Chat-Session": sessionTok } : {})
-            },
-            body: sessionTok === token
-              ? transcriptBody
-              : JSON.stringify({
-                  sessionId: state.sessionId,
-                  sessionToken: sessionTok,
-                  trigger: "lead_submitted",
-                  page: window.location.pathname || "/",
-                  messages: getTranscriptMessages(),
-                  lead: state.lead,
-                  website_hp: hp
-                })
-          });
-
-        let res = await sendTranscript(token);
-        let data = await res.json();
-        if (res.status === 403 && data && data.code === "SESSION_INVALID") {
-          const refreshedToken = await ensureSessionToken(true);
-          res = await sendTranscript(refreshedToken);
-          data = await res.json();
-        }
-        if (!res.ok || !data.success) {
-          throw new Error(data.error || "Could not send details right now.");
-        }
 
         state.leadCaptured = true;
         state.showLeadCard = false;
@@ -990,17 +993,19 @@
         state.messages.push({
           role: "system",
           content: data.ccSent
-            ? "Sent to TimeCubic Engineering (a copy has also been sent to your email). Our team will follow up shortly!"
-            : "Sent to TimeCubic Engineering. Our team will follow up shortly!",
+            ? "Sent to TimeCubic Engineering (a copy has also been sent to your email). Feel free to keep asking any more questions — any follow-up chat will also be shared with our team when you finish!"
+            : "Sent to TimeCubic Engineering. Feel free to keep asking any more questions — any follow-up chat will also be shared with our team when you finish!",
           timestamp: new Date().toISOString()
         });
         saveState();
         renderMessages();
+        const textarea = document.getElementById("tc-chat-textarea");
+        if (textarea && state.isOpen) textarea.focus();
       } catch (err) {
         errEl.textContent = err.message || "Unable to send. Please email info@timecubic.com directly.";
         errEl.style.display = "block";
         submitBtn.disabled = false;
-        submitBtn.textContent = "Send to Engineering";
+        submitBtn.textContent = submitLabel;
       }
     });
 
@@ -1009,6 +1014,101 @@
 
   function getTranscriptMessages() {
     return state.messages.filter((m) => m.role === "user" || m.role === "assistant");
+  }
+
+  function clearIdleTimer() {
+    if (idleTimerId !== null) {
+      clearTimeout(idleTimerId);
+      idleTimerId = null;
+    }
+  }
+
+  function scheduleIdleTranscriptSend() {
+    clearIdleTimer();
+    const userTurns = getUserTurnCount();
+    const shouldSchedule =
+      ((state.leadCaptured && userTurns > 0) || userTurns >= 3) &&
+      userTurns > state.lastEmailedUserTurns;
+    if (!shouldSchedule) return;
+
+    idleTimerId = setTimeout(() => {
+      idleTimerId = null;
+      if (!isBusy) {
+        dispatchTranscriptNow("chat_idle", { silentOnNoop: true });
+      }
+    }, IDLE_SEND_DELAY_MS);
+  }
+
+  async function sendTranscriptRequest(payload) {
+    let token = await ensureSessionToken();
+    const postTranscript = (sessionTok) =>
+      fetch("/api/chat-transcript", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(sessionTok ? { "X-TC-Chat-Session": sessionTok } : {})
+        },
+        body: JSON.stringify({
+          ...payload,
+          sessionToken: sessionTok || undefined
+        })
+      });
+
+    let res = await postTranscript(token);
+    let data = await res.json();
+    if (res.status === 403 && data && data.code === "SESSION_INVALID") {
+      token = await ensureSessionToken(true);
+      res = await postTranscript(token);
+      data = await res.json();
+    }
+    if (!res.ok || !data.success) {
+      throw new Error((data && data.error) || "Could not send details right now.");
+    }
+    return data;
+  }
+
+  async function dispatchTranscriptNow(trigger, { silentOnNoop = false } = {}) {
+    const userTurns = getUserTurnCount();
+    if (userTurns <= state.lastEmailedUserTurns || userTurns === 0) {
+      return { skipped: true };
+    }
+    try {
+      const data = await sendTranscriptRequest({
+        sessionId: state.sessionId,
+        trigger,
+        page: window.location.pathname || "/",
+        messages: getTranscriptMessages(),
+        lead: state.leadCaptured ? state.lead : null
+      });
+      state.lastEmailedUserTurns = userTurns;
+      if (trigger === "send_to_engineering" || (trigger === "chat_idle" && state.leadCaptured)) {
+        const prefix =
+          trigger === "chat_idle"
+            ? "Your chat transcript has been automatically sent to TimeCubic Engineering"
+            : "Updated chat transcript sent to TimeCubic Engineering";
+        state.messages.push({
+          role: "system",
+          content: data.ccSent
+            ? `${prefix} (a copy has also been sent to your email). Feel free to ask more questions anytime!`
+            : `${prefix}. Feel free to ask more questions anytime!`,
+          timestamp: new Date().toISOString()
+        });
+      }
+      saveState();
+      renderMessages();
+      return data;
+    } catch (err) {
+      if (!silentOnNoop) {
+        state.messages.push({
+          role: "error",
+          content: (err && err.message) || "Unable to send transcript right now. Please email info@timecubic.com.",
+          timestamp: new Date().toISOString()
+        });
+        saveState();
+        renderMessages();
+      }
+      return { skipped: false, error: err };
+    }
   }
 
   function getSessionConfig() {
@@ -1138,6 +1238,7 @@
     if (!text || isBusy) return;
     if (Date.now() - lastSendTimestamp < SEND_COOLDOWN_MS) return;
     lastSendTimestamp = Date.now();
+    clearIdleTimer();
 
     const hpEl = document.getElementById("tc-chat-hp-main");
     const hpVal = hpEl ? hpEl.value.trim() : "";
@@ -1212,10 +1313,12 @@
         }
         if (data.analysis.shouldPromptLead && !state.leadCaptured && !state.leadDismissed) {
           state.showLeadCard = true;
+          state.leadPromptMode =
+            data.analysis.promptReason === "engaged_turns" ? "save_and_continue" : "send_now";
           state.leadCardTitle =
             data.analysis.promptReason === "high_intent"
               ? "Get Engineering Specs or a Quote"
-              : "Want a TimeCubic Engineer to Review This?";
+              : "Share Your Name & Email to Keep Exploring";
         }
       }
     } catch (err) {
@@ -1230,11 +1333,13 @@
       saveState();
       renderPanelSize();
       renderMessages({ scrollToLastBot });
+      scheduleIdleTranscriptSend();
       if (textarea && state.isOpen) textarea.focus();
     }
   }
 
   function dispatchCloseBeacon() {
+    clearIdleTimer();
     const userTurns = getUserTurnCount();
     const shouldSend = (userTurns >= 2 || (state.leadCaptured && userTurns > 0)) && userTurns > state.lastEmailedUserTurns;
     if (!shouldSend) return;
@@ -1302,13 +1407,18 @@
 
     engBtn.addEventListener("click", () => {
       if (state.leadCaptured) {
+        if (getUserTurnCount() > state.lastEmailedUserTurns) {
+          dispatchTranscriptNow("send_to_engineering");
+          return;
+        }
         state.messages.push({
           role: "system",
-          content: "Your contact details are already saved. Your updated chat transcript will automatically be forwarded to TimeCubic Engineering when you finish.",
+          content: "Your contact details are saved and your latest conversation has already been sent to TimeCubic Engineering. Feel free to keep asking more questions anytime!",
           timestamp: new Date().toISOString()
         });
       } else {
         state.leadDismissed = false;
+        state.leadPromptMode = "send_now";
         state.showLeadCard = true;
         state.leadCardTitle = "Send Conversation to TimeCubic Engineering";
       }
@@ -1334,6 +1444,9 @@
     textarea.addEventListener("input", () => {
       textarea.style.height = "auto";
       textarea.style.height = Math.min(textarea.scrollHeight, 96) + "px";
+      if (idleTimerId !== null) {
+        scheduleIdleTranscriptSend();
+      }
     });
 
     textarea.addEventListener("keydown", (e) => {
@@ -1357,6 +1470,7 @@
     wireEvents();
     renderPanelVisibility();
     renderMessages();
+    scheduleIdleTranscriptSend();
   }
 
   if (document.readyState === "loading") {
