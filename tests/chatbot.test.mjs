@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyzeConversation, buildSystemInstruction } from "../lib/chatbot-knowledge.js";
+import {
+  analyzeConversation,
+  buildSystemInstruction,
+  normalizeAssistantMarkdownLinks,
+  renderEmailMarkdown,
+  renderPlainTextMarkdown,
+  resolveSafeSiteUrl
+} from "../lib/chatbot-knowledge.js";
 import {
   createSessionToken,
   resetRateLimitStore,
@@ -805,6 +812,93 @@ test("/api/chat-transcript avoids duplicate CC when sender matches recipient and
     assert.equal(fallbackJson.ccSent, false);
     assert.deepEqual(attempts[1].cc, ["restricted@external.example"]);
     assert.equal(attempts[2].cc, undefined);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("renderEmailMarkdown and renderPlainTextMarkdown normalize link slips, prepend assets/pdf/, and block unsafe links", () => {
+  const sampleReply = [
+    "Hello! Interested in [Model Q52L (Q52L-16M384_Rev_B.pdf) on [Products Overview] products.html and [Compare Models](compare.html)?",
+    "",
+    "- **G-Sensitivity:** ±0.1 ppb/g",
+    "",
+    "Reach us via [Contact / RFQ Portal]\n(contact.html) or [bad](javascript:alert(1)) and [ext](https://evil.example/x)."
+  ].join("\n");
+
+  const normalized = normalizeAssistantMarkdownLinks(sampleReply);
+  assert.match(normalized, /\[Model Q52L\]\(Q52L-16M384_Rev_B\.pdf\)/);
+  assert.match(normalized, /\[Products Overview\]\(products\.html\)/);
+  assert.match(normalized, /\[Contact \/ RFQ Portal\]\(contact\.html\)/);
+
+  assert.equal(resolveSafeSiteUrl("Q52L-16M384_Rev_B.pdf", { absolute: true }), "https://timecubic.com/assets/pdf/Q52L-16M384_Rev_B.pdf");
+  assert.equal(resolveSafeSiteUrl("javascript:alert(1)", { absolute: true }), null);
+  assert.equal(resolveSafeSiteUrl("https://evil.example/x", { absolute: true }), null);
+
+  const html = renderEmailMarkdown(sampleReply);
+  assert.match(html, /<a href="https:\/\/timecubic\.com\/assets\/pdf\/Q52L-16M384_Rev_B\.pdf"[^>]*>Model Q52L<\/a>/);
+  assert.match(html, /<a href="https:\/\/timecubic\.com\/products\.html"[^>]*>Products Overview<\/a>/);
+  assert.match(html, /<a href="https:\/\/timecubic\.com\/compare\.html"[^>]*>Compare Models<\/a>/);
+  assert.match(html, /<a href="https:\/\/timecubic\.com\/contact\.html"[^>]*>Contact \/ RFQ Portal<\/a>/);
+  assert.match(html, /<ul[^>]*><li[^>]*><strong>G-Sensitivity:<\/strong> ±0\.1 ppb\/g<\/li><\/ul>/);
+  assert.doesNotMatch(html, /javascript:/i);
+  assert.doesNotMatch(html, /evil\.example/);
+
+  const plain = renderPlainTextMarkdown(sampleReply);
+  assert.match(plain, /Model Q52L \(https:\/\/timecubic\.com\/assets\/pdf\/Q52L-16M384_Rev_B\.pdf\)/);
+  assert.match(plain, /Contact \/ RFQ Portal \(https:\/\/timecubic\.com\/contact\.html\)/);
+  assert.doesNotMatch(plain, /\*\*G-Sensitivity:\*\*/);
+});
+
+test("/api/chat-transcript renders clickable absolute links for AI replies while keeping user messages escaped", async () => {
+  const originalFetch = globalThis.fetch;
+  let capturedEmail = null;
+
+  globalThis.fetch = async (_url, init) => {
+    capturedEmail = JSON.parse(init.body);
+    return new Response(JSON.stringify({ id: "resend_msg_links" }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  };
+
+  try {
+    const res = await transcriptPost({
+      request: new Request("http://localhost/api/chat-transcript", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "198.51.100.91" },
+        body: JSON.stringify({
+          sessionId: "TC-CHAT-LINKS1",
+          trigger: "lead_submitted",
+          page: "/products.html",
+          messages: [
+            {
+              role: "user",
+              content: "Please send Q52L info [phish](https://evil.example) <script>alert(1)</script>"
+            },
+            {
+              role: "assistant",
+              content:
+                "See [Model Q52L (Q52L-16M384_Rev_B.pdf), [Products Overview] products.html, [Compare Models](compare.html), and [Contact / RFQ Portal](contact.html).\n- **Power:** 109 mW typ."
+            }
+          ],
+          lead: { name: "Mingchin", email: "buyer@company.example", organization: "Acme" }
+        })
+      }),
+      env: { RESEND_API_KEY: "re_test", NOTIFICATION_EMAIL: "info@timecubic.com" }
+    });
+
+    assert.equal(res.status, 200);
+    assert.ok(capturedEmail);
+    assert.match(capturedEmail.html, /https:\/\/timecubic\.com\/assets\/pdf\/Q52L-16M384_Rev_B\.pdf/);
+    assert.match(capturedEmail.html, /https:\/\/timecubic\.com\/products\.html/);
+    assert.match(capturedEmail.html, /https:\/\/timecubic\.com\/compare\.html/);
+    assert.match(capturedEmail.html, /https:\/\/timecubic\.com\/contact\.html/);
+    assert.match(capturedEmail.html, /<strong>Power:<\/strong> 109 mW typ\./);
+    assert.match(capturedEmail.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+    assert.doesNotMatch(capturedEmail.html, /<a[^>]*evil\.example/i);
+    assert.match(capturedEmail.text, /https:\/\/timecubic\.com\/assets\/pdf\/Q52L-16M384_Rev_B\.pdf/);
+    assert.match(capturedEmail.text, /https:\/\/timecubic\.com\/contact\.html/);
   } finally {
     globalThis.fetch = originalFetch;
   }

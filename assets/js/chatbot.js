@@ -94,26 +94,45 @@
       .replace(/'/g, "&#39;");
   }
 
-  function isSafeSiteUrl(url) {
+  function normalizeAssistantMarkdownLinks(rawText) {
+    return String(rawText || "")
+      .replace(
+        /\[([^\]\n()]{1,80}?)\s+\(((?:https?:\/\/[^\s)]+|(?:assets\/pdf\/)?[a-zA-Z0-9_.-]+\.(?:html|pdf)(?:#[a-zA-Z0-9_-]+)?))\)/g,
+        "[$1]($2)"
+      )
+      .replace(/\[([^\]\n]+)\]\s+\(([^)\s]+)\)/g, "[$1]($2)")
+      .replace(
+        /\[([^\]\n]+)\]\s+((?:assets\/pdf\/)?[a-zA-Z0-9_.-]+\.(?:html|pdf)(?:#[a-zA-Z0-9_-]+)?)(?=$|[\s,.;:!?)])/g,
+        "[$1]($2)"
+      );
+  }
+
+  function resolveSafeSiteUrl(url) {
     const trimmed = String(url || "").trim();
-    if (!trimmed) return false;
-    if (/^(javascript|data|vbscript):/i.test(trimmed)) return false;
-    if (trimmed.startsWith("//")) return false;
+    if (!trimmed) return null;
+    if (/^(javascript|data|vbscript):/i.test(trimmed)) return null;
+    if (trimmed.startsWith("//") || trimmed.includes("..")) return null;
     if (/^https?:\/\//i.test(trimmed)) {
-      return /^https:\/\/(www\.)?timecubic\.com(\/|$)/i.test(trimmed);
+      return /^https:\/\/(www\.)?timecubic\.com(\/|$)/i.test(trimmed) ? trimmed : null;
     }
-    // Relative site path (e.g. q100.html, assets/pdf/..., /contact)
-    return /^[a-zA-Z0-9_./#-]+$/.test(trimmed);
+    if (!/^[a-zA-Z0-9_./#-]+$/.test(trimmed)) return null;
+    const withoutLeading = trimmed.replace(/^\/+/, "");
+    const pathOnly = withoutLeading.split(/[?#]/)[0];
+    if (pathOnly && !pathOnly.includes("/") && /\.pdf$/i.test(pathOnly)) {
+      return `assets/pdf/${withoutLeading}`;
+    }
+    return trimmed;
   }
 
   function renderInlineMarkdown(escapedText) {
     // Links: [label](url)
     let out = escapedText.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, rawUrl) => {
       const unescapedUrl = rawUrl.replace(/&amp;/g, "&").trim();
-      if (!isSafeSiteUrl(unescapedUrl)) return label;
-      const isPdf = /\.pdf($|[?#])/i.test(unescapedUrl);
-      const targetAttr = isPdf || /^https?:\/\//i.test(unescapedUrl) ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return `<a href="${escapeHtml(unescapedUrl)}" class="tc-chat-link"${targetAttr}>${label}</a>`;
+      const safeUrl = resolveSafeSiteUrl(unescapedUrl);
+      if (!safeUrl) return label;
+      const isPdf = /\.pdf($|[?#])/i.test(safeUrl);
+      const targetAttr = isPdf || /^https?:\/\//i.test(safeUrl) ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return `<a href="${escapeHtml(safeUrl)}" class="tc-chat-link"${targetAttr}>${label}</a>`;
     });
 
     // Inline code: `code`
@@ -137,7 +156,7 @@
   }
 
   function renderMarkdown(rawText) {
-    const escaped = escapeHtml(rawText);
+    const escaped = escapeHtml(normalizeAssistantMarkdownLinks(rawText));
     const lines = escaped.split(/\r?\n/);
     const blocks = [];
     let listItems = [];
