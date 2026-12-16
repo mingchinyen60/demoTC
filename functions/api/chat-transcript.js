@@ -385,41 +385,57 @@ export async function onRequestPost(context) {
       resendPayload.reply_to = replyToAddress;
     }
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), RESEND_TIMEOUT_MS);
-    let resendRes;
-    try {
-      resendRes = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${resendApiKey}`,
-          "Content-Type": "application/json"
-        },
-        signal: controller.signal,
-        body: JSON.stringify(resendPayload)
-      });
-    } catch (fetchErr) {
-      if (fetchErr?.name === "AbortError") {
-        return jsonResponse(
-          {
-            success: false,
-            emailSent: false,
-            error: "Email delivery service timed out. Please try again or email info@timecubic.com directly."
-          },
-          504,
-          originCheck.corsOrigin
-        );
-      }
-      throw fetchErr;
-    } finally {
-      clearTimeout(timeoutId);
+    const shouldCcSender = Boolean(
+      hasValidLeadEmail &&
+      trigger !== "session_close" &&
+      safeLead.email.toLowerCase() !== recipientEmail.toLowerCase()
+    );
+    if (shouldCcSender) {
+      resendPayload.cc = [safeLead.email];
     }
 
-    let resendData = null;
-    try {
-      resendData = await resendRes.json();
-    } catch {
-      resendData = null;
+    let ccSent = shouldCcSender;
+    let resendResult = await sendResendEmail(resendApiKey, resendPayload);
+    if (resendResult.timedOut) {
+      return jsonResponse(
+        {
+          success: false,
+          emailSent: false,
+          error: "Email delivery service timed out. Please try again or email info@timecubic.com directly."
+        },
+        504,
+        originCheck.corsOrigin
+      );
+    }
+
+    let { res: resendRes, data: resendData } = resendResult;
+
+    // If Resend rejects the CC'd copy (e.g. unverified sender domain restriction), retry once without cc
+    if (!(resendRes.ok && resendData && resendData.id) && shouldCcSender) {
+      const firstErrMsg = resendData?.message || "";
+      const isAuthFailure =
+        resendRes.status === 401 ||
+        (/api key/i.test(firstErrMsg) && (resendRes.status === 400 || resendRes.status === 403));
+      if (!isAuthFailure) {
+        console.warn(`[Chat Transcript ${safeSessionId}] CC dispatch failed (${resendRes.status}), retrying without cc:`, firstErrMsg);
+        const fallbackPayload = { ...resendPayload };
+        delete fallbackPayload.cc;
+        ccSent = false;
+        resendResult = await sendResendEmail(resendApiKey, fallbackPayload);
+        if (resendResult.timedOut) {
+          return jsonResponse(
+            {
+              success: false,
+              emailSent: false,
+              error: "Email delivery service timed out. Please try again or email info@timecubic.com directly."
+            },
+            504,
+            originCheck.corsOrigin
+          );
+        }
+        resendRes = resendResult.res;
+        resendData = resendResult.data;
+      }
     }
 
     if (resendRes.ok && resendData && resendData.id) {
@@ -427,6 +443,7 @@ export async function onRequestPost(context) {
         {
           success: true,
           emailSent: true,
+          ccSent,
           messageId: resendData.id,
           recipientMode
         },
@@ -464,6 +481,36 @@ export async function onRequestPost(context) {
       500,
       originCheck.corsOrigin
     );
+  }
+}
+
+async function sendResendEmail(resendApiKey, payload) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), RESEND_TIMEOUT_MS);
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json"
+      },
+      signal: controller.signal,
+      body: JSON.stringify(payload)
+    });
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    return { timedOut: false, res, data };
+  } catch (fetchErr) {
+    if (fetchErr?.name === "AbortError") {
+      return { timedOut: true, res: null, data: null };
+    }
+    throw fetchErr;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 

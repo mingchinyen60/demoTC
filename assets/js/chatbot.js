@@ -970,7 +970,9 @@
         state.lastEmailedUserTurns = getUserTurnCount();
         state.messages.push({
           role: "system",
-          content: `Sent to TimeCubic Engineering (${email}). Our team will follow up shortly!`,
+          content: data.ccSent
+            ? "Sent to TimeCubic Engineering (a copy has also been sent to your email). Our team will follow up shortly!"
+            : "Sent to TimeCubic Engineering. Our team will follow up shortly!",
           timestamp: new Date().toISOString()
         });
         saveState();
@@ -1283,7 +1285,7 @@
       if (state.leadCaptured) {
         state.messages.push({
           role: "system",
-          content: `Your contact info (${state.lead.email}) is already saved. Your updated chat transcript will automatically be forwarded to TimeCubic engineering when you finish.`,
+          content: "Your contact details are already saved. Your updated chat transcript will automatically be forwarded to TimeCubic Engineering when you finish.",
           timestamp: new Date().toISOString()
         });
       } else {
