@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Low Power OCXO &amp; Oscillator for OBN: Seabed Clock Drift &amp; Subsea Timing | TimeCubic Blog</title>
-  <meta name="description" content="Engineering deep dive into low power OCXO (<60 mW) and oscillator holdover at 3,000m subsea depth, OBN (Ocean Bottom Node) timing economics, and high precision holdover.">
+  <meta name="description" content="Engineering deep dive into low power OCXO (&lt;65 mW typ. Q100) and oscillator holdover at 3,000 m subsea depth, OBN (Ocean Bottom Node) timing economics, and high precision holdover.">
   <meta name="keywords" content="low power OCXO, low power oscillator, high precision OCXO, OBN, ocean bottom node, subsea seismic timing, seabed clock drift, 1PPS disciplined oscillator">
   <link rel="stylesheet" href="https://use.typekit.net/ece4ods.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@
   </style>
   <link rel="canonical" href="https://www.timecubic.com/blog_obn_timing">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="The Physics of Seabed Clock Drift: Why <60 mW Disciplined Oscillators Are Reshaping Ocean Bottom Node Economics | TimeCubic">
+  <meta property="og:title" content="The Physics of Seabed Clock Drift: Why &lt;65 mW Typ. Disciplined Oscillators Are Reshaping Ocean Bottom Node Economics | TimeCubic">
   <meta property="og:url" content="https://www.timecubic.com/blog_obn_timing">
   <meta property="og:image" content="https://timecubic.com/assets/brand/timecubic_logo.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -62,7 +62,7 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "The Physics of Seabed Clock Drift: Why <60 mW Disciplined Oscillators Are Reshaping Ocean Bottom Node Economics",
+    "headline": "The Physics of Seabed Clock Drift: Why <65 mW Typ. Disciplined Oscillators Are Reshaping Ocean Bottom Node Economics",
     "url": "https://timecubic.com/blog_obn_timing.html",
     "datePublished": "2024-02-20",
     "dateModified": "2024-11-15",
@@ -109,7 +109,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
           SWaP-C PRECISION TIMING
         </span>
-        <span class="text-slate-300">Ultra-Low Power Oscillators (&lt;60 mW) &amp; Atomic Standards</span>
+        <span class="text-slate-300">Low Power OCXO (&lt;65 mW typ. Q100 / 55 mW typ. Q50) &amp; Atomic Standards</span>
       </div>
       <div class="flex items-center gap-4 text-slate-400 font-mono text-[11px]">
         <span>North Andover, MA USA</span>
@@ -152,14 +152,14 @@
             <a href="blog_obn_timing.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-cyan-100 text-cyan-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;60 mW)</div>
+                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;65 mW typ.)</div>
                 <div class="text-[11px] text-slate-500">60-Day blind holdover &amp; CSAC comparison</div>
               </div>
             </a>
             <a href="blog_aerospace_gsensitivity.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-amber-100 text-amber-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52 / Q52L)</div>
+                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52L / Q69)</div>
                 <div class="text-[11px] text-slate-500">Vibration phase noise &amp; 1500g launch shock</div>
               </div>
             </a>
@@ -174,7 +174,7 @@
               <span class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
               <div>
                 <div class="text-xs font-bold text-slate-900">Smart Grid PMU GNSS Resilience (Q200)</div>
-                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% adaptive holdover</div>
+                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% timing margin</div>
               </div>
             </a>
             <div class="pt-2 border-t border-slate-100 px-2 mt-1">
@@ -245,7 +245,7 @@
 
     <!-- Title -->
     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.18]">
-      The Physics of Seabed Clock Drift: Why &lt;60 mW Disciplined Oscillators Are Reshaping Ocean Bottom Node (OBN) Economics
+      The Physics of Seabed Clock Drift: Why &lt;65 mW Typ. Disciplined Oscillators Are Reshaping Ocean Bottom Node (OBN) Economics
     </h1>
 
     <p class="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
@@ -278,7 +278,7 @@
       <ul class="space-y-2.5 text-base sm:text-lg text-slate-800 leading-relaxed">
         <li><strong>The Deep-Sea Physics Problem:</strong> Electromagnetic radio waves (GPS/GNSS) attenuate within centimeters of seawater. At 3,000 meters depth, autonomous OBN seismic nodes operate in total isolation for 60 to 180+ days. Every 1 millisecond of clock drift introduces acoustic spatial blur in 4D reservoir imaging.</li>
         <li><strong>The OCXO vs. CSAC Dilemma:</strong> Conventional OCXOs pull 450 mW to 1,500 mW, consuming massive lithium battery payloads. Meanwhile, Chip Scale Atomic Clocks (CSAC, e.g. Microchip SA.45s) draw ~120 mW to 140 mW—still 2x to 2.5x higher than Q100—and cost nearly double, adding millions to a 3,000-node survey BOM without solving subsea fragility.</li>
-        <li><strong>The Market-Proven Solution:</strong> TimeCubic Model Q100 cuts steady-state consumption to <strong>&lt;60 mW</strong> (&gt;50% below CSAC, &gt;85% below OCXO) with <strong>&le; 1 ns RMS phase discipline</strong> and <strong>&lt; &plusmn;1 ms cumulative holdover across 60 days</strong> at isothermal seabed temperatures (+2&deg;C to +4&deg;C)—at a mature, field-proven, commercial BOM price point.</li>
+        <li><strong>The Market-Proven Solution:</strong> TimeCubic Model Q100 cuts steady-state consumption to <strong>&lt;65 mW typ. (75 mW max @ 25&deg;C)</strong> (&sim;50% below CSAC, &gt;85% below legacy OCXOs) with <strong>&le; 1 ns RMS phase discipline</strong> and optional <strong>&plusmn;1.0 ms cumulative holdover across 60 days</strong> at constant seabed temperatures (+2&deg;C to +4&deg;C, TimeCubic timing model).</li>
       </ul>
     </div>
 
@@ -382,10 +382,10 @@
             </tr>
             <tr class="bg-blue-50/70 border-2 border-blue-400">
               <td class="font-bold text-blue-900">TimeCubic Model Q100</td>
-              <td class="text-blue-700 font-bold">&lt; 60 mW (&gt;50% &lt; CSAC)</td>
-              <td class="text-blue-900 font-bold">86.4 Wh</td>
+              <td class="text-blue-700 font-bold">&lt;65 mW typ. (75 mW max @ 25&deg;C)</td>
+              <td class="text-blue-900 font-bold">93.6 Wh (@ 65 mW typ.)</td>
               <td class="text-emerald-700 font-bold">Optimized (~Half of CSAC)</td>
-              <td class="text-blue-900 font-bold">&lt; &plusmn;0.8 ms verified</td>
+              <td class="text-blue-900 font-bold">Opt. &plusmn;1.0 ms (Const. Temp; &le;0.8 ms field trial)</td>
               <td class="text-blue-900 font-bold">Mature &amp; Field-Proven</td>
             </tr>
           </tbody>
@@ -398,7 +398,7 @@
           <strong>1. Cold-Seabed Battery Derating:</strong> At deep-sea temperatures (+2&deg;C to +4&deg;C), standard primary Lithium Thionyl Chloride (Li-SOCl<sub>2</sub>) and secondary LiFePO<sub>4</sub> cells suffer a 10% to 15% drop in delivered capacity due to increased electrolyte impedance. Saving 115 Wh per node compared to a CSAC (and &gt;800 Wh compared to an OCXO) eliminates <strong>1.2 to 2.5 kg of dead battery cells</strong> per pressure housing, avoiding thicker titanium hulls.
         </p>
         <p>
-          <strong>2. Deck Synchronization Infrastructure:</strong> A commercial CSAC draws <strong>1.2 W to 1.5 W during initial warm-up</strong>. On shipboard pre-deployment provisioning trays housing 64 to 128 nodes simultaneously, this creates massive cumulative inrush currents (&gt;100 A at 3.3V) that risk power rail brownouts and sync dropouts. The TimeCubic Q100 features soft-start current limiting (&lt;150 mW peak warm-up), ensuring seamless mass-rack synchronization from standard lab power buses.
+          <strong>2. Deck Synchronization Infrastructure:</strong> A commercial CSAC draws <strong>1.2 W to 1.5 W during initial warm-up</strong>. On shipboard pre-deployment provisioning trays housing 64 to 128 nodes simultaneously, this creates massive cumulative inrush currents (&gt;100 A at 3.3V) that risk power rail brownouts and sync dropouts. The TimeCubic Q100 limits warm-up power to <strong>220 mW max (1&ndash;4 min)</strong>, ensuring seamless mass-rack synchronization from standard lab power buses.
         </p>
       </div>
 
@@ -409,16 +409,16 @@
       <!-- ================= SECTION 3: THE TIMECUBIC TIMING ARCHITECTURE ================= -->
       <h2 class="text-2xl font-bold text-slate-900 tracking-tight mt-12 flex items-center gap-2">
         <span class="w-2.5 h-6 bg-blue-600 rounded"></span>
-        3. Inside TimeCubic Q100: How We Achieve &lt;60 mW with OCXO Stability
+        3. Inside TimeCubic Q100: How We Achieve &lt;65 mW Typ. with OCXO Stability
       </h2>
 
       <p>
-        Achieving ovenized stability under 60 mW without violating thermodynamic physics requires a fundamental redesign of thermal conduction paths and synthesizer architectures:
+        Achieving ovenized stability under 65 mW typical (75 mW max @ 25&deg;C) without violating thermodynamic physics requires a fundamental redesign of thermal conduction paths and synthesizer architectures:
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
         <div class="bg-white p-5 rounded-xl border border-slate-200">
-          <div class="text-blue-600 font-mono font-bold text-xs uppercase">Thermal Design: Core Micro-Vacuum Isolation (&lt;60 mW Active Core)</div>
+          <div class="text-blue-600 font-mono font-bold text-xs uppercase">Thermal Design: Core Micro-Vacuum Isolation (&lt;65 mW Typ. Active Core)</div>
           <p class="text-sm sm:text-base text-slate-700 mt-2.5 leading-relaxed">
             Standard OCXOs heat a massive internal metal can. TimeCubic utilizes proprietary vacuum micro-encapsulation and miniature thermal isolation pillars that localize thermal regulation strictly to the quartz resonator active region. Conductive heat leakage to ambient seabed water (2&deg;C–4&deg;C) is reduced by over 80%.
           </p>
@@ -447,7 +447,7 @@
           <strong>Stage 1: Deck Pre-Discipline &amp; Aging Calibration (Hours 0 to 4):</strong> Nodes are loaded into provisioning racks on the seismic vessel deck. The Q100 locks to the vessel's master GNSS 1PPS reference, synchronizing internal 1PPS to &le;1 ns RMS, setting the absolute mission Time-of-Day (ToD) epoch via RS232, and calibrating internal polynomial aging coefficients.
         </li>
         <li>
-          <strong>Stage 2: Thermocline Transit &amp; Seabed Holdover (Days 1 to 60+):</strong> External 1PPS is disconnected as the node enters the water column. During deployment, the unit transitions through a severe marine thermocline&mdash;dropping from +35&deg;C deck temperatures in equatorial zones (e.g., Gulf of Mexico, West Africa, Brazil pre-salt) down to +2&deg;C to +4&deg;C at 3,000 meters depth. The Q100's high thermal rejection bandwidth isolates the crystal oven from this rapid 30 K external gradient, achieving isothermal benthic stabilization within minutes and entering stable holdover with &lt;60 mW steady-state power draw.
+          <strong>Stage 2: Thermocline Transit &amp; Seabed Holdover (Days 1 to 60+):</strong> External 1PPS is disconnected as the node enters the water column. During deployment, the unit transitions through a severe marine thermocline&mdash;dropping from +35&deg;C deck temperatures in equatorial zones (e.g., Gulf of Mexico, West Africa, Brazil pre-salt) down to +2&deg;C to +4&deg;C at 3,000 meters depth. The Q100's high thermal rejection bandwidth isolates the crystal oven from this rapid 30 K external gradient, achieving isothermal benthic stabilization and entering stable holdover with &lt;65 mW typ. (75 mW max @ 25&deg;C) steady-state power draw.
         </li>
         <li>
           <strong>Stage 3: Post-Retrieval Verification &amp; SEG-D Trace De-Skew (Day 60+):</strong> Upon ROV retrieval back to the vessel deck, shipboard GNSS 1PPS is immediately reconnected. The Q100 logs the exact total phase error (&Delta;t<sub>accum</sub>, e.g., 0.62 ms) accumulated over the mission and exports a standardized ASCII/JSON drift telemetry file. During data transcription to SEG-D Rev 3.x and SEG-Y formats, processing workflows apply linear or spline clock de-skewing across all shot records, reducing residual trace timing uncertainty to <strong>&lt; &plusmn;50 &mu;s</strong>.
@@ -461,7 +461,7 @@
       </h2>
 
       <p>
-        As seismic exploration moves toward longer observation windows (120 to 180 days) and smaller node footprints, timing power budget is the primary limiting factor on ROV deployment efficiency. By achieving <strong>&lt;60 mW power consumption with &lt;&plusmn;1 ms 60-day holdover</strong>, the TimeCubic Q100 delivers the critical SWaP-C breakthrough needed for the next decade of deep-water geophysics.
+        As seismic exploration moves toward longer observation windows (120 to 180 days) and smaller node footprints, timing power budget is the primary limiting factor on ROV deployment efficiency. By achieving <strong>&lt;65 mW typ. power consumption with optional &plusmn;1.0 ms 60-day constant-temp holdover</strong> (TimeCubic timing model), the TimeCubic Q100 delivers the critical SWaP-C breakthrough needed for the next decade of deep-water geophysics.
       </p>
 
     </div>
@@ -474,7 +474,7 @@
         </span>
         <h3 class="text-2xl font-bold mt-3">Evaluating Timing Modules for Your Next-Gen OBN?</h3>
         <p class="text-slate-300 text-sm mt-2 leading-relaxed">
-          Request the full <strong>Model Q100 Datasheet (Rev O/K)</strong>, complete subsea holdover qualification test reports, and bench evaluation breakout boards with RS232 telemetry monitoring.
+          Request the full <strong>Model Q100 Datasheet (Rev O)</strong>, complete subsea holdover qualification guidance, and bench evaluation breakout boards with RS232 telemetry monitoring.
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -520,7 +520,7 @@
               </span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200/60">
-              TCXOs suffer thermal hysteresis and drift (ppm range). Standard OCXOs consume 2W to 3W which drains node batteries in days. TimeCubic sub-60 mW OCXOs provide ppb holdover stability while fitting within tight node battery budgets for multi-month campaigns.
+              TCXOs suffer thermal hysteresis and drift (ppm range). Standard OCXOs consume 2W to 3W which drains node batteries in days. TimeCubic &lt;65 mW typ. OCXOs (Q100; 55 mW typ. Q50 @ 16.384 MHz) provide ppb holdover stability while fitting within tight node battery budgets for multi-month campaigns.
             </div>
           </details>
           <details class="group bg-slate-50 rounded-xl p-5 border border-slate-200 [&_summary::-webkit-details-marker]:hidden transition-all duration-200 open:bg-blue-50/40 open:border-blue-200">
@@ -555,7 +555,7 @@
           <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-3">Products</h4>
           <ul class="space-y-2 text-xs">
             <li><a href="products.html#model-q40" class="hover:text-blue-400">Model Q40 (12.5mm Low-Noise)</a></li>
-            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;60 mW Oscillator)</a></li>
+            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;170 mW typ. Oscillator)</a></li>
             <li><a href="products.html#model-q52" class="hover:text-blue-400">Model Q52 / Q52L (Low-G Rugged)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400">Model Q69 (Rapid Warm-Up)</a></li>
             <li><a href="q100.html" class="hover:text-blue-400">Model Q100 (1PPS Disciplined)</a></li>
@@ -611,5 +611,6 @@
 
 
 
+  <script src="assets/js/chatbot.js?v=2" defer></script>
 </body>
 </html>

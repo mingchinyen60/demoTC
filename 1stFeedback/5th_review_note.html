@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeCubic | 5th Review Consistency Audit (Power, Holdover &amp; Datasheets)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="flex items-center gap-2">
+          <img src="../assets/brand/timecubic_logo.png" alt="TimeCubic" class="h-8 w-auto">
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">
+          5th Review Note &bull; Power, Holdover &amp; Catalog Audit
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-900 border border-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+          AUDIT REPORT ONLY &bull; AWAITING GREENLIGHT
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow space-y-10">
+
+    <!-- Hero Summary -->
+    <section class="bg-slate-900 text-white rounded-2xl p-8 shadow-lg border border-slate-800 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-mono font-semibold uppercase">
+          Scope: 14 Live Public Pages + llms*.txt + 9 Active PDFs + 5th Review PDF
+        </span>
+        <span class="text-xs font-mono text-slate-400">
+          Date: December 12, 2026 &bull; Branch: <code class="text-cyan-300">development</code>
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        5th Review Consistency Audit: [Power], [Holdover] &amp; Datasheet Verification
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-4xl leading-relaxed">
+        Deep cross-verification of all <strong>8 active product series</strong> across all <strong>14 live public HTML pages</strong>, <code class="bg-slate-800 px-1.5 py-0.5 rounded text-cyan-300 text-xs">llms.txt</code>, and <code class="bg-slate-800 px-1.5 py-0.5 rounded text-cyan-300 text-xs">llms-full.txt</code> against the <strong>9 active published datasheets</strong> in <code class="bg-slate-800 px-1.5 py-0.5 rounded text-cyan-300 text-xs">assets/pdf/</code> and all 9 points in <code class="bg-slate-800 px-1.5 py-0.5 rounded text-cyan-300 text-xs">5_Products_Consistency_Review.pdf</code>. No live site files were modified during this audit.
+      </p>
+
+      <!-- Quick Jump Links -->
+      <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-800 text-xs font-mono">
+        <a href="#power-matrix" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 transition-colors">1. [Power] Matrix</a>
+        <a href="#holdover-matrix" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 transition-colors">2. [Holdover] Matrix</a>
+        <a href="#nine-points" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 transition-colors">3. 9-Point Review PDF</a>
+        <a href="#q200-standards" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 transition-colors">4. Q200 Standards Audit</a>
+        <a href="#draft-advisory" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 transition-colors">5. 1stFeedback Draft Deltas</a>
+        <a href="#action-plan" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 font-bold transition-colors">6. Action Plan (P0&ndash;P2)</a>
+      </div>
+    </section>
+
+    <!-- Executive KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div class="text-xs font-mono uppercase text-slate-500 font-semibold">Assets Audited</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">14 HTML + 2 AI</div>
+        <div class="text-xs text-slate-500 mt-1">9 active PDFs &bull; 4 draft files</div>
+      </div>
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-5 shadow-sm">
+        <div class="text-xs font-mono uppercase text-rose-700 font-bold">P0 Truth Conflicts</div>
+        <div class="text-2xl font-extrabold text-rose-900 mt-1">9 Findings</div>
+        <div class="text-xs text-rose-700 mt-1">Wrong numbers, mixed SKUs, overclaimed standards</div>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 shadow-sm">
+        <div class="text-xs font-mono uppercase text-amber-700 font-bold">P1 Qualifiers &amp; Nav</div>
+        <div class="text-2xl font-extrabold text-amber-900 mt-1">8 Findings</div>
+        <div class="text-xs text-amber-700 mt-1">Missing typ/max/temp, "7 vs 8" series, Q100z nav</div>
+      </div>
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 shadow-sm">
+        <div class="text-xs font-mono uppercase text-blue-700 font-bold">P2 Copy &amp; Units</div>
+        <div class="text-2xl font-extrabold text-blue-900 mt-1">6 Patterns</div>
+        <div class="text-xs text-blue-700 mt-1">Temp tilde, unit spacing, SiTime table scope</div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: MASTER [POWER] CONSISTENCY MATRIX                        -->
+    <!-- =================================================================== -->
+    <section id="power-matrix" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-20">
+      <div class="p-6 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">1. Master [Power] Consistency Matrix (All 8 Product Series)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Comparison of steady-state power, warm-up power, and test conditions across published PDFs, <code class="font-mono">products.html</code>, <code class="font-mono">index.html</code>, subpages, and <code class="font-mono">llms*.txt</code>.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-800 font-mono text-xs font-bold">PRIMARY FOCUS: [POWER]</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-slate-900 text-white font-mono text-xs uppercase">
+            <tr>
+              <th class="p-3.5 w-24">Series</th>
+              <th class="p-3.5 w-1/4">Datasheet Ground Truth (assets/pdf/)</th>
+              <th class="p-3.5 w-1/3">Website &amp; AI Doc Claims (file:line)</th>
+              <th class="p-3.5">Discrepancy &amp; Proposed Standardized Copy</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 align-top">
+
+            <!-- Q40 -->
+            <tr>
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q40<div class="text-[11px] font-normal text-slate-500">Q40L Rev C</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Steady:</strong> &lt;350 mW Max (<code>-40 °C to +70 °C, 100 MHz, 3.3 V</code>)</div>
+                <div class="mt-1"><strong>Warm-up:</strong> 500 mW Max, 120 s Max (<code>±1×10⁻⁸ @ 25 °C, 15 min ref</code>)</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div><code>products.html:92,405,587,592,599</code>: <code>&lt;350 mW @ 100 MHz</code> / <code>@ 3.3 V</code> (omits temp window &amp; <code>Max</code>).</div>
+                <div><code>llms.txt:15</code>, <code>llms-full.txt:24</code>: <code>&lt;350 mW (-40 °C to +85 °C at 100 MHz)</code> — cites unpublished draft temp range.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono font-bold mb-1">P1 / P2</span>
+                <div>Add <code>Max</code> and temp condition: <strong>&lt;350 mW max (100 MHz, 3.3 V, -40 °C to +70 °C); 500 mW max warm-up (120 s)</strong>. Align <code>llms*.txt</code> to published Rev C (<code>-40 °C to +70 °C</code>) unless <code>Q40L.docx</code> is published as Rev D.</div>
+              </td>
+            </tr>
+
+            <!-- Q50 -->
+            <tr class="bg-amber-50/30">
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q50<div class="text-[11px] font-normal text-slate-500">Rev B (2020)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Page 1 Features:</strong> <code>&lt;60 mW</code></div>
+                <div class="mt-1"><strong>Table (Typ., 3.3 V):</strong></div>
+                <ul class="list-disc ml-4">
+                  <li><code>55 mW</code> typ (16.384 MHz, -10 °C to +50 °C)</li>
+                  <li><code>150 mW</code> typ (10 MHz, -40 °C to +85 °C)</li>
+                  <li><code>205 mW</code> typ (100 MHz, -40 °C to +85 °C)</li>
+                </ul>
+                <div class="mt-1"><strong>Warm-up:</strong> 1,000 mW Max, 120 s Max</div>
+              </td>
+              <td class="p-3.5 space-y-1.5 text-xs">
+                <div><code>products.html:65,104,426,621,624,626,629,968,978,1037</code>, <code>index.html:7,74,80,132,149,463,467,977,1071</code>, <code>q050.html</code>, <code>about.html:363</code>, <code>contact.html:597</code>, <code>llms.txt:16</code>, <code>llms-full.txt:37,43</code>: <strong>&lt;170 mW</strong> (<code>typ.</code> omitted in matrix/FAQ/meta).</div>
+                <div class="text-rose-700 font-semibold">Conflicts: <code>products.html:106</code> (JSON-LD) says <code>&lt;60 mW (55 mW steady at 16.384 MHz)</code>; <code>products.html:921</code> (SiTime) says <code>&lt;60 mW</code>; <code>index.html:754</code>, <code>blog_rf_phase_noise.html:282,453</code>, <code>compare.html:267</code>, <code>contact.html:299</code>, <code>q200.html:542</code>, and 4 blog/case footers still say <code>&lt;60 mW</code>.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold mb-1">P0 CONFLICT</span>
+                <div>1) Eliminate stale <code>&lt;60 mW</code> on 10 MHz RF brief (<code>blog_rf_phase_noise.html</code>), contact dropdown, and 5 footers.</div>
+                <div class="mt-1">2) Notice Rev B PDF lists <code>150 mW typ (10 MHz)</code> and <code>205 mW typ (100 MHz)</code> at <code>-40 °C to +85 °C</code> (not <code>&lt;170 mW</code>, and <code>q050.html:413</code> claims <code>&lt;170 mW — even at 100 MHz</code>). Confirm whether <code>&lt;170 mW</code> supersedes Rev B (needs updated datasheet) or split by frequency: <strong>55 mW typ. (16.384 MHz, -10 °C to +50 °C); &lt;170 mW typ. [or 150/205 mW typ. per Rev B] (-40 °C to +85 °C)</strong>.</div>
+              </td>
+            </tr>
+
+            <!-- Q52 -->
+            <tr>
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q52<div class="text-[11px] font-normal text-slate-500">Rev C (2022)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Steady:</strong> <code>75 mW Typ</code> (<code>At 25 °C</code>, 16.384 MHz, 3.3 V)</div>
+                <div class="mt-1"><strong>Warm-up:</strong> 450 mW Max, 120 s Max</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div><code>products.html:193,447,653,658,662,968</code>, <code>index.html:486,490</code>: <code>75 mW typ.</code> (omits <code>@ 25 °C</code> at <code>products.html:193,447,653,968</code> and <code>index.html:486</code>).</div>
+                <div class="text-rose-700 font-semibold">Conflict: <code>index.html:189,1032</code> (JSON-LD &amp; FAQ #6) group Q52 into <em>"less than 60 mW operating power"</em>.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold mb-1">P0 / P1</span>
+                <div>Remove Q52 from <code>&lt;60 mW</code> FAQ claim (`index.html:189,1032`). Standardize to: <strong>75 mW typ. at 25 °C (16.384 MHz, 3.3 V)</strong>.</div>
+              </td>
+            </tr>
+
+            <!-- Q52L -->
+            <tr>
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q52L<div class="text-[11px] font-normal text-slate-500">Rev B (2026)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Steady:</strong> <code>109 mW Typ</code> (<code>At 25 °C, 10M//2pF</code>); <code>135 mW Max</code> (<code>At -10 °C, 10M//2pF</code>)</div>
+                <div class="mt-1"><strong>Warm-up:</strong> Power not stated; accuracy <code>±100 ppb @ 5 min</code></div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div><code>products.html:468</code>: <code>109 mW typ. (135 mW @ -10°C)</code> (omits <code>max</code> on 135 mW &amp; load).</div>
+                <div><code>blog_aerospace_gsensitivity.html:418</code> &amp; <code>llms-full.txt:62</code>: omit <code>max</code> on <code>135 mW</code>.</div>
+                <div class="text-rose-700 font-semibold">Conflicts: <code>index.html:189,1032</code> group Q52L into <em>"&lt;60 mW"</em>; <code>compare.html:258</code> says <code>&lt;125 mW</code>.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold mb-1">P0 / P1</span>
+                <div>Remove Q52L from <code>&lt;60 mW</code> (`index.html:189,1032`) and fix <code>compare.html:258</code> (`&lt;125 mW`). Standardize to: <strong>109 mW typ. at 25 °C, 135 mW max at -10 °C (3.3 V, 10 M&Omega;//2 pF)</strong>.</div>
+              </td>
+            </tr>
+
+            <!-- Q69 -->
+            <tr class="bg-rose-50/40">
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q69 &amp; Q69-100M<div class="text-[11px] font-normal text-slate-500">Rev C (2024)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Q69 (5&ndash;16.384 MHz):</strong> <code>135 mW Typ / 200 mW Max</code> (Note 3: <code>tested at 25 °C ambient</code>); Warm-up: <code>200 mW Max, 30 s</code>.</div>
+                <div class="mt-1"><strong>Q69-100M (10/25/100 MHz):</strong> <code>250 mW Typ / 400 mW Max</code> (Note 3: <code>25 °C</code>); Warm-up: <code>400 mW Max, 120 s</code>.</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div class="text-rose-700 font-semibold"><code>products.html:489</code> (Matrix steady col): <code>135–250 mW (30s warmup)</code> — conflates Q69 &amp; Q69-100M steady power and embeds Q69-only 30 s warm-up.</div>
+                <div><code>products.html:720-736</code>: Card lists Q69's <code>135 mW</code> &amp; <code>30 s (200 mW)</code> while only linking <code>Q69-100M-rev_C.pdf</code> (`250 mW` / `120 s`).</div>
+                <div><code>index.html:189,1032</code>: Groups Q69 into <code>&lt;60 mW</code>. <code>compare.html:258</code>: <code>&lt;125 mW</code>. <code>llms.txt:18</code> omits steady power.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold mb-1">P0 CONFLICT</span>
+                <div>Separate steady vs. warm-up power for both variants: <strong>Q69: 135 mW typ. (200 mW max) steady, 200 mW max warm-up (30 s); Q69-100M: 250 mW typ. (400 mW max) steady, 400 mW max warm-up (120 s); Note: tested at 25 °C ambient</strong>. Link both PDFs or clarify.</div>
+              </td>
+            </tr>
+
+            <!-- Q100z -->
+            <tr>
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q100z<div class="text-[11px] font-normal text-slate-500">Rev H (2026)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Steady:</strong> <code>70 mW Typ / 85 mW Max</code> (<code>Reference to +25 °C</code>, Note 3: <code>25 °C ambient</code>)</div>
+                <div class="mt-1"><strong>Warm-up:</strong> 220 mW Max, 1&ndash;4 min</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div><code>products.html:758</code> (tile): <code>&lt;70 mW @ 25°C</code> (omits <code>typ.</code> &amp; <code>&lt;85 mW max</code>).</div>
+                <div><code>products.html:511</code> (matrix): <code>&lt;70 mW (&lt;85 mW max @ 25°C)</code> (omits <code>typ.</code> on <code>&lt;70 mW</code>).</div>
+                <div><code>products.html:7,176,193,750,968</code>, <code>index.html:7,555,559</code>, <code>contact.html:303</code>, <code>llms.txt:19</code>: omit <code>typ.</code>, <code>at 25 °C</code>, and/or <code>85 mW max</code>.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono font-bold mb-1">P1 QUALIFIERS</span>
+                <div>Standardize everywhere to: <strong>&lt;70 mW typ. (&lt;85 mW max) at 25 °C; 220 mW max warm-up (1&ndash;4 min)</strong>.</div>
+              </td>
+            </tr>
+
+            <!-- Q100 -->
+            <tr class="bg-rose-50/40">
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q100<div class="text-[11px] font-normal text-slate-500">Rev O (2023)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Steady:</strong> <code>65 mW Typ / 75 mW Max</code> (<code>Reference to +25 °C</code>, Note 3: <code>25 °C ambient</code>)</div>
+                <div class="mt-1"><strong>Warm-up:</strong> 220 mW Max, 1&ndash;4 min</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div class="text-rose-700 font-semibold">Critical Conflicts: <code>products.html:921</code> &amp; <code>about.html:310</code> say <strong>&lt;45 mW in Model Q100</strong>; <code>blog_obn_timing.html:401</code> claims <strong>&lt;150 mW peak warm-up</strong>; <code>case_study_obn_q100.html:842</code> claims <strong>&lt;30 s warm-up</strong> &amp; `:927` credits Q100 with <strong>49.2 mW</strong> (field data at `:265,363` is Q50 16.384 MHz!).</div>
+                <div>Stale <code>&lt;60 mW</code> for Q100: <code>products.html:274</code>, <code>index.html:269,679,684,688</code>, <code>contact.html:302</code>, <code>compare.html:248</code>, <code>blog_obn_timing.html:57,65,248,280,385,412,421,450,464,523</code>, <code>llms-full.txt:147</code>, and 10 subpage nav dropdowns.</div>
+                <div>Unattributed <code>&lt;60 mW</code> headers: <code>products.html:7,228,346</code>, <code>index.html:95,114,216,334</code>, and 10 subpage top bars.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold mb-1">P0 CRITICAL</span>
+                <div>1) Fix <code>&lt;45 mW</code> (`products.html:921`, `about.html:310`) &rarr; <strong>65 mW typ. (75 mW max) at 25 °C</strong>.</div>
+                <div class="mt-1">2) Fix <code>&lt;60 mW</code> on Q100 pages/Brief #01/contact/nav &rarr; <strong>&lt;65 mW typ. (75 mW max) at 25 °C</strong>; fix warm-up <code>&lt;150 mW</code> / <code>&lt;30 s</code> &rarr; <strong>220 mW max, 1&ndash;4 min</strong>.</div>
+                <div class="mt-1">3) Separate <code>49.3 mW</code> field measurement strictly as <strong>Model Q50 (16.384 MHz)</strong> data, not Q100.</div>
+              </td>
+            </tr>
+
+            <!-- Q200 -->
+            <tr>
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q200<div class="text-[11px] font-normal text-slate-500">Rev J (2020)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Steady:</strong> <code>3 W Typ</code> (<code>Reference to +25 °C</code>, +5 VDC)</div>
+                <div class="mt-1"><strong>Warm-up:</strong> 9 W Typ, 5 min Typ (<code>To ±5 ppb</code>)</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div><code>products.html:553</code>: <code>3.0 W (@ 5V)</code> (omits <code>typ. @ 25 °C</code>). Power omitted on <code>products.html:807-836</code> and <code>index.html:570-591</code> cards.</div>
+                <div><code>q200.html:422</code>: lists <code>9.0 W max</code> warm-up (Rev J lists <code>9 W</code> in Typ. column).</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono font-bold mb-1">P1 / P2</span>
+                <div>Standardize to: <strong>3.0 W typ. steady at 25 °C (+5 V DC); 9 W typ. warm-up (5 min)</strong>.</div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: MASTER [HOLDOVER] CONSISTENCY MATRIX                     -->
+    <!-- =================================================================== -->
+    <section id="holdover-matrix" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-20">
+      <div class="p-6 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">2. Master [Holdover] Consistency Matrix (Disciplined &amp; Free-Running Series)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Verification of holdover drift claims, constant vs. dynamic temperature conditions, ramp rates, and free-running aging boundaries.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-800 font-mono text-xs font-bold">PRIMARY FOCUS: [HOLDOVER]</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-slate-900 text-white font-mono text-xs uppercase">
+            <tr>
+              <th class="p-3.5 w-28">Series</th>
+              <th class="p-3.5 w-1/4">Datasheet Ground Truth (assets/pdf/)</th>
+              <th class="p-3.5 w-1/3">Website &amp; AI Doc Claims (file:line)</th>
+              <th class="p-3.5">Discrepancy &amp; Proposed Resolution</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 align-top">
+
+            <!-- Q200 -->
+            <tr class="bg-rose-50/40">
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q200<div class="text-[11px] font-normal text-slate-500">Rev J (2020)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Only 24 h holdover specified:</strong></div>
+                <ul class="list-disc ml-4 mt-1">
+                  <li><code>±1.5 µs Max / 24 h</code> (Std Code 15)</li>
+                  <li><code>±1.0 µs Max / 24 h</code> (Optional Code 10)</li>
+                </ul>
+                <div class="mt-1"><strong>Conditions:</strong> <code>±5 °C temperature, 7 days on, 1 day discipline</code> (Note `**` faster discipline available).</div>
+                <div class="mt-1 text-rose-700 font-semibold">NOT in Rev J: 4 h, 12 h, &lt;0.8 µs, &lt;1.2 µs, ±5 °C/h ramp rate, or 72 h spec.</div>
+              </td>
+              <td class="p-3.5 space-y-1.5 text-xs">
+                <div><code>products.html:162,554,815,822</code>, <code>index.html:582</code>, <code>q200.html:65,82,122,130,313,385,493</code>, <code>llms.txt:21</code>: State <strong>±1.0 µs / 24 h</strong> without noting <em>Optional Code 10</em> (Std is ±1.5 µs).</div>
+                <div><code>products.html:819</code> vs <code>:822</code>: Card prose says <code>±1.0 to ±1.5 µs</code>, tile right below says <code>±1.0 µs</code>.</div>
+                <div><code>q200.html:90,95</code> vs <code>:97</code>: `:90` calls <code>&lt;1.0 µs</code> <em>constant temp</em>, while `:97` calls <code>±1.0 µs / 24h</code> <em>over ±5 °C</em>.</div>
+                <div class="text-rose-700 font-semibold">Unverified 4 h / 12 h / ramp-rate claims: <code>products.html:1008</code>, <code>index.html:197,1043</code>, <code>q200.html:90,95,114</code>, and <code>blog_smartgrid_pmu.html</code> claim <code>&lt;0.4 µs (4 h)</code>, <code>&lt;0.8 µs (12 h)</code> / <code>&lt;1.0 µs (24 h)</code> constant temp and <code>&lt;1.2 µs (12 h)</code> / <code>&lt;1.5 µs (24 h)</code> at <code>±5 °C/h</code>.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold mb-1">P0 CONFLICT</span>
+                <div>1) Clarify <strong>±1.5 µs (Std) / ±1.0 µs (Optional) over 24 h across ±5 °C (after 7 d on, 1 d discipline)</strong> across matrix, cards, and JSON-LD.</div>
+                <div class="mt-1">2) Resolve `±5 °C` total excursion (Rev J) vs `±5 °C/h` ramp rate and remove/qualify unverified 4 h / 12 h / `&lt;0.8 µs` / `&lt;1.2 µs` claims unless backed by a new datasheet or test report.</div>
+              </td>
+            </tr>
+
+            <!-- Q100 -->
+            <tr class="bg-amber-50/30">
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q100<div class="text-[11px] font-normal text-slate-500">Rev O (2023)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Holdover (60 days):</strong> <code>±1.0 ms Max</code></div>
+                <div class="mt-1"><strong>Qualifiers:</strong> <code>Constant temperature</code>, <code>residual error, TimeCubic model, optional</code> (Order Code <code>0 Enable</code>).</div>
+                <div class="mt-1"><strong>1PPS Sync:</strong> 1 ns RMS phase, &lt;1×10⁻¹² freq.</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div><code>products.html:148,193,533,783,787,792,968</code>, <code>index.html:149,690,977</code>, <code>q100.html:7,65,82,309</code>, <code>llms.txt:20</code>, <code>llms-full.txt:9</code>, <code>blog_obn_timing.html:281,388,464</code>: Cite <code>±1.0 ms / 60 days</code> (or <code>&lt;±0.8 ms</code>) while omitting <strong>constant temperature</strong> and <strong>optional TimeCubic timing model</strong>.</div>
+                <div class="text-rose-700 font-semibold"><code>case_study_obn_q100.html:938</code>: Claims <code>&lt;0.2 ppb/year</code> aging (Rev O max is <code>±50 ppb/yr</code>; typ <code>±7×10⁻¹¹/day</code> ≈ <code>25.5 ppb/yr</code>).</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono font-bold mb-1">P1 QUALIFIERS</span>
+                <div>Add <code>at constant temp (optional TimeCubic timing model)</code> wherever Q100 60-day ±1.0 ms holdover is summarized; fix `0.2 ppb/year` typo in `case_study_obn_q100.html:938`.</div>
+              </td>
+            </tr>
+
+            <!-- Q69 -->
+            <tr class="bg-amber-50/30">
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q69 &amp; Q69-100M<div class="text-[11px] font-normal text-slate-500">Rev C (2024)</div></td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>24 hour:</strong> <code>±5 µs Max</code> (Option A)</div>
+                <div><strong>12 hour:</strong> <code>±1.5 µs Max</code> (Option B)</div>
+                <div class="mt-1"><strong>Condition:</strong> <code>*Constant temperature ±3 °C typical</code></div>
+                <div class="mt-1"><strong>1PPS Sync:</strong> 1 ns RMS phase, &lt;1×10⁻¹² freq.</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div><code>products.html</code> &amp; <code>index.html</code>: Q69 holdover is completely omitted from Q69 matrix row and card.</div>
+                <div><code>llms-full.txt:73-83</code>: Omits Q69 holdover specs entirely.</div>
+                <div><code>blog_aerospace_gsensitivity.html:447,507,599</code>: Accurately cites <code>±5 µs / 24 h (Opt A)</code> &amp; <code>±1.5 µs / 12 h (Opt B)</code> (`±3 °C` constant temp).</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono font-bold mb-1">P1 MISSING SPEC</span>
+                <div>Add Q69's datasheet holdover (<strong>±5 µs / 24 h Opt A; ±1.5 µs / 12 h Opt B at ±3 °C constant temp</strong>) to Q69's card in <code>products.html</code> and <code>llms-full.txt</code>.</div>
+              </td>
+            </tr>
+
+            <!-- Free-running models -->
+            <tr>
+              <td class="p-3.5 font-mono font-bold text-slate-900">Q40, Q50, Q52, Q52L, Q100z</td>
+              <td class="p-3.5 font-mono text-xs">
+                <div><strong>Holdover:</strong> None (free-running / VCON OCXOs, no 1PPS disciplining).</div>
+                <div class="mt-1"><strong>Aging (after 30 d):</strong> Q40 <code>±5 ppb/d</code>; Q50 <code>±0.2/±0.5/±5 ppb/d</code>; Q52 <code>±0.5 ppb/d</code>; Q52L <code>±0.15 ppb/d typ</code>; Q100z <code>±0.05 ppb/d typ</code>.</div>
+              </td>
+              <td class="p-3.5 space-y-1 text-xs">
+                <div class="text-rose-700 font-semibold"><code>index.html:189,1032</code> (JSON-LD &amp; FAQ #6): Attribute <em>"autonomous microsecond-level holdover"</em> to <code>Q52, Q52L, and Q69</code> (Q52 and Q52L are free-running oscillators without 1PPS holdover!).</div>
+                <div><code>products.html:998</code>: Same — groups Q52 / Q52L with Q69 for microsecond holdover.</div>
+              </td>
+              <td class="p-3.5 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold mb-1">P0 ATTRIBUTION</span>
+                <div>Clarify that autonomous microsecond holdover applies to <strong>1PPS-disciplined Q69 (and Q200 / Q100 ms-level)</strong>, NOT free-running Q52 or Q52L.</div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: 9-POINT VERIFICATION OF 5_Products_Consistency_Review    -->
+    <!-- =================================================================== -->
+    <section id="nine-points" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-20">
+      <div class="p-6 border-b border-slate-200 bg-slate-50">
+        <h2 class="text-xl font-bold text-slate-900">3. Verification of All 9 Points in <code class="font-mono text-blue-700">5_Products_Consistency_Review.pdf</code></h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Point-by-point audit of every item raised in the December 2 consistency review PDF, verified against exact <code class="font-mono">file:line</code> locations and published datasheets.</p>
+      </div>
+
+      <div class="divide-y divide-slate-200">
+
+        <!-- Item 1 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#1 &bull; Q100 Power (&lt;65 mW vs. &lt;45 mW vs. &lt;60 mW)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold">CONFIRMED &bull; P0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>Review Comment:</strong> Matrix, card &amp; FAQ say <code>&lt;65 mW</code>; SiTime comparison says <code>&lt;45 mW</code>; header says <code>&lt;60 mW</code> with no model named.</p>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>Exact Locations:</strong> <code>products.html:921</code> (<code>&lt;45 mW in Model Q100</code>) and <code>about.html:310</code> (<code>&lt;45 mW in Model Q100</code>); unattributed <code>&lt;60 mW</code> header/banner at <code>products.html:7,228,346</code>, <code>index.html:95,114,216,334</code>, and 10 subpage utility bars; stale Q100 <code>&lt;60 mW</code> in Brief 01 (`products.html:274`, `index.html:269,679,684,688`, `blog_obn_timing.html`), `contact.html:302`, `compare.html:248`.</p>
+          <p class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3"><strong>Proposed Fix:</strong> Per <code>q100_datasheet_rev_o.pdf</code>, standardize all Q100 references to <strong>65 mW typ. (75 mW max) at 25 &deg;C</strong> (warm-up <code>220 mW max, 1&ndash;4 min</code>). Replace unattributed <code>&lt;60 mW</code> headers or qualify explicitly to Q50 (16.384 MHz, -10 &deg;C to +50 &deg;C).</p>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#2 &bull; Q200 Holdover (Constant vs. Dynamic Temp &amp; Ramp Rate)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold">CONFIRMED &bull; P0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>Exact Locations:</strong> Matrix/tile (`products.html:554,822`) list <code>±1.0 µs / 24h (±5°C)</code>; card body (`products.html:819`) lists <code>±1.0 to ±1.5 µs</code>; FAQs (`products.html:1008`, `index.html:197,1043`, `q200.html:90,95,114`) list <code>&lt;0.8 µs (12 h) / &lt;1.0 µs (24 h)</code> constant temp and <code>&lt;1.2 µs (12 h) / &lt;1.5 µs (24 h)</code> at <code>±5 °C/hr</code>.</p>
+          <p class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3"><strong>Proposed Fix:</strong> Datasheet <code>q200_datasheet_rev_j.pdf</code> ONLY specifies 24 h holdover: <strong>±1.5 µs max (Std Code 15) and ±1.0 µs max (Optional Code 10) over 24 h across ±5 °C (7 days on, 1 day discipline)</strong>. Align matrix/cards/JSON-LD to separate Std vs. Optional, and either remove or publish verified test data for the 12 h (`&lt;0.8 / &lt;1.2 µs`) and <code>±5 °C/h</code> ramp claims.</p>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#3 &bull; Q52 and Q52L Distinctions</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold">CONFIRMED + DATASHEET CATCH &bull; P0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>Exact Locations:</strong> FAQ #2 (`products.html:978`) and FAQ #4 (`products.html:998`), JSON-LD (`products.html:118-120,201`), `index.html:133,189,1032`, `llms.txt:17`, and `llms-full.txt:57-67` conflate Q52 and Q52L with `0.1 ppb/g` and `1,500 g` shock. Also <strong>datasheet catch on Q52 card (`products.html:664`)</strong>: displays <code>±1 ppb/g (0.1 ppb/g opt.)</code>, whereas <code>q52_datasheet_rev_c.pdf</code> p.2 states <em>"Special order for ±0.3×10⁻⁹"</em> (<strong>±0.3 ppb/g</strong>, not 0.1 ppb/g) and only <code>30 G, 11 ms</code> shock.</p>
+          <p class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3"><strong>Proposed Fix:</strong> Keep Q52 (<code>16.384 MHz, 75 mW typ @ 25 °C, ±1 ppb/g [±0.3 ppb/g special order], 30 g 11 ms</code>) strictly distinct from Q52L (<code>1&ndash;100 MHz, 109 mW typ @ 25 °C / 135 mW max @ -10 °C, 0.1 ppb/g typ, optional 1,500 g at 1 ms</code>) across `products.html:664`, FAQs, JSON-LD, `index.html`, and `llms*.txt`.</p>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#4 &bull; SiTime Comparison (Contradictions &amp; Unverified ADEV)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold">CONFIRMED &bull; P0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>Exact Locations:</strong> `products.html:853` intro vs `products.html:873-925` table vs `products.html:998` FAQ #4; also `index.html:189,1032` and `blog_aerospace_gsensitivity.html:495-540,599`.</p>
+          <ul class="list-disc ml-5 text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Intro `:853` says <em>"matching 0.1 ppb/g"</em> while table `:875` lists SiTime at <code>0.01 ppb/g</code>. Also `:873` lists <code>Q69 (0.1 ppb/g)</code> &amp; <code>Q50 (0.3 ppb/g)</code> (Q69 Rev C typ is <code>0.2 ppb/g</code>, max <code>0.1 ppb/g</code>; Q50 Rev B is <code>±1 ppb/g</code>).</li>
+            <li>Intro `:853` says <code>&gt;20 dB</code>, table `:883` says <code>20 to 30 dB</code> (`-175` vs `-145 to -155 dBc/Hz`), while FAQ `:998` says <code>10 to 20 dB</code>.</li>
+            <li>`100x` ratio (`products.html:905-907`) is ADEV @ 1 s (`1×10⁻¹²` vs `1×10⁻¹⁰`, labeled <em>"100× higher jitter"</em>), while FAQ `:998` says <code>5e-12 Allan deviation</code> — and <strong>none of the 9 active PDFs publish ADEV</strong>.</li>
+            <li>Generic <code>SiTime Endura / Elite</code> and missing carrier/offset/temperature conditions per row (e.g., `-175 dBc/Hz` only applies to Q40/Q69-100M at 100 MHz, 1 MHz offset; Q50 Rev B is `-165 dBc/Hz`).</li>
+          </ul>
+          <p class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3"><strong>Proposed Fix:</strong> Rewrite intro/table/FAQ so G-sensitivity numbers match, floor delta consistently states `20 to 30 dB` (at 100 MHz, 1 MHz offset for Q40/Q69-100M vs. cited SiTime model), `100×` is labeled strictly as ADEV at τ = 1 s (once ADEV is verified), and specific models + test conditions appear on every row.</p>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#5 &bull; Q69 Power (135&ndash;250 mW Steady vs. 200/400 mW Warm-Up)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold">CONFIRMED &bull; P0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>Exact Locations:</strong> `products.html:489` (<code>135–250 mW (30s warmup)</code> in `POWER (STEADY)` column) and `products.html:720-736` (card shows Q69 `135 mW` &amp; `30 s (200 mW)` while linking only `Q69-100M-rev_C.pdf`).</p>
+          <p class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3"><strong>Datasheet Verdict &amp; Fix:</strong> <code>250 mW</code> is verified as <strong>Q69-100M steady-state typ.</strong> (<code>400 mW max</code>; warm-up <code>400 mW max / 120 s</code>), whereas standard <strong>Q69</strong> is <code>135 mW typ. (200 mW max) steady; 200 mW max / 30 s warm-up</code> (both Note 3: tested at 25 &deg;C ambient). Separate steady vs. warm-up power and clearly distinguish Q69 vs. Q69-100M.</p>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#6 &bull; Q50 and Q100z Power Qualifiers</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono text-xs font-bold">CONFIRMED &bull; P1</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>Exact Locations:</strong> Q50 (`products.html:426,621,624,629,968,978,1037`; `index.html:7,74,132,149,463,467,977,1071`) inconsistently includes/omits `typ.` and frequency/temp qualifiers; Q100z (`products.html:7,176,193,511,750,755,758,968`; `index.html:7,555,559`; `contact.html:303`) omits `typ.` on `&lt;70 mW`, omits `at 25 °C` on `&lt;70 mW`, or omits `&lt;85 mW max @ 25 °C`.</p>
+          <p class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3"><strong>Proposed Fix:</strong> Standardize Q100z to <strong>&lt;70 mW typ. (&lt;85 mW max) at 25 °C</strong> across tile, matrix, card, and metadata; reconcile Q50's `&lt;170 mW` vs Rev B (`55 mW typ @ 16.384 MHz, -10 °C to +50 °C; 150/205 mW typ @ 10/100 MHz, -40 °C to +85 °C`) with consistent `typ.` and test conditions.</p>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#7 &bull; Series Count ("7" vs. "8") &amp; Quick Navigation</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono text-xs font-bold">CONFIRMED &bull; P1</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700"><strong>Exact Locations:</strong> `products.html:574` reads <em>"each of the 7 released TimeCubic product series"</em> (banner `:341`, matrix `:375`, and 8 cards say **8**); `products.html:350-359` Quick Navigation omits `Q100z Series` (`#model-q100z`) between `Q69 Series` (`:356`) and `Q100 Series` (`:357`). Related JSON-LD gaps: `products.html:78-182` (`ItemList` has 7 items, merging Q52/Q52L) and `index.html:127-138` (`hasOfferCatalog` has 6 items, omitting Q100z &amp; merging Q52/Q52L).</p>
+          <p class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3"><strong>Proposed Fix:</strong> Change `:574` to <strong>8 released TimeCubic product series</strong>; add <code>Q100z Series</code> (`href="#model-q100z"`) between Q69 and Q100 in Quick Navigation (`:356-357`); update JSON-LD lists on `products.html` and `index.html` to include all 8 series.</p>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#8 &bull; Final Copy Pass (Units, Temperature Ranges &amp; SiTime Table Scope)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-mono text-xs font-bold">CONFIRMED &bull; P2</span>
+          </div>
+          <ul class="list-disc ml-5 text-xs sm:text-sm text-slate-700 space-y-1">
+            <li><strong>SiTime Table Scope (`products.html:863,913,921`):</strong> Heading names only <code>Q52L / Q69 / Q50</code> while holdover row `:913` cites <code>(Q200)</code> and power row `:921` cites <code>(Model Q100)</code>.</li>
+            <li><strong>Temperature ranges:</strong> Tilde shorthand (`-40~+85°C`, `-10~+50°C`) at `products.html:406,469,598,663,731` and missing space before `°C` (`-40°C to +85°C`, `@ 25°C`, `±5°C/hr`) across `products.html` &amp; `index.html` &rarr; standardize to <strong>-40 °C to +85 °C</strong>, <strong>25 °C</strong>, <strong>±5 °C/h</strong>.</li>
+            <li><strong>Unit spacing:</strong> `0–2.8V` / `5V` / `3.3V` (`products.html:408,429,450,514,553,599,755`) &rarr; <strong>0&ndash;2.8 V</strong>, <strong>5 V</strong>, <strong>3.3 V</strong>; `30s` / `1ms` (`products.html:489,692,697,725,1040`, `index.html:1074`) &rarr; <strong>30 s</strong>, <strong>1 ms</strong>; `1500g`/`1500G`/`1000g`/`1000G` (`products.html` 16 lines, `index.html` 7 lines) &rarr; <strong>1,500 g</strong>, <strong>1,000 g</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="p-6 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900">#9 &bull; Verification Still Needed (Linked PDFs &amp; Q200 Standards Compliance)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold">VERIFIED IN SECTION 4 &bull; P0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">All 9 active linked PDFs have been independently verified (see Sections 1&ndash;3). Full independent verification of the Q200 `IEEE C37.118` and `ITU-T G.8273.1 Class C` compliance claims is detailed in <strong>Section 4</strong> immediately below.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: Q200 STANDARDS COMPLIANCE AUDIT                          -->
+    <!-- =================================================================== -->
+    <section id="q200-standards" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">4. Independent Verification: Q200 Standards Compliance Claims</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Audit of <code class="font-mono">IEEE C37.118</code> and <code class="font-mono">ITU-T G.8273.1 Class C</code> claims against <code class="font-mono">assets/pdf/q200_datasheet_rev_j.pdf</code>.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold">NEITHER STANDARD IN REV J PDF</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2">
+          <div class="text-xs font-mono font-bold uppercase text-amber-800">IEEE C37.118 (Synchrophasor TVE &lt; 1%)</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Math Check:</strong> At zero amplitude error, <code>TVE &lt; 1%</code> requires <code>|&Delta;&phi;| &le; 0.01 rad</code>, which equals <strong>&plusmn;26.53 &mu;s at 60 Hz</strong> (and <strong>&plusmn;31.83 &mu;s at 50 Hz</strong>). Q200's 24 h holdover (<code>&plusmn;1.5 &mu;s</code> std / <code>&plusmn;1.0 &mu;s</code> opt at <code>&plusmn;5 &deg;C</code>) has ~17.7&times;&ndash;26.5&times; margin inside that 24 h timing budget.
+          </p>
+          <p class="text-xs sm:text-sm text-amber-900">
+            <strong>Verdict:</strong> Safe to state Q200 <em>supports / meets the &plusmn;26.5 &mu;s (60 Hz, 1% TVE) holdover timing margin</em>; avoid calling a standalone oscillator module <em>"IEEE C37.118 certified/compliant"</em> without system-level PMU qualification. Also fix <code>blog_smartgrid_pmu.html:475</code> which wrongly claims PMUs require <em>"&plusmn;1 &mu;s (TVE &lt; 1%)"</em> (contradicting <code>&plusmn;26.5 &mu;s</code> at `:272,307`).
+          </p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
+          <div class="text-xs font-mono font-bold uppercase text-rose-800">ITU-T G.8273.1 Class C (Telecom Boundary Clock)</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Standard Scope:</strong> ITU-T G.8273.1 Class C governs a full Telecom Boundary Clock (T-BC) including PTP packet timestamping / SyncE syntonization, constant time error (<code>|cTE| &le; 10 ns</code>), dynamic <code>max|TE| &le; 30 ns</code>, and MTIE/TDEV wander masks.
+          </p>
+          <p class="text-xs sm:text-sm text-rose-900">
+            <strong>Verdict (OVERCLAIMED):</strong> Q200 Rev J has no PTP/SyncE stack, no cTE/MTIE/TDEV/ADEV specs, and no G.8273.1 mention. Remove <em>"fully compliant with ... ITU-T G.8273.1 Class C"</em> at <code>products.html:1008</code>, <code>index.html:1043</code>, and <code>q200.html:114</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <strong>All Site Occurrences Found:</strong> <code>products.html:296,1008</code>; <code>index.html:197,291,789,793,1043</code>; <code>q200.html:114,215</code>; <code>llms.txt:21</code>; <code>blog_smartgrid_pmu.html</code> (title/meta/body/FAQ `:475`); and nav dropdown Brief 04 across all 10 subpages.
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: ADVISORY NOTE — NEWER DRAFT FILES IN 1stFeedback/        -->
+    <!-- =================================================================== -->
+    <section id="draft-advisory" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">5. Advisory Note: Draft Files in <code class="font-mono text-blue-700">1stFeedback/</code> vs. Active PDFs</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Inspection of unpublished <code class="font-mono">.docx</code> / <code class="font-mono">.xlsx</code> files in <code class="font-mono">1stFeedback/</code> (kept separate from active <code class="font-mono">assets/pdf/</code> source of truth).</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-mono text-xs font-bold">ADVISORY ONLY</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900 font-mono">1stFeedback/Q69-100M Rev D.docx (vs. Rev C PDF)</div>
+          <ul class="list-disc ml-4 text-slate-700 space-y-1">
+            <li>RF Output expanded from <code>10 MHz</code> to <code>10 / 16.384 / 25 / 100 MHz</code> + <code>Sinewave +7 dBm to +12 dBm</code>.</li>
+            <li>Temp stability Typ. loosened from <code>&plusmn;0.1 ppb</code> to <code>+/-1.5 ppb</code> (Max stays <code>&plusmn;5.0 ppb</code>).</li>
+            <li>100 MHz Phase Noise @ 1 kHz improved from <code>-155</code> to <code>-158 dBc/Hz</code>.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900 font-mono">1stFeedback/Q40L.docx (vs. Q40L-100M-Rev_C.pdf)</div>
+          <ul class="list-disc ml-4 text-slate-700 space-y-1">
+            <li>Heading says <code>Q50L-100 Low Power Oscillator</code> (older naming).</li>
+            <li>Widens temp range from <code>-40..+70 °C</code> to <code>-40..+85 °C</code> and tightens stability from <code>&plusmn;150 ppb</code> to <code>&plusmn;100 ppb</code> (explaining why <code>products.html</code> &amp; <code>llms*.txt</code> show <code>&plusmn;100 ppb (-40~+85°C)</code>!).</li>
+            <li>1 kHz phase noise improved from <code>-155</code> to <code>-158 dBc/Hz</code>.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900 font-mono">1stFeedback/Q100.Rev K.docx (vs. Rev O PDF)</div>
+          <ul class="list-disc ml-4 text-slate-700 space-y-1">
+            <li>Header says <code>Rev. A 2026</code> despite <code>Rev K</code> filename and published <code>Rev O 2023</code> PDF.</li>
+            <li>Lists <code>70 mW typ / 85 mW max</code>, <code>550 mW</code> warm-up, <code>1,000 g</code> shock, and <code>&plusmn;5×10⁻¹¹/day typ</code> aging. <em>Confirm with engineering before use.</em></li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900 font-mono">1stFeedback/lpocxo phase_noise.xlsx (100 MHz, 296 pts)</div>
+          <ul class="list-disc ml-4 text-slate-700 space-y-1">
+            <li>Measured curve: <code>-100.65 @ 10 Hz</code>, <code>-130.72 @ 100 Hz</code>, <code>-153.49 @ 1 kHz</code>, <code>-165.28 @ 10 kHz</code>, <code>-172.06 @ 100 kHz</code>, <code>-176.50 dBc/Hz @ 990.7 kHz</code>.</li>
+            <li>Validates <code>-176 dBc/Hz</code> floor measurement at ~1 MHz, while mid-band (1 kHz&ndash;100 kHz) sits ~1&ndash;2 dB above tabular Rev C/D specs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 6: PRIORITIZED ACTION PLAN                                  -->
+    <!-- =================================================================== -->
+    <section id="action-plan" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-20">
+      <div class="p-6 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">6. Prioritized Fix Checklist (Awaiting Greenlight)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Once approved, these edits will be applied across the 14 live HTML pages and <code class="font-mono">llms*.txt</code> on the <code class="font-mono">development</code> branch.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-mono text-xs font-bold">READY FOR REVIEW</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-800 font-mono text-xs uppercase border-b border-slate-200">
+            <tr>
+              <th class="p-3.5 w-20">Priority</th>
+              <th class="p-3.5 w-1/4">Issue</th>
+              <th class="p-3.5 w-1/3">Target Files</th>
+              <th class="p-3.5">Exact Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 align-top">
+            <tr>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold text-xs">P0-1</span></td>
+              <td class="p-3.5 font-bold">Fix Q100 `&lt;45 mW`, `&lt;60 mW`, `&lt;150 mW` warm-up &amp; `49.3 mW` misattribution</td>
+              <td class="p-3.5 font-mono text-xs">products.html, index.html, about.html, contact.html, compare.html, q100.html, blog_obn_timing.html, case_study_obn_q100.html, llms*.txt, 10 nav bars</td>
+              <td class="p-3.5">Align Q100 to <code>65 mW typ. (75 mW max) @ 25 °C</code>, <code>220 mW max warm-up (1&ndash;4 min)</code>; keep <code>49.3 mW</code> strictly attributed to Q50 (16.384 MHz) nodes; qualify or replace unattributed <code>&lt;60 mW</code> headers.</td>
+            </tr>
+            <tr>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold text-xs">P0-2</span></td>
+              <td class="p-3.5 font-bold">Align Q200 Holdover &amp; remove unverified ITU-T G.8273.1 Class C claim</td>
+              <td class="p-3.5 font-mono text-xs">products.html, index.html, q200.html, blog_smartgrid_pmu.html, llms.txt, 10 nav bars</td>
+              <td class="p-3.5">State <code>±1.5 µs (Std) / ±1.0 µs (Opt) over 24 h across ±5 °C</code>; remove/verify 4 h / 12 h / <code>±5 °C/h</code> claims; remove <code>ITU-T G.8273.1 Class C</code> compliance claim; reframe <code>IEEE C37.118</code> as timing-budget margin (fix <code>blog_smartgrid_pmu.html:475</code>).</td>
+            </tr>
+            <tr>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold text-xs">P0-3</span></td>
+              <td class="p-3.5 font-bold">Separate Q52 vs. Q52L &amp; remove Q52/Q52L from holdover/`&lt;60 mW` claims</td>
+              <td class="p-3.5 font-mono text-xs">products.html, index.html, q050.html, llms.txt, llms-full.txt</td>
+              <td class="p-3.5">Fix <code>products.html:664</code> (`±0.3 ppb/g special order`); separate Q52 (`75 mW typ @ 25 °C`, `±1 ppb/g`, `30 g`) from Q52L (`109 mW typ / 135 mW max`, `0.1 ppb/g`, `1,500 g opt`); remove free-running Q52/Q52L from `&lt;60 mW` &amp; holdover FAQs.</td>
+            </tr>
+            <tr>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold text-xs">P0-4</span></td>
+              <td class="p-3.5 font-bold">Fix Q69 vs. Q69-100M power/warm-up &amp; sync Q69 `0.2 ppb/g`</td>
+              <td class="p-3.5 font-mono text-xs">products.html, index.html, compare.html, llms.txt, llms-full.txt</td>
+              <td class="p-3.5">Split Q69 (`135 mW typ / 200 mW max`, `30 s`, `200 mW` warm-up) vs. Q69-100M (`250 mW typ / 400 mW max`, `120 s`, `400 mW` warm-up); add Q69 holdover (`±5 µs / 24 h Opt A`, `±1.5 µs / 12 h Opt B`); fix `compare.html:258` (`&lt;125 mW`).</td>
+            </tr>
+            <tr>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold text-xs">P0-5</span></td>
+              <td class="p-3.5 font-bold">Rewrite SiTime comparison intro, table, and FAQs</td>
+              <td class="p-3.5 font-mono text-xs">products.html, index.html, blog_aerospace_gsensitivity.html</td>
+              <td class="p-3.5">Reconcile `0.1` vs `0.01 ppb/g` claim, unify phase noise delta to `20 to 30 dB` (100 MHz, 1 MHz offset), label `100×` as ADEV @ 1 s (or remove if unverified in PDFs), name specific models &amp; test conditions, include Q100/Q200 in table scope.</td>
+            </tr>
+            <tr>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono font-bold text-xs">P0-6</span></td>
+              <td class="p-3.5 font-bold">Eliminate stale Q50 `&lt;60 mW` &amp; confirm `&lt;170 mW` vs. Rev B</td>
+              <td class="p-3.5 font-mono text-xs">blog_rf_phase_noise.html, contact.html, compare.html, q200.html, 4 blog/case footers, products.html:106</td>
+              <td class="p-3.5">Fix `blog_rf_phase_noise.html` (`10 MHz` at `&lt;60 mW` &rarr; Rev B `150 mW typ`), sync stale `&lt;60 mW` footers/options, and confirm whether Q50 `&lt;170 mW` supersedes Rev B `150/205 mW`.</td>
+            </tr>
+            <tr>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono font-bold text-xs">P1</span></td>
+              <td class="p-3.5 font-bold">Fix Series Count ("7" &rarr; "8"), Q100z Quick Nav, Q100z/Q50/Q40 qualifiers &amp; JSON-LD</td>
+              <td class="p-3.5 font-mono text-xs">products.html, index.html, contact.html, llms.txt, llms-full.txt</td>
+              <td class="p-3.5">Update `products.html:574` ("7" &rarr; "8"), add `Q100z Series` in Quick Nav (`:356-357`), enforce `typ./max/@ 25 °C` on Q100z &amp; Q50, align Q40 (`-40 °C to +70 °C`, `±150 ppb`) to Rev C, and sync JSON-LD catalogs.</td>
+            </tr>
+            <tr>
+              <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono font-bold text-xs">P2</span></td>
+              <td class="p-3.5 font-bold">Final typography &amp; unit-spacing pass</td>
+              <td class="p-3.5 font-mono text-xs">products.html, index.html, subpages</td>
+              <td class="p-3.5">Standardize `-40 °C to +85 °C`, `25 °C`, `±5 °C/h`, `0–2.8 V`, `30 s`, `1 ms`, `1,500 g`, and `1,000 g` consistently across all cards, matrices, and FAQs.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono gap-2">
+      <div>TimeCubic Inc. &bull; 5th Review Consistency Audit (1stFeedback/5th_review_note.html)</div>
+      <div>Branch: development &bull; No live files modified</div>
+    </div>
+  </footer>
+
+</body>
+</html>

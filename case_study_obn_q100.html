@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OBN Timing Holdover Case Study: Low Power OCXO &amp; Oscillator Performance (&lt;50 mW) | TimeCubic</title>
-  <meta name="description" content="Empirical field study on Ocean Bottom Node (OBN) timing: analyzing true production data from 645 low power OCXO and oscillator units showing sub-millisecond holdover at ~49 mW with Q100.">
+  <meta name="description" content="Empirical field study on Ocean Bottom Node (OBN) timing: analyzing production telemetry showing sub-millisecond holdover (Q100) and ~49.3 mW average field power (Model Q50 at 16.384 MHz).">
   <meta name="keywords" content="low power OCXO, low power oscillator, high precision OCXO, OBN, ocean bottom node, seabed timing, subsea seismic, Q50, Q100">
   <link rel="stylesheet" href="https://use.typekit.net/ece4ods.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,7 +113,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
           SWaP-C PRECISION TIMING
         </span>
-        <span class="text-slate-300">Ultra-Low Power Oscillators (&lt;60 mW) &amp; Atomic Standards</span>
+        <span class="text-slate-300">Low Power OCXO (&lt;65 mW typ. Q100 / 55 mW typ. Q50) &amp; Atomic Standards</span>
       </div>
       <div class="flex items-center gap-4 text-slate-400 font-mono text-[11px]">
         <span>North Andover, MA USA</span>
@@ -156,14 +156,14 @@
             <a href="blog_obn_timing.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-cyan-100 text-cyan-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;60 mW)</div>
+                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;65 mW typ.)</div>
                 <div class="text-[11px] text-slate-500">60-Day blind holdover &amp; CSAC comparison</div>
               </div>
             </a>
             <a href="blog_aerospace_gsensitivity.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-amber-100 text-amber-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52 / Q52L)</div>
+                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52L / Q69)</div>
                 <div class="text-[11px] text-slate-500">Vibration phase noise &amp; 1500g launch shock</div>
               </div>
             </a>
@@ -178,7 +178,7 @@
               <span class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
               <div>
                 <div class="text-xs font-bold text-slate-900">Smart Grid PMU GNSS Resilience (Q200)</div>
-                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% adaptive holdover</div>
+                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% timing margin</div>
               </div>
             </a>
             <div class="pt-2 border-t border-slate-100 px-2 mt-1">
@@ -839,7 +839,7 @@
             </tr>
             <tr>
               <td class="py-3 px-4 font-bold font-sans">Warm-up / Stabilization Time</td>
-              <td class="py-3 px-4 bg-blue-50/40 text-blue-700 font-bold">&lt; 30 seconds</td>
+              <td class="py-3 px-4 bg-blue-50/40 text-blue-700 font-bold">120 s (Q50) / 1&ndash;4 min (Q100)</td>
               <td class="py-3 px-4">120 &ndash; 180 seconds (1.5W surge)</td>
               <td class="py-3 px-4">300 &ndash; 600 seconds (5W surge)</td>
             </tr>
@@ -924,7 +924,7 @@
               </span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200/60">
-              Empirical field validation across 645 deployed ocean bottom nodes confirmed Model Q100 steady-state power consumption averaging 49.2 mW at +4 deg C ocean floor ambient, compared to 120-150 mW for legacy atomic clocks.
+              Empirical field validation across 645 deployed ocean bottom nodes confirmed Model Q50 (16.384 MHz) production unit steady-state power averaging 49.2&ndash;49.3 mW at +4&deg;C ocean floor ambient (with Model Q100 datasheet-rated at &lt;65 mW typ. / 75 mW max @ 25&deg;C), compared to 120&ndash;150 mW for legacy atomic clocks.
             </div>
           </details>
           <details class="group bg-slate-50 rounded-xl p-5 border border-slate-200 [&_summary::-webkit-details-marker]:hidden transition-all duration-200 open:bg-blue-50/40 open:border-blue-200">
@@ -935,7 +935,7 @@
               </span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200/60">
-              Through a proprietary high-vacuum micro-ovenized thermal isolation chamber and dynamic thermal compensation algorithm, keeping long-term aging under 0.2 ppb/year.
+              Through a proprietary high-vacuum micro-ovenized thermal isolation chamber and TimeCubic's optional mathematical timing compensation model, keeping Model Q100 free-run aging to &plusmn;0.07 ppb/day typ. (&plusmn;50 ppb first-year max) for optional &plusmn;1.0 ms 60-day constant-temperature holdover.
             </div>
           </details>
           <details class="group bg-slate-50 rounded-xl p-5 border border-slate-200 [&_summary::-webkit-details-marker]:hidden transition-all duration-200 open:bg-blue-50/40 open:border-blue-200">
@@ -982,7 +982,7 @@
           <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-3">Products</h4>
           <ul class="space-y-2 text-xs">
             <li><a href="products.html#model-q40" class="hover:text-blue-400">Model Q40 (12.5mm Low-Noise)</a></li>
-            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;60 mW Oscillator)</a></li>
+            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;170 mW typ. Oscillator)</a></li>
             <li><a href="products.html#model-q52" class="hover:text-blue-400">Model Q52 / Q52L (Low-G Rugged)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400">Model Q69 (Rapid Warm-Up)</a></li>
             <li><a href="q100.html" class="hover:text-blue-400">Model Q100 (1PPS Disciplined)</a></li>
@@ -1053,5 +1053,6 @@
     });
   </script>
 
+  <script src="assets/js/chatbot.js?v=2" defer></script>
 </body>
 </html>

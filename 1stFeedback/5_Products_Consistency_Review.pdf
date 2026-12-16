@@ -1,0 +1,72 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [5 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4139 >>
+stream
+0.08 0.18 0.27 rg 0 692 612 100 re f
+BT /F2 10 Tf 0.62 0.89 0.86 rg 1 0 0 1 45 757 Tm (TIMECUBIC  /  PRODUCT CATALOG) Tj ET
+BT /F2 25 Tf 1 1 1 rg 1 0 0 1 45 719 Tm (Products Page Consistency Review) Tj ET
+BT /F2 12 Tf 0.02 0.32 0.34 rg 1 0 0 1 45 666 Tm (Q100 power) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 651 Tm (Matrix, card and FAQ: <65 mW. SiTime comparison: <45 mW. Header: <60 mW with no model named.) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 638 Tm (Verify Rev O and align values and test conditions.) Tj ET
+BT /F2 12 Tf 0.02 0.32 0.34 rg 1 0 0 1 45 614 Tm (Q200 holdover) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 599 Tm (Matrix and tile: \2611.0 \265s over 24 hours at \2615 \260C. Card: \2611.0 to \2611.5 \265s. FAQ: <1.0 \265s at) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 586 Tm (constant temperature and <1.5 \265s at \2615 \260C/h. Give separate results for constant and dynamic) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 573 Tm (temperatures and specify the ramp rate.) Tj ET
+BT /F2 12 Tf 0.02 0.32 0.34 rg 1 0 0 1 45 549 Tm (Q52 and Q52L) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 534 Tm (The FAQ assigns both models 0.1 ppb/g and 1,500 g shock survival. The Q52 card lists \2611 ppb/g) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 521 Tm (with 0.1 ppb/g optional. The Q52L card lists 0.1 ppb/g and optional 1,500 g shock survival at 1) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 508 Tm (ms. Preserve these distinctions.) Tj ET
+BT /F2 12 Tf 0.02 0.32 0.34 rg 1 0 0 1 45 484 Tm (SiTime comparison) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 469 Tm (The intro claims a match at 0.1 ppb/g, while the table lists 0.01 ppb/g for SiTime. The stated) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 456 Tm (floors \(-175 vs. -145 to -155 dBc/Hz\) imply 20-30 dB, while the FAQ says 10-20 dB. The 100x ratio) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 443 Tm (refers to ADEV at 1 s. Name the models and test conditions.) Tj ET
+BT /F2 12 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 419 Tm (Q69 power) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 404 Tm (Matrix: 135-250 mW in the steady-power column. Card: 135 mW steady and 200 mW during the 30-second) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 391 Tm (warm-up. Verify 250 mW and separate steady and warm-up power.) Tj ET
+BT /F2 12 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 367 Tm (Q50 and Q100z power qualifiers) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 352 Tm (Q50 lists <170 mW alongside -40 \260C to +85 \260C in the matrix and calls it typical on the card. The) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 339 Tm (Q100z tile omits typical from <70 mW at 25 \260C, while the card gives <85 mW maximum at 25 \260C. Use) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 326 Tm (consistent qualifiers and test conditions.) Tj ET
+BT /F2 12 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 302 Tm (Series count and navigation) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 287 Tm (The banner, matrix and cards cover eight series, but the hardware section says seven. Change it to) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 274 Tm (eight and add Q100z between Q69 and Q100 in Quick Navigation.) Tj ET
+BT /F2 12 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 250 Tm (Final copy pass) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 235 Tm (Standardize unit spacing and temperature ranges. Use 0-2.8 V, 30 s and 1,500 g consistently. Name) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 222 Tm (Q200 and Q100 in the comparison's holdover and power rows, since the heading names only Q52L, Q69) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 209 Tm (and Q50.) Tj ET
+BT /F2 12 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 185 Tm (Verification still needed) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 170 Tm (The review covers the live catalog and expanded FAQs. The linked datasheets and Q200) Tj ET
+BT /F1 10 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 157 Tm (standards-compliance claim still need independent verification.) Tj ET
+0.75 0.83 0.86 RG 45 48 m 567 48 l S
+BT /F1 9 Tf 0.13 0.20 0.27 rg 1 0 0 1 45 31 Tm (www.timecubic.com/products  |  December 2, 2026) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4640
+%%EOF

@@ -111,7 +111,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
           SWaP-C PRECISION TIMING
         </span>
-        <span class="text-slate-300">Ultra-Low Power Oscillators (&lt;60 mW) &amp; Atomic Standards</span>
+        <span class="text-slate-300">Low Power OCXO (&lt;65 mW typ. Q100 / 55 mW typ. Q50) &amp; Atomic Standards</span>
       </div>
       <div class="flex items-center gap-4 text-slate-400 font-mono text-[11px]">
         <span>North Andover, MA USA</span>
@@ -154,14 +154,14 @@
             <a href="blog_obn_timing.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-cyan-100 text-cyan-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;60 mW)</div>
+                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;65 mW typ.)</div>
                 <div class="text-[11px] text-slate-500">60-Day blind holdover &amp; CSAC comparison</div>
               </div>
             </a>
             <a href="blog_aerospace_gsensitivity.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-amber-100 text-amber-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52 / Q52L)</div>
+                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52L / Q69)</div>
                 <div class="text-[11px] text-slate-500">Vibration phase noise &amp; 1500g launch shock</div>
               </div>
             </a>
@@ -176,7 +176,7 @@
               <span class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
               <div>
                 <div class="text-xs font-bold text-slate-900">Smart Grid PMU GNSS Resilience (Q200)</div>
-                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% adaptive holdover</div>
+                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% timing margin</div>
               </div>
             </a>
             <div class="pt-2 border-t border-slate-100 px-2 mt-1">
@@ -279,7 +279,7 @@
       <ul class="space-y-2.5 text-base sm:text-lg text-slate-800 leading-relaxed">
         <li><strong>The Direct-RF Sampling Revolution:</strong> Next-generation SDR, radar, and 5G test systems are eliminating intermediate analog mixer stages, sampling RF carrier frequencies directly up to 3 GHz to 6 GHz. In this architecture, clock phase noise is no longer filtered by downconversion filters&mdash;it translates directly into wideband ADC sampling aperture jitter.</li>
         <li><strong>The Mathematical SNR Limit:</strong> At higher analog input frequencies (<i>f</i><sub>in</sub>), ADC Signal-to-Noise Ratio is strictly bounded by clock jitter: SNR<sub>jitter</sub> = &minus;20 log<sub>10</sub>(2&pi; <i>f</i><sub>in</sub> &sigma;<sub>t</sub>). A mediocre clock with 500 fs of integrated jitter caps a 14-bit ADC (86 dB theoretical SNR) at an effective resolution of less than 10 bits at 4 GHz.</li>
-        <li><strong>The TimeCubic Advantage (Model Q50):</strong> Delivering an ultra-low phase noise floor of <strong>-155 dBc/Hz</strong> (with close-in noise of -138 dBc/Hz @ 1 kHz) at <strong>&lt;60 mW power consumption</strong>, the Q50 oscillator provides the pristine spectral purity needed to prevent reciprocal mixing in high-density SDR receivers without burning watts of prime DC power.</li>
+        <li><strong>The TimeCubic Advantage (Model Q50):</strong> Delivering a published 10 MHz phase noise floor of <strong>-165 dBc/Hz std. at 10 kHz&ndash;1 MHz</strong> (with close-in noise of -145 dBc/Hz @ 100 Hz and -155 dBc/Hz @ 1 kHz per Rev B) at <strong>150 mW typ. power (-40&deg;C to +85&deg;C)</strong>, the Q50 oscillator provides pristine spectral purity without burning watts of prime DC power.</li>
       </ul>
     </div>
 
@@ -405,35 +405,35 @@
               <td class="font-bold">10 Hz Offset</td>
               <td class="text-rose-600">-65 dBc/Hz</td>
               <td>-78 dBc/Hz</td>
-              <td class="text-blue-900 font-bold">-85 dBc/Hz</td>
+              <td class="text-blue-900 font-bold">-120 dBc/Hz</td>
               <td class="text-emerald-700 font-sans font-medium">Ultra-low Doppler clutter</td>
             </tr>
             <tr>
               <td class="font-bold">100 Hz Offset</td>
               <td class="text-rose-600">-95 dBc/Hz</td>
               <td>-108 dBc/Hz</td>
-              <td class="text-blue-900 font-bold">-115 dBc/Hz</td>
+              <td class="text-blue-900 font-bold">-145 dBc/Hz</td>
               <td class="text-emerald-700 font-sans font-medium">Superior carrier loop tracking</td>
             </tr>
             <tr>
               <td class="font-bold">1 kHz Offset</td>
               <td class="text-rose-600">-120 dBc/Hz</td>
               <td>-130 dBc/Hz</td>
-              <td class="text-blue-900 font-bold">-138 dBc/Hz</td>
+              <td class="text-blue-900 font-bold">-155 dBc/Hz</td>
               <td class="text-emerald-700 font-sans font-medium">Prevents close-in reciprocal mixing</td>
             </tr>
             <tr>
               <td class="font-bold">10 kHz Offset</td>
               <td class="text-rose-600">-135 dBc/Hz</td>
               <td>-142 dBc/Hz</td>
-              <td class="text-blue-900 font-bold">-148 dBc/Hz</td>
+              <td class="text-blue-900 font-bold">-165 dBc/Hz</td>
               <td class="text-emerald-700 font-sans font-medium">Preserves wideband EVM</td>
             </tr>
             <tr class="bg-blue-50/70 border-2 border-blue-400">
               <td class="font-bold text-blue-900">Floor (&ge;100 kHz)</td>
               <td class="text-rose-600">-145 dBc/Hz</td>
               <td class="text-slate-800">-150 dBc/Hz</td>
-              <td class="text-blue-900 font-bold">-155 dBc/Hz (to -160 dBc/Hz opt)</td>
+              <td class="text-blue-900 font-bold">-165 dBc/Hz std. (Q40/Q69-100M @ 100 MHz: -175 dBc/Hz)</td>
               <td class="text-blue-900 font-sans font-bold">Maximizes full-scale ADC SNR</td>
             </tr>
           </tbody>
@@ -447,16 +447,16 @@
       </h2>
 
       <p>
-        Historically, achieving a -155 dBc/Hz phase noise floor required a benchtop instrument oscillator or an ovenized module drawing <strong>2.5 W to 5.0 W</strong> of continuous power. In high-density phased arrays, distributed software-defined radios, or battery-operated tactical manpack radios, burning 5 Watts on the clock generator is unfeasible.
+        Historically, achieving a -165 dBc/Hz phase noise floor required a benchtop instrument oscillator or an ovenized module drawing <strong>2.5 W to 5.0 W</strong> of continuous power. In high-density phased arrays, distributed software-defined radios, or battery-operated tactical manpack radios, burning 5 Watts on the clock generator is unfeasible.
       </p>
       <p>
-        The TimeCubic Model Q50 delivers this class-leading phase noise profile consuming <strong>less than 60 mW steady-state</strong>&mdash;a greater than <strong>90% power reduction</strong> compared to legacy low-noise OCXOs. This enables hardware designers to co-locate clean reference oscillators directly beside sensitive data converters without thermal radiating plumes or complicated thermal heatsinking.
+        The TimeCubic Model Q50 delivers this class-leading 10 MHz phase noise profile consuming <strong>150 mW typ. steady-state across -40&deg;C to +85&deg;C</strong> (55 mW typ. at 16.384 MHz)&mdash;a greater than <strong>90% power reduction</strong> compared to legacy low-noise OCXOs. This enables hardware designers to co-locate clean reference oscillators directly beside sensitive data converters without thermal radiating plumes or complicated thermal heatsinking.
       </p>
 
       <div class="mt-4 p-4 rounded-xl bg-slate-100 border border-slate-300 text-xs text-slate-700">
         <strong class="font-mono text-slate-900 uppercase">JESD204C Clock Tree Architecture Note:</strong>
         <p class="mt-1 leading-relaxed">
-          In typical direct-sampling transceivers, a 10.000 MHz Q50 reference feeds wideband jitter-cleaner PLL synthesizers (such as Texas Instruments LMX2820 or Analog Devices AD9528). Inside the PLL loop bandwidth (DC to ~100 kHz), the synthesized GHz sampling clock's phase noise is strictly dictated by the Q50 multiplied by 20 log<sub>10</sub>(<i>N</i>). Using a reference with -138 dBc/Hz at 1 kHz and -155 dBc/Hz floor guarantees that reciprocal mixing skirts remain suppressed below the digital noise floor.
+          In typical direct-sampling transceivers, a 10.000 MHz Q50 reference feeds wideband jitter-cleaner PLL synthesizers (such as Texas Instruments LMX2820 or Analog Devices AD9528). Inside the PLL loop bandwidth (DC to ~100 kHz), the synthesized GHz sampling clock's phase noise is strictly dictated by the Q50 multiplied by 20 log<sub>10</sub>(<i>N</i>). Using a reference with -155 dBc/Hz at 1 kHz and -165 dBc/Hz floor guarantees that reciprocal mixing skirts remain suppressed below the digital noise floor.
         </p>
       </div>
 
@@ -516,7 +516,7 @@
               </span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200/60">
-              TimeCubic RF reference oscillators deliver ultra-low phase noise floors of -175 dBc/Hz at 100 kHz offset, with integrated RMS jitter < 50 fs, eliminating clock jitter as the dominant bottleneck in modern direct-RF sampling.
+              TimeCubic 100 MHz RF reference oscillators (Model Q40 and Q69-100M) deliver ultra-low phase noise floors of -173 dBc/Hz at 100 kHz offset and -175 dBc/Hz at 1 MHz offset (with Model Q50 delivering -165 dBc/Hz std. tabular floor and -176.5 dBc/Hz measured 100 MHz E5052B bench performance), eliminating clock jitter as the dominant bottleneck in modern direct-RF sampling.
             </div>
           </details>
           <details class="group bg-slate-50 rounded-xl p-5 border border-slate-200 [&_summary::-webkit-details-marker]:hidden transition-all duration-200 open:bg-blue-50/40 open:border-blue-200">
@@ -551,7 +551,7 @@
           <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-3">Products</h4>
           <ul class="space-y-2 text-xs">
             <li><a href="products.html#model-q40" class="hover:text-blue-400">Model Q40 (12.5mm Low-Noise)</a></li>
-            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;60 mW Oscillator)</a></li>
+            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;170 mW typ. Oscillator)</a></li>
             <li><a href="products.html#model-q52" class="hover:text-blue-400">Model Q52 / Q52L (Low-G Rugged)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400">Model Q69 (Rapid Warm-Up)</a></li>
             <li><a href="q100.html" class="hover:text-blue-400">Model Q100 (1PPS Disciplined)</a></li>
@@ -607,5 +607,6 @@
 
 
 
+  <script src="assets/js/chatbot.js?v=2" defer></script>
 </body>
 </html>

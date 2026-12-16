@@ -103,7 +103,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
           SWaP-C PRECISION TIMING
         </span>
-        <span class="text-slate-300">Ultra-Low Power Oscillators (&lt;60 mW) &amp; Atomic Standards</span>
+        <span class="text-slate-300">Low Power OCXO (&lt;65 mW typ. Q100 / 55 mW typ. Q50) &amp; Atomic Standards</span>
       </div>
       <div class="flex items-center gap-4 text-slate-400 font-mono text-[11px]">
         <span>North Andover, MA USA</span>
@@ -146,14 +146,14 @@
             <a href="blog_obn_timing.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-cyan-100 text-cyan-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;60 mW)</div>
+                <div class="text-xs font-bold text-slate-900">Seabed OBN Clock Drift (&lt;65 mW typ.)</div>
                 <div class="text-[11px] text-slate-500">60-Day blind holdover &amp; CSAC comparison</div>
               </div>
             </a>
             <a href="blog_aerospace_gsensitivity.html" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-blue-50/70 transition-colors">
               <span class="w-6 h-6 rounded bg-amber-100 text-amber-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
               <div>
-                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52 / Q52L)</div>
+                <div class="text-xs font-bold text-slate-900">Tactical UAV G-Sensitivity (Q52L / Q69)</div>
                 <div class="text-[11px] text-slate-500">Vibration phase noise &amp; 1500g launch shock</div>
               </div>
             </a>
@@ -168,7 +168,7 @@
               <span class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
               <div>
                 <div class="text-xs font-bold text-slate-900">Smart Grid PMU GNSS Resilience (Q200)</div>
-                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% adaptive holdover</div>
+                <div class="text-[11px] text-slate-500">IEEE C37.118 TVE &lt; 1% timing margin</div>
               </div>
             </a>
             <div class="pt-2 border-t border-slate-100 px-2 mt-1">
@@ -242,7 +242,7 @@
     </h1>
 
     <p class="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
-      How IEEE C37.118 Total Vector Error (TVE &lt; 1%) bounds substation timing limits to &plusmn;26.5 &mu;s, and how TimeCubic's Model Q200 adaptive digital learning loop maintains 24-to-72 hour autonomous holdover during prolonged satellite outages.
+      How IEEE C37.118 Total Vector Error (TVE &lt; 1%) bounds substation timing limits to &plusmn;26.5 &mu;s (at 60 Hz), and how TimeCubic's Model Q200 adaptive digital learning loop maintains &plusmn;1.5 &mu;s std (&plusmn;1.0 &mu;s opt.) 24-hour autonomous holdover across &plusmn;5&deg;C during satellite outages.
     </p>
 
     <!-- Author & Fact Checked Bar -->
@@ -271,7 +271,7 @@
       <ul class="space-y-2.5 text-base sm:text-lg text-slate-800 leading-relaxed">
         <li><strong>The Grid Vulnerability:</strong> Modern electrical power grids rely on Phasor Measurement Units (PMUs) to measure voltage and current synchrophasors across vast transmission corridors. Under IEEE C37.118, Total Vector Error (TVE) must remain under 1%, which limits absolute phase timing error to strictly <strong>&plusmn;26.5 &mu;s at 60 Hz</strong> (or &plusmn;31.8 &mu;s at 50 Hz).</li>
         <li><strong>The Threat of GNSS Denial:</strong> Electronic jamming, solar space weather, and malicious GPS spoofing are increasingly causing loss-of-sync at substation antennas. Standard un-adaptive TCXOs and basic OCXOs drift beyond &plusmn;26.5 &mu;s within 1 to 3 hours, corrupting State Estimation algorithms and risking false protective relay trips.</li>
-        <li><strong>The TimeCubic Solution (Model Q200):</strong> Equipped with a proprietary <strong>Adaptive DSP Learning Algorithm</strong>, the Q200 continuously models the crystal's aging trajectory and temperature polynomial coefficients while GNSS is healthy. Upon loss of satellite signal, the Q200 executes real-time predictive corrections, maintaining <strong>&plusmn;1.5 &mu;s holdover across 24 hours (&plusmn;5&deg;C variation)</strong> and preserving TVE &lt; 1% compliance across 72+ hours.</li>
+        <li><strong>The TimeCubic Solution (Model Q200):</strong> Equipped with a proprietary <strong>Adaptive DSP Learning Algorithm</strong>, the Q200 continuously models the crystal's aging trajectory and temperature polynomial coefficients while GNSS is healthy. Upon loss of satellite signal, the Q200 executes real-time predictive corrections, guaranteeing <strong>&plusmn;1.5 &mu;s max (Std Code 15) / &plusmn;1.0 &mu;s max (Opt. Code 10) holdover across 24 hours (&plusmn;5&deg;C variation)</strong>&mdash;preserving ample IEEE C37.118 TVE &lt; 1% (&plusmn;26.5 &mu;s @ 60 Hz) timing margin.</li>
       </ul>
     </div>
 
@@ -356,9 +356,9 @@
             <tr class="bg-emerald-50/70 border-2 border-emerald-400">
               <td class="font-bold text-emerald-950">TimeCubic Model Q200</td>
               <td class="text-emerald-900 font-bold">Adaptive DSP Learning Loop</td>
-              <td class="text-emerald-700 font-bold">&gt; 72 hours</td>
-              <td class="text-emerald-700 font-bold">&plusmn; 1.5 &mu;s (&plusmn;5&deg;C drift)</td>
-              <td class="text-emerald-950 font-bold">Uninterrupted IEEE C37.118 Compliance</td>
+              <td class="text-emerald-700 font-bold">24 h guaranteed (&plusmn;1.5 / &plusmn;1.0 &mu;s) + multi-day margin</td>
+              <td class="text-emerald-700 font-bold">&plusmn;1.5 &mu;s std / &plusmn;1.0 &mu;s opt. (24h, &plusmn;5&deg;C)</td>
+              <td class="text-emerald-950 font-bold">IEEE C37.118 TVE &lt; 1% Margin Preserved</td>
             </tr>
           </tbody>
         </table>
@@ -385,7 +385,7 @@
         <div class="bg-white p-5 rounded-xl border border-slate-200">
           <div class="text-emerald-700 font-mono font-bold text-xs uppercase">Phase 2: Predictive Holdover Synthesis</div>
           <p class="text-sm sm:text-base text-slate-700 mt-2.5 leading-relaxed">
-            When GNSS jamming occurs (or anti-spoofing heuristics detect phase trajectory tampering), the Q200 seamlessly switches to predictive mode. It applies dynamic fractional frequency adjustments based on the real-time temperature curve and historical aging model, curbing cumulative phase error to <strong>&lt; &plusmn;1.5 &mu;s per 24 hours</strong>.
+            When GNSS jamming occurs (or anti-spoofing heuristics detect phase trajectory tampering), the Q200 seamlessly switches to predictive mode. It applies dynamic fractional frequency adjustments based on the real-time temperature curve and historical aging model, curbing cumulative phase error to <strong>&le; &plusmn;1.5 &mu;s (Std Code 15) or &le; &plusmn;1.0 &mu;s (Opt. Code 10) per 24 hours across &plusmn;5&deg;C</strong>.
           </p>
         </div>
       </div>
@@ -437,7 +437,7 @@
         </span>
         <h3 class="text-2xl font-bold mt-3">Hardening Substation PMUs Against GNSS Outages?</h3>
         <p class="text-slate-300 text-sm mt-2 leading-relaxed">
-          Request the complete <strong>Model Q200 Technical Datasheet (Rev J)</strong>, IEEE C37.118 TVE holdover test certificates, and evaluation boards with RS232 telemetry monitoring.
+          Request the complete <strong>Model Q200 Technical Datasheet (Rev J)</strong>, substation holdover application guidance, and evaluation hardware with RS232 telemetry monitoring.
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -472,7 +472,7 @@
               </span>
             </summary>
             <div class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed pt-2 border-t border-slate-200/60">
-              Phasor Measurement Units (PMUs) require synchronization accuracy within +/- 1 microsecond (Total Vector Error < 1%) to detect phase angle discrepancies across high-voltage transmission lines.
+              Phasor Measurement Units (PMUs) require synchronization accuracy within &plusmn;26.5 &mu;s at 60 Hz (&plusmn;31.8 &mu;s at 50 Hz) to maintain IEEE C37.118 Total Vector Error (TVE) &lt; 1% across high-voltage transmission lines. Model Q200's 24-hour &plusmn;1.5 &mu;s / &plusmn;1.0 &mu;s holdover provides substantial timing margin inside that limit.
             </div>
           </details>
           <details class="group bg-slate-50 rounded-xl p-5 border border-slate-200 [&_summary::-webkit-details-marker]:hidden transition-all duration-200 open:bg-blue-50/40 open:border-blue-200">
@@ -518,7 +518,7 @@
           <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-3">Products</h4>
           <ul class="space-y-2 text-xs">
             <li><a href="products.html#model-q40" class="hover:text-blue-400">Model Q40 (12.5mm Low-Noise)</a></li>
-            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;60 mW Oscillator)</a></li>
+            <li><a href="q050.html" class="hover:text-blue-400">Model Q50 (&lt;170 mW typ. Oscillator)</a></li>
             <li><a href="products.html#model-q52" class="hover:text-blue-400">Model Q52 / Q52L (Low-G Rugged)</a></li>
             <li><a href="products.html#model-q69" class="hover:text-blue-400">Model Q69 (Rapid Warm-Up)</a></li>
             <li><a href="q100.html" class="hover:text-blue-400">Model Q100 (1PPS Disciplined)</a></li>
@@ -574,5 +574,6 @@
 
 
 
+  <script src="assets/js/chatbot.js?v=2" defer></script>
 </body>
 </html>
