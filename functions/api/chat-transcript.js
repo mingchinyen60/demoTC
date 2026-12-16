@@ -2,7 +2,11 @@
 // Analyzes chatbot conversation keywords and emails consolidated transcripts via Resend
 // with origin checks, rate limits, payload caps, and signed session verification.
 
-import { analyzeConversation } from "../../lib/chatbot-knowledge.js";
+import {
+  analyzeConversation,
+  renderEmailMarkdown,
+  renderPlainTextMarkdown
+} from "../../lib/chatbot-knowledge.js";
 import {
   MAX_TRANSCRIPT_BODY_BYTES,
   buildPreflightResponse,
@@ -257,12 +261,15 @@ export async function onRequestPost(context) {
       const boxBg = isUser ? "#eff6ff" : "#f8fafc";
       const borderCol = isUser ? "#2563eb" : "#94a3b8";
       const labelColor = isUser ? "#1d4ed8" : "#0f172a";
+      const bodyHtml = isUser
+        ? `<div style="font-size: 13px; line-height: 1.55; color: #1e293b; white-space: pre-wrap;">${escapeHtml(msg.content)}</div>`
+        : `<div style="font-size: 13px; line-height: 1.55; color: #1e293b;">${renderEmailMarkdown(msg.content)}</div>`;
       return `
         <div style="margin-bottom: 12px; padding: 12px 14px; background-color: ${boxBg}; border-left: 4px solid ${borderCol}; border-radius: 6px;">
           <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: ${labelColor}; margin-bottom: 4px;">
             ${escapeHtml(roleLabel)}${msg.timestamp ? ` &bull; <span style="font-weight: 400; color: #64748b;">${escapeHtml(msg.timestamp)}</span>` : ""}
           </div>
-          <div style="font-size: 13px; line-height: 1.55; color: #1e293b; white-space: pre-wrap;">${escapeHtml(msg.content)}</div>
+          ${bodyHtml}
         </div>
       `;
     }).join("");
@@ -352,7 +359,11 @@ export async function onRequestPost(context) {
     `;
 
     const plainTranscript = sanitizedMessages
-      .map((m) => `[${m.role === "user" ? (safeLead.name || "Visitor") : "TimeCubic AI"}]: ${m.content}`)
+      .map((m) => {
+        const label = m.role === "user" ? (safeLead.name || "Visitor") : "TimeCubic AI";
+        const body = m.role === "user" ? m.content : renderPlainTextMarkdown(m.content);
+        return `[${label}]: ${body}`;
+      })
       .join("\n\n");
 
     const plainText =
